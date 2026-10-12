@@ -14,6 +14,17 @@ import { SolutionDetailView } from './components/SolutionDetailView';
 import { AdminDashboardModal } from './components/AdminDashboardModal';
 import { FloatingContact } from './components/FloatingContact';
 import { ReferralPage } from './components/ReferralPage';
+import { BrazilLandingPage } from './components/BrazilLandingPage';
+
+// Helper to detect if user is on the dedicated Brazilian landing page route (/br/)
+const isBrazilRoute = (): boolean => {
+  if (typeof window !== 'undefined') {
+    const path = window.location.pathname.toLowerCase();
+    const params = new URLSearchParams(window.location.search);
+    return path === '/br' || path === '/br/' || path.startsWith('/br/') || params.get('route') === 'br';
+  }
+  return false;
+};
 
 // Helper to determine initial language from URL path or param or storage
 const getInitialLanguage = (): Language => {
@@ -98,6 +109,7 @@ const SEO_CONFIG: Record<Language, {
 };
 
 export default function App() {
+  const [isBrRoute, setIsBrRoute] = useState<boolean>(isBrazilRoute);
   const [currentLang, setCurrentLang] = useState<Language>(getInitialLanguage);
   const [activeSolution, setActiveSolution] = useState<'website' | 'booking' | 'deliveryhub' | 'restaurant' | 'tracking' | 'crm' | 'referral' | null>(getInitialSolution);
 
@@ -260,6 +272,7 @@ export default function App() {
   // Synchronize URL query/path and back/forward navigation
   useEffect(() => {
     const handlePopState = () => {
+      setIsBrRoute(isBrazilRoute());
       setCurrentLang(getInitialLanguage());
       setActiveSolution(getInitialSolution());
     };
@@ -345,6 +358,21 @@ export default function App() {
   };
 
   const isDark = theme === 'dark';
+
+  // If visiting the dedicated Brazilian landing page (/br/)
+  if (isBrRoute) {
+    return (
+      <BrazilLandingPage 
+        theme={theme} 
+        onNavigateHome={() => {
+          try {
+            window.history.pushState({}, '', '/');
+          } catch (e) {}
+          setIsBrRoute(false);
+        }}
+      />
+    );
+  }
 
   return (
     <div className={`min-h-screen font-sans antialiased transition-colors duration-200 ${
