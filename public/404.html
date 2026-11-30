@@ -14,6 +14,8 @@
         window.location.replace('/referral.html' + search + hash);
       } else if (path.indexOf('/br') !== -1) {
         window.location.replace('/?route=br' + (search ? '&' + search.substring(1) : '') + hash);
+      } else if (path.indexOf('/bookei') !== -1) {
+        window.location.replace('/bookei/' + (search ? search : '') + (hash ? hash : ''));
       } else {
         // Fallback redirect to index.html
         window.location.replace('/' + (search ? search : '') + (hash ? hash : ''));

@@ -1,11 +1,20 @@
+/// <reference types="vite/client" />
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   ArrowRight, CheckCircle2, Sparkles, Building, Phone, Mail, 
   ShieldCheck, MessageCircle, ExternalLink, Calendar, ShoppingBag, 
   Bot, Wrench, Layers, HelpCircle, ChevronDown, Send, Check, AlertCircle,
-  Globe, Laptop, Clock, ArrowUpRight
+  Globe, Laptop, Clock, ArrowUpRight, Zap, TrendingUp, MonitorSmartphone,
+  Cpu, CheckCircle, BarChart3, Database, Shield
 } from 'lucide-react';
 import { Theme } from '../types';
+
+// Page-specific local visual assets
+import heroImg from '../assets/br/hero-tech-ecosystem.jpg';
+import webDevImg from '../assets/br/website-responsive.jpg';
+import bookingImg from '../assets/br/booking-calendar.webp';
+import automationImg from '../assets/br/ai-automation-workflow.webp';
+import customSystemsImg from '../assets/br/custom-systems-dashboard.webp';
 
 interface BrazilLandingPageProps {
   theme: Theme;
@@ -173,8 +182,11 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
   const services = [
     {
       title: 'Criação de Sites Profissionais',
+      tag: 'Presença Digital',
       desc: 'Tenha uma presença digital profissional, rápida e preparada para apresentar seus serviços e receber novos contatos.',
-      icon: <Laptop className="w-5 h-5 text-blue-500" />,
+      icon: <Laptop className="w-5 h-5 text-blue-400" />,
+      image: webDevImg,
+      imageAlt: 'Mockup de site profissional responsivo exibido em tela de computador e smartphone',
       items: [
         'Landing pages de alta conversão',
         'Sites institucionais e corporativos',
@@ -186,8 +198,11 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
     },
     {
       title: 'Sistemas de Agendamento e Pedidos',
+      tag: 'Agendamento & Delivery',
       desc: 'Simplifique agendamentos, pedidos e processos de atendimento com sistemas adaptados à rotina da sua empresa.',
       icon: <Calendar className="w-5 h-5 text-indigo-400" />,
+      image: bookingImg,
+      imageAlt: 'Interface moderna de sistema de agendamento online e controle de pedidos e horários',
       items: [
         'Agendamento online de horários sem intermediários',
         'Sistemas próprios de pedidos para restaurantes (0% comissão)',
@@ -199,8 +214,11 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
     },
     {
       title: 'Automação com Inteligência Artificial',
+      tag: 'IA & Produtividade',
       desc: 'Use automações inteligentes para reduzir tarefas repetitivas e organizar melhor o atendimento ao cliente.',
       icon: <Bot className="w-5 h-5 text-purple-400" />,
+      image: automationImg,
+      imageAlt: 'Fluxo visual de automação inteligente conectando dados, mensagens e atendimento ao cliente',
       items: [
         'Captura, triagem e organização automática de leads',
         'Fluxos inteligentes para responder dúvidas frequentes (FAQ)',
@@ -212,8 +230,11 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
     },
     {
       title: 'Sistemas e Plataformas Personalizados',
+      tag: 'Engenharia Sob Medida',
       desc: 'Desenvolvemos soluções digitais personalizadas para necessidades específicas do seu negócio.',
       icon: <Layers className="w-5 h-5 text-cyan-400" />,
+      image: customSystemsImg,
+      imageAlt: 'Painel administrativo e dashboard com métricas de desempenho e gestão operacional sob medida',
       items: [
         'Aplicações web sob medida para sua operação',
         'Painéis administrativos e dashboards em tempo real',
@@ -224,6 +245,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
     },
     {
       title: 'Manutenção e Suporte Técnico',
+      tag: 'Continuidade & Estabilidade',
       desc: 'Conte com suporte contínuo para manter seu projeto digital atualizado e funcionando conforme o escopo contratado.',
       icon: <Wrench className="w-5 h-5 text-emerald-400" />,
       items: [
@@ -321,22 +343,22 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
     {
       num: '01',
       title: 'Etapa 1 — Conte-nos sobre seu negócio',
-      desc: 'O primeiro passo é entender seus objetivos, suas necessidades e os desafios da sua empresa.'
+      desc: 'O primeiro passo é entender seus objetivos, suas necessidades e os desafios operacionais da sua empresa.'
     },
     {
       num: '02',
       title: 'Etapa 2 — Receba sua proposta',
-      desc: 'Apresentamos uma proposta com escopo, funcionalidades, investimento e prazo estimado.'
+      desc: 'Apresentamos uma proposta clara com escopo detalhado, funcionalidades, investimento transparente e prazo estimado.'
     },
     {
       num: '03',
       title: 'Etapa 3 — Desenvolvimento e validação',
-      desc: 'Desenvolvemos a solução acordada e validamos as funcionalidades antes da entrega.'
+      desc: 'Desenvolvemos a solução acordada em código limpo e validamos cada funcionalidade antes da entrega final.'
     },
     {
       num: '04',
       title: 'Etapa 4 — Lançamento e suporte',
-      desc: 'Após a aprovação e publicação, oferecemos suporte conforme o plano contratado.'
+      desc: 'Após a aprovação e publicação, oferecemos acompanhamento contínuo e suporte conforme o plano contratado.'
     }
   ];
 
@@ -372,7 +394,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
   ];
 
   return (
-    <div className={`min-h-screen ${isDark ? 'bg-[#090D16] text-[#FFFFFF]' : 'bg-[#F8FAFC] text-slate-900'} font-sans antialiased`}>
+    <div className={`min-h-screen ${isDark ? 'bg-[#090D16] text-[#FFFFFF]' : 'bg-[#F8FAFC] text-slate-900'} font-sans antialiased selection:bg-blue-600 selection:text-white`}>
       
       {/* Top Header specifically for Brazilian Page */}
       <header className={`sticky top-0 z-40 transition-colors border-b ${
@@ -431,75 +453,170 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
         </div>
       </header>
 
-      {/* 6. HERO SECTION */}
-      <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 px-4 sm:px-6 max-w-6xl mx-auto text-center">
-        {/* Subtle radial background accent */}
-        <div className="absolute inset-0 -z-10 pointer-events-none flex justify-center">
-          <div className="w-[600px] h-[350px] bg-blue-600/10 blur-[100px] rounded-full" />
+      {/* HERO SECTION — Enhanced 2-column Desktop / Stacked Mobile with Visual Composition */}
+      <section className="relative pt-10 pb-16 md:pt-16 md:pb-24 px-4 sm:px-6 max-w-6xl mx-auto overflow-hidden">
+        {/* Subtle radial background glow accent */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -z-10 pointer-events-none">
+          <div className="w-[680px] h-[400px] bg-gradient-to-tr from-blue-600/15 via-indigo-500/10 to-transparent blur-[120px] rounded-full" />
         </div>
 
-        {/* Founding Client Offer Pill Badge */}
-        <div className="inline-flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase mb-6 bg-blue-500/10 border border-blue-500/30 text-blue-300 shadow-sm">
-          <span className="flex items-center gap-1.5 text-blue-400">
-            <Sparkles className="w-3.5 h-3.5 text-blue-400 animate-pulse" />
-            OFERTA DE LANÇAMENTO — PRIMEIROS 10 CLIENTES
-          </span>
-          <span className="hidden sm:inline text-slate-500">•</span>
-          <span className="text-emerald-400 font-extrabold">
-            40% de desconto na implementação e no plano mensal
-          </span>
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          {/* Left Column: Headline, Offer Badge, Descriptions & CTAs */}
+          <div className="lg:col-span-7 text-center lg:text-left">
+            {/* Founding Client Offer Pill Badge */}
+            <div className="inline-flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase mb-6 bg-blue-500/10 border border-blue-500/30 text-blue-300 shadow-sm">
+              <span className="flex items-center gap-1.5 text-blue-400">
+                <Sparkles className="w-3.5 h-3.5 text-blue-400 animate-pulse shrink-0" />
+                OFERTA DE LANÇAMENTO — PRIMEIROS 10 CLIENTES
+              </span>
+              <span className="hidden sm:inline text-slate-500">•</span>
+              <span className="text-emerald-400 font-extrabold">
+                40% de desconto na implementação e no plano mensal
+              </span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.12] mb-6">
+              Sua empresa merece trabalhar de forma <br className="hidden sm:inline" />
+              <span className="bg-gradient-to-r from-blue-500 via-indigo-400 to-blue-400 bg-clip-text text-transparent">
+                mais inteligente.
+              </span>
+            </h1>
+
+            <p className={`text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0 ${isDark ? 'text-[#8FA8C7]' : 'text-slate-600'}`}>
+              Criamos sites profissionais, sistemas de agendamento e pedidos, automações com inteligência artificial e soluções digitais sob medida para ajudar sua empresa a crescer.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
+              <a
+                href="#orcamento"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/25 group cursor-pointer"
+              >
+                Solicitar orçamento
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </a>
+              <a
+                href="#solucoes"
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold border transition-colors ${
+                  isDark 
+                    ? 'bg-[#0C1327] hover:bg-[#101A31] border-[#1C2739] text-[#FFFFFF]' 
+                    : 'bg-white hover:bg-slate-50 border-slate-300 text-slate-900 shadow-2xs'
+                }`}
+              >
+                Conhecer soluções
+              </a>
+              {hasValidWhatsapp && (
+                <a
+                  href={getWhatsAppUrl() || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-lg shadow-emerald-600/20"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp Direto
+                </a>
+              )}
+            </div>
+
+            {/* Micro-Trust Pillars */}
+            <div className="pt-6 border-t border-[#1C2739]/60 grid grid-cols-3 gap-3 text-left">
+              <div>
+                <div className="text-white text-xs font-bold flex items-center gap-1.5 mb-0.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                  <span>Sob Medida</span>
+                </div>
+                <p className="text-[11px] text-[#8FA8C7] leading-tight">Projetos alinhados à sua identidade e operação.</p>
+              </div>
+              <div>
+                <div className="text-white text-xs font-bold flex items-center gap-1.5 mb-0.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>Taxa 0%</span>
+                </div>
+                <p className="text-[11px] text-[#8FA8C7] leading-tight">Sistemas próprios sem comissões por pedido.</p>
+              </div>
+              <div>
+                <div className="text-white text-xs font-bold flex items-center gap-1.5 mb-0.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                  <span>Suporte Direto</span>
+                </div>
+                <p className="text-[11px] text-[#8FA8C7] leading-tight">Atendimento contínuo com o desenvolvedor.</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Visual Composition with Hero Image & Glassmorphism Badges */}
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto max-w-md lg:max-w-none">
+              
+              {/* Decorative background glow */}
+              <div className="absolute -inset-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl blur-xl opacity-20 -z-10" />
+
+              {/* Main Card Container */}
+              <div className={`rounded-2xl border overflow-hidden shadow-2xl transition-all ${
+                isDark ? 'bg-[#0C1327] border-[#1C2739]' : 'bg-white border-slate-200'
+              }`}>
+                {/* Mockup Header Bar */}
+                <div className={`px-4 py-2.5 border-b flex items-center justify-between text-xs ${
+                  isDark ? 'bg-[#090D16]/90 border-[#1C2739] text-[#8FA8C7]' : 'bg-slate-100 border-slate-200 text-slate-500'
+                }`}>
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                  </div>
+                  <div className="text-[11px] font-semibold text-slate-400 flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3 text-blue-400" />
+                    <span>AlanSM Solutions • Plataforma Digital Conectada</span>
+                  </div>
+                  <div className="w-6" />
+                </div>
+
+                {/* Hero Tech Image */}
+                <div className="relative group overflow-hidden bg-[#090D16]">
+                  <img
+                    src={heroImg}
+                    alt="Composição visual de produtos digitais, sistemas conectados, websites e automação com inteligência artificial"
+                    className="w-full h-auto object-cover transform group-hover:scale-102 transition-transform duration-700 ease-out"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  {/* Subtle Gradient vignette overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C1327] via-transparent to-transparent opacity-60 pointer-events-none" />
+
+                  {/* Floating Highlight Badges */}
+                  <div className="absolute top-3 right-3">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#090D16]/85 border border-[#1C2739] text-emerald-400 backdrop-blur-md shadow-lg">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                      Operação Independente 0% Taxa
+                    </span>
+                  </div>
+
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-[#090D16]/90 border border-blue-500/30 text-slate-200 backdrop-blur-md shadow-lg">
+                      <Sparkles className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                      <span>Sites • Agendamentos • IA</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[10px] font-bold bg-blue-600/90 text-white backdrop-blur-md shadow-lg">
+                      40% OFF Lançamento
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+
+              {/* Caption */}
+              <p className="text-[11px] text-center text-[#8FA8C7] mt-3">
+                Conectamos seu site institucional, rotinas de agendamento e automações inteligentes em um só fluxo.
+              </p>
+            </div>
+          </div>
+
         </div>
-
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] max-w-4xl mx-auto mb-6">
-          Sua empresa merece trabalhar de forma <br className="hidden sm:inline" />
-          <span className="bg-gradient-to-r from-blue-500 via-indigo-400 to-blue-400 bg-clip-text text-transparent">
-            mais inteligente.
-          </span>
-        </h1>
-
-        <p className={`text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl mx-auto mb-8 ${isDark ? 'text-[#8FA8C7]' : 'text-slate-600'}`}>
-          Criamos sites profissionais, sistemas de agendamento e pedidos, automações com inteligência artificial e soluções digitais sob medida para ajudar sua empresa a crescer.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
-          <a
-            href="#orcamento"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/25 group"
-          >
-            Solicitar orçamento
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-          </a>
-          <a
-            href="#solucoes"
-            className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold border transition-colors ${
-              isDark 
-                ? 'bg-[#0C1327] hover:bg-[#101A31] border-[#1C2739] text-[#FFFFFF]' 
-                : 'bg-white hover:bg-slate-50 border-slate-300 text-slate-900 shadow-2xs'
-            }`}
-          >
-            Conhecer soluções
-          </a>
-          {hasValidWhatsapp && (
-            <a
-              href={getWhatsAppUrl() || '#'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-lg shadow-emerald-600/20"
-            >
-              <MessageCircle className="w-4 h-4" />
-              WhatsApp Direto
-            </a>
-          )}
-        </div>
-
-        <p className="text-xs sm:text-sm font-semibold tracking-wide text-blue-400/90 uppercase">
-          Tecnologia sob medida. Atendimento próximo. Suporte contínuo.
-        </p>
       </section>
 
-      {/* 7. SERVICES SECTION */}
+      {/* SERVICES SECTION — Enhanced Image-Supported Cards */}
       <section id="solucoes" className="py-16 px-4 sm:px-6 max-w-6xl mx-auto border-t border-[#1C2739]">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-500/10 border border-blue-500/20 mb-3">
             O que construímos
           </div>
@@ -507,131 +624,288 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
             Soluções completas para a presença e operação da sua empresa
           </h2>
           <p className={`text-sm sm:text-base leading-relaxed ${isDark ? 'text-[#8FA8C7]' : 'text-slate-600'}`}>
-            Da primeira impressão na internet à automação de processos diários com tecnologia moderna.
+            Da primeira impressão na internet à automação de processos diários com tecnologia moderna e suporte dedicado.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, idx) => (
+        {/* 2-Column Responsive Service Grid with Visual Mockups */}
+        <div className="grid md:grid-cols-2 gap-8 mb-8">
+          {services.slice(0, 4).map((service, idx) => (
             <div 
               key={idx}
-              className={`p-6 rounded-2xl border transition-all flex flex-col justify-between ${
+              className={`rounded-2xl border overflow-hidden transition-all flex flex-col justify-between group ${
                 isDark 
-                  ? 'bg-[#0C1327] border-[#1C2739] hover:border-blue-500/40' 
-                  : 'bg-white border-slate-200 hover:border-blue-400 shadow-sm'
+                  ? 'bg-[#0C1327] border-[#1C2739] hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-600/5' 
+                  : 'bg-white border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-md'
               }`}
             >
               <div>
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 ${
-                  isDark ? 'bg-[#101A31] border border-[#1C2739]' : 'bg-slate-100'
-                }`}>
-                  {service.icon}
+                {/* Visual Image Header */}
+                {service.image && (
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#090D16]">
+                    <img 
+                      src={service.image} 
+                      alt={service.imageAlt || service.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transform group-hover:scale-103 transition-transform duration-500 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0C1327] via-transparent to-transparent opacity-80 pointer-events-none" />
+                    
+                    {/* Badge on Image */}
+                    <div className="absolute top-3 left-3">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-[#090D16]/90 border border-[#1C2739] text-blue-400 backdrop-blur-md shadow-md">
+                        {service.icon}
+                        {service.tag}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Card Content */}
+                <div className="p-6 sm:p-7">
+                  <h3 className="text-xl font-bold mb-2.5 tracking-tight text-white group-hover:text-blue-400 transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className={`text-xs sm:text-sm leading-relaxed mb-5 ${isDark ? 'text-[#8FA8C7]' : 'text-slate-600'}`}>
+                    {service.desc}
+                  </p>
+                  
+                  <div className="space-y-2 pt-4 border-t border-[#1C2739]/60">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                      Recursos e Vantagens:
+                    </div>
+                    {service.items.map((item, itemIdx) => (
+                      <div key={itemIdx} className="flex items-start gap-2.5 text-xs">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 shrink-0 mt-0.5" />
+                        <span className={isDark ? 'text-slate-300' : 'text-slate-700'}>{item}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold mb-2.5">{service.title}</h3>
+              </div>
+
+              {/* Card Footer CTA */}
+              <div className="px-6 pb-6 pt-2">
+                <button
+                  type="button"
+                  onClick={() => handleSelectPackageForContact(service.title)}
+                  className={`w-full py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                    isDark 
+                      ? 'bg-[#101A31] hover:bg-blue-600 hover:text-white text-slate-200 border border-[#1C2739]' 
+                      : 'bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-900 border border-slate-200'
+                  }`}
+                >
+                  <span>Solicitar este serviço</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* 5th Card: Technical Maintenance & Continuous Support (Featured Wide Format) */}
+        {services[4] && (
+          <div className={`p-6 sm:p-8 rounded-2xl border transition-all ${
+            isDark 
+              ? 'bg-gradient-to-r from-[#0C1327] via-[#101A31] to-[#0C1327] border-[#1C2739]' 
+              : 'bg-white border-slate-200 shadow-sm'
+          }`}>
+            <div className="grid lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-7">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 mb-3">
+                  <Wrench className="w-3.5 h-3.5 text-emerald-400" />
+                  {services[4].tag}
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold mb-2.5 text-white">
+                  {services[4].title}
+                </h3>
                 <p className={`text-xs sm:text-sm leading-relaxed mb-4 ${isDark ? 'text-[#8FA8C7]' : 'text-slate-600'}`}>
-                  {service.desc}
+                  {services[4].desc}
                 </p>
-                <div className="space-y-2 pt-2 border-t border-[#1C2739]/60">
-                  {service.items.map((item, itemIdx) => (
-                    <div key={itemIdx} className="flex items-start gap-2 text-xs">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 shrink-0 mt-0.5" />
+                <div className="grid sm:grid-cols-2 gap-2 text-xs">
+                  {services[4].items.map((item, itemIdx) => (
+                    <div key={itemIdx} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                       <span className={isDark ? 'text-slate-300' : 'text-slate-700'}>{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-[#1C2739]/60">
-                <button
-                  type="button"
-                  onClick={() => handleSelectPackageForContact(service.title)}
-                  className="w-full inline-flex items-center justify-center gap-1.5 text-xs font-bold text-blue-400 hover:text-blue-300 transition-colors"
-                >
-                  Solicitar este serviço <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+              <div className="lg:col-span-5 text-center lg:text-right pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#1C2739]/60 lg:pl-8">
+                <div className="inline-block p-4 rounded-xl bg-[#090D16] border border-[#1C2739] mb-4 text-left w-full sm:w-auto">
+                  <div className="text-[11px] font-bold text-white mb-1 flex items-center gap-1.5">
+                    <Shield className="w-3.5 h-3.5 text-blue-400" />
+                    Tranquilidade Operacional
+                  </div>
+                  <div className="text-[11px] text-[#8FA8C7]">
+                    Incluso em todos os planos mensais contratados.
+                  </div>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectPackageForContact('Manutenção e Suporte Técnico')}
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all shadow-md shadow-blue-600/20 cursor-pointer"
+                  >
+                    Falar sobre suporte para meu projeto
+                  </button>
+                </div>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
+        )}
       </section>
 
-      {/* 9. FOUNDING CLIENTS OFFER SECTION */}
+      {/* FOUNDING CLIENTS OFFER SECTION — 40% OFF */}
       <section id="oferta" className="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
         <div className={`p-8 sm:p-12 rounded-3xl border relative overflow-hidden ${
           isDark 
             ? 'bg-gradient-to-br from-[#0C1327] via-[#0E162E] to-[#090D16] border-blue-500/30' 
             : 'bg-gradient-to-br from-blue-50/70 via-white to-slate-50 border-blue-200 shadow-md'
         }`}>
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 mb-4">
-              Condições Especiais de Entrada
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4 leading-tight">
-              Seja um dos 10 primeiros clientes da AlanSM Solutions Brasil
-            </h2>
-            <p className={`text-base sm:text-lg leading-relaxed mb-4 ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
-              Estamos lançando nossa oferta especial para o mercado brasileiro. Os 10 primeiros clientes que assinarem um contrato de prestação de serviços terão 40% de desconto na implementação e no plano mensal contratado.
-            </p>
-            <p className={`text-sm sm:text-base leading-relaxed mb-8 ${isDark ? 'text-[#8FA8C7]' : 'text-slate-600'}`}>
-              Uma oportunidade de começar seu projeto digital com um investimento inicial reduzido e contar com suporte contínuo.
-            </p>
+          {/* Subtle background glow */}
+          <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
-            {/* Benefits List */}
-            <div className="grid sm:grid-cols-2 gap-3.5 mb-8 text-xs sm:text-sm font-medium">
-              <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>40% de desconto no valor padrão de implementação</span>
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 mb-4">
+                <Sparkles className="w-3.5 h-3.5" />
+                Condições Especiais de Entrada
               </div>
-              <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>40% de desconto na mensalidade durante os primeiros 12 meses</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Acesso total aos entregáveis e escopo acordado</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Contato direto com desenvolvedor sênior para suporte</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Preços transparentes e contrato formal de prestação de serviços</span>
-              </div>
-            </div>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4 leading-tight">
+                Seja um dos 10 primeiros clientes da AlanSM Solutions Brasil
+              </h2>
+              <p className={`text-base sm:text-lg leading-relaxed mb-4 ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
+                Estamos lançando nossa oferta especial para o mercado brasileiro. Os 10 primeiros clientes que assinarem um contrato de prestação de serviços terão 40% de desconto na implementação e no plano mensal contratado.
+              </p>
+              <p className={`text-sm sm:text-base leading-relaxed mb-8 ${isDark ? 'text-[#8FA8C7]' : 'text-slate-600'}`}>
+                Uma oportunidade de começar seu projeto digital com um investimento inicial reduzido e contar com suporte contínuo.
+              </p>
 
-            {/* Transparent Eligibility Terms Box */}
-            <div className={`p-4 rounded-xl text-xs leading-relaxed border ${
-              isDark ? 'bg-[#090D16]/80 border-[#1C2739] text-[#8FA8C7]' : 'bg-slate-100 border-slate-200 text-slate-600'
-            }`}>
-              <strong className="text-white block mb-1">Regras de Elegibilidade e Transparência:</strong>
-              A oferta é válida para os primeiros 10 clientes elegíveis que formalizarem e assinarem o contrato de prestação de serviços. A solicitação de orçamento não garante a reserva da vaga; a vaga é confirmada apenas após a assinatura do contrato. O desconto mensal de 40% é mantido durante os primeiros 12 meses de assinatura ativa. Custos eventuais de terceiros (domínio, APIs externas pagas, gateways de pagamento) são descritos na proposta e não estão embutidos na mensalidade técnica.
-            </div>
+              {/* Benefits List */}
+              <div className="grid sm:grid-cols-2 gap-3.5 mb-8 text-xs sm:text-sm font-medium">
+                <div className="flex items-center gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>40% de desconto no valor padrão de implementação</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>40% de desconto na mensalidade durante os primeiros 12 meses</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>Acesso total aos entregáveis e escopo acordado</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>Contato direto com desenvolvedor sênior para suporte</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>Preços transparentes e contrato formal de prestação de serviços</span>
+                </div>
+              </div>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
-              <a
-                href="#orcamento"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all shadow-md shadow-blue-600/30 text-center"
-              >
-                Garantir proposta com 40% OFF
-              </a>
-              {hasValidWhatsapp && (
+              {/* Transparent Eligibility Terms Box */}
+              <div className={`p-4 rounded-xl text-xs leading-relaxed border ${
+                isDark ? 'bg-[#090D16]/80 border-[#1C2739] text-[#8FA8C7]' : 'bg-slate-100 border-slate-200 text-slate-600'
+              }`}>
+                <strong className="text-white block mb-1">Regras de Elegibilidade e Transparência:</strong>
+                A oferta é válida para os primeiros 10 clientes elegíveis que formalizarem e assinarem o contrato de prestação de serviços. A solicitação de orçamento não garante a reserva da vaga; a vaga é confirmada apenas após a assinatura do contrato. O desconto mensal de 40% é mantido durante os primeiros 12 meses de assinatura ativa. Custos eventuais de terceiros (domínio, APIs externas pagas, gateways de pagamento) são descritos na proposta e não estão embutidos na mensalidade técnica.
+              </div>
+
+              <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
                 <a
-                  href={getWhatsAppUrl('Oferta de Lançamento 10 Clientes') || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all text-center"
+                  href="#orcamento"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all shadow-md shadow-blue-600/30 text-center cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  Tirar dúvidas no WhatsApp
+                  Garantir proposta com 40% OFF
                 </a>
-              )}
+                {hasValidWhatsapp && (
+                  <a
+                    href={getWhatsAppUrl('Oferta de Lançamento 10 Clientes') || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all text-center"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    Tirar dúvidas no WhatsApp
+                  </a>
+                )}
+              </div>
             </div>
+
+            {/* Right Column: Visual Breakdown Card of the 40% Offer */}
+            <div className="lg:col-span-5">
+              <div className={`p-6 sm:p-8 rounded-2xl border shadow-xl ${
+                isDark ? 'bg-[#090D16] border-[#1C2739]' : 'bg-white border-slate-200'
+              }`}>
+                <div className="flex items-center justify-between border-b border-[#1C2739] pb-4 mb-5">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Exemplo Prático</span>
+                    <h4 className="text-lg font-black text-white">Pacote Site Profissional</h4>
+                  </div>
+                  <span className="px-3 py-1 rounded-lg text-xs font-black bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+                    -40% OFF
+                  </span>
+                </div>
+
+                <div className="space-y-4 text-xs">
+                  <div className="p-3.5 rounded-xl bg-[#0C1327] border border-[#1C2739] flex items-center justify-between">
+                    <div>
+                      <div className="text-slate-400 text-[10px] uppercase font-bold">Implementação Inicial</div>
+                      <div className="text-slate-500 line-through text-xs">De R$ 1.997</div>
+                      <div className="text-white text-lg font-black">Por R$ 1.198</div>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded">
+                        Economiza R$ 799
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-[#0C1327] border border-[#1C2739] flex items-center justify-between">
+                    <div>
+                      <div className="text-slate-400 text-[10px] uppercase font-bold">Mensalidade (12 meses)</div>
+                      <div className="text-slate-500 line-through text-xs">De R$ 249/mês</div>
+                      <div className="text-white text-lg font-black">Por R$ 149/mês</div>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded">
+                        Economiza R$ 100/mês
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 text-[11px] text-[#8FA8C7] leading-relaxed border-t border-[#1C2739]/60">
+                    <span className="text-white font-bold block mb-1">Economia total no primeiro ano:</span>
+                    R$ 799 (implementação) + R$ 1.200 (12 meses de suporte) = <strong className="text-emerald-400 font-extrabold">R$ 1.999 economizados</strong> em um projeto de alto nível.
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#1C2739]">
+                  <div className="flex items-center gap-2 text-[11px] text-slate-400 mb-3">
+                    <Clock className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                    <span>Válido para as 10 primeiras empresas contratantes</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectPackageForContact('Site Profissional (Oferta 40%)')}
+                    className="w-full py-3 px-4 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 transition-colors shadow-md shadow-blue-600/20 cursor-pointer"
+                  >
+                    Requisitar proposta neste formato
+                  </button>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* 8 & 10. PRICING SECTION & CARDS */}
+      {/* PRICING SECTION & CARDS */}
       <section id="precos" className="py-16 px-4 sm:px-6 max-w-6xl mx-auto border-t border-[#1C2739]">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-500/10 border border-blue-500/20 mb-3">
@@ -652,11 +926,11 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
               className={`p-6 rounded-2xl border flex flex-col justify-between transition-all ${
                 pkg.highlight
                   ? isDark 
-                    ? 'bg-gradient-to-b from-[#101A31] to-[#0C1327] border-blue-500 shadow-xl shadow-blue-600/10 ring-1 ring-blue-500' 
+                    ? 'bg-gradient-to-b from-[#101A31] to-[#0C1327] border-blue-500 shadow-xl shadow-blue-600/15 ring-1 ring-blue-500' 
                     : 'bg-white border-blue-600 shadow-md ring-1 ring-blue-600'
                   : isDark 
-                    ? 'bg-[#0C1327] border-[#1C2739]' 
-                    : 'bg-white border-slate-200 shadow-sm'
+                    ? 'bg-[#0C1327] border-[#1C2739] hover:border-slate-700' 
+                    : 'bg-white border-slate-200 shadow-sm hover:shadow'
               }`}
             >
               <div>
@@ -736,7 +1010,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSelectPackageForContact(pkg.name)}
-                  className={`w-full py-3 px-4 rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5 ${
+                  className={`w-full py-3 px-4 rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer ${
                     pkg.highlight
                       ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-600/30'
                       : isDark
@@ -751,12 +1025,12 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
           ))}
         </div>
 
-        <div className="mt-8 text-center text-xs text-[#8FA8C7] max-w-2xl mx-auto">
+        <div className="mt-8 text-center text-xs text-[#8FA8C7] max-w-2xl mx-auto leading-relaxed">
           * Valores de lançamento com 40% de desconto válidos exclusivamente para os primeiros 10 clientes mediante assinatura de contrato. O desconto mensal de 40% é mantido nos primeiros 12 meses de contrato ativo. Serviços e consumos de APIs externas são discriminados conforme a necessidade.
         </div>
       </section>
 
-      {/* 11. HOW IT WORKS */}
+      {/* HOW IT WORKS */}
       <section id="como-funciona" className="py-16 px-4 sm:px-6 max-w-6xl mx-auto border-t border-[#1C2739]">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-500/10 border border-blue-500/20 mb-3">
@@ -774,7 +1048,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
           {steps.map((step, idx) => (
             <div 
               key={idx}
-              className={`p-6 rounded-2xl border transition-colors ${
+              className={`p-6 rounded-2xl border transition-colors relative ${
                 isDark ? 'bg-[#0C1327] border-[#1C2739]' : 'bg-white border-slate-200'
               }`}
             >
@@ -790,7 +1064,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
         </div>
       </section>
 
-      {/* 13. QUOTE REQUEST FORM */}
+      {/* QUOTE REQUEST FORM */}
       <section id="orcamento" className="py-16 px-4 sm:px-6 max-w-4xl mx-auto border-t border-[#1C2739]">
         <div className={`p-8 sm:p-12 rounded-3xl border shadow-xl ${
           isDark ? 'bg-[#0C1327] border-[#1C2739]' : 'bg-white border-slate-200'
@@ -832,7 +1106,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
                       consentimento: false
                     });
                   }}
-                  className="px-6 py-2.5 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-500 transition-colors"
+                  className="px-6 py-2.5 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-500 transition-colors cursor-pointer"
                 >
                   Enviar nova solicitação
                 </button>
@@ -1003,15 +1277,25 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
                 )}
               </button>
 
-              <p className="text-[11px] text-center text-slate-500">
-                A solicitação de orçamento é gratuita e sem compromisso.
-              </p>
+              <div className="pt-3 flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-500 text-center">
+                <span className="flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
+                  Sem compromisso
+                </span>
+                <span>•</span>
+                <span className="flex items-center gap-1">
+                  <LockIcon className="w-3.5 h-3.5 text-emerald-400" />
+                  Privacidade LGPD Garantida
+                </span>
+                <span>•</span>
+                <span>Resposta em até 24h úteis</span>
+              </div>
             </form>
           )}
         </div>
       </section>
 
-      {/* 14. FAQ SECTION */}
+      {/* FAQ SECTION */}
       <section id="faq" className="py-16 px-4 sm:px-6 max-w-4xl mx-auto border-t border-[#1C2739]">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-500/10 border border-blue-500/20 mb-3">
@@ -1038,7 +1322,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveFaq(isOpen ? null : idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-blue-400 transition-colors"
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-blue-400 transition-colors cursor-pointer"
                 >
                   <span>{faq.q}</span>
                   <ChevronDown className={`w-4 h-4 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-blue-400' : ''}`} />
@@ -1056,7 +1340,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
         </div>
       </section>
 
-      {/* 15. FINAL CALL TO ACTION */}
+      {/* FINAL CALL TO ACTION */}
       <section className="py-16 px-4 sm:px-6 max-w-6xl mx-auto border-t border-[#1C2739]">
         <div className={`p-8 sm:p-14 rounded-3xl border text-center relative overflow-hidden ${
           isDark 
@@ -1073,7 +1357,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-6">
             <a
               href="#orcamento"
-              className="w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/30"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/30 cursor-pointer"
             >
               Solicitar orçamento
             </a>
@@ -1122,7 +1406,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
               <button 
                 type="button" 
                 onClick={onNavigateHome}
-                className="hover:text-white transition-colors underline underline-offset-4"
+                className="hover:text-white transition-colors underline underline-offset-4 cursor-pointer"
               >
                 Site Internacional (PL / EN)
               </button>
@@ -1138,3 +1422,10 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
     </div>
   );
 };
+
+// Internal mini-icon for form
+const LockIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+  </svg>
+);
