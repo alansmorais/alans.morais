@@ -99,6 +99,16 @@
         }
         return result;
       },
+      async updateTenantSlug({ tenantId, slug } = {}) {
+        const id = await requireSelectedTenant(tenantId);
+        const value = String(slug || "").trim().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "")
+          .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        if (value.length < 3 || value.length > 40 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) {
+          throw new Error("Use de 3 a 40 caracteres: letras sem acentos, números e hífens.");
+        }
+        const result = await invoke("updateTenantSlug", { tenantId: id, slug: value });
+        return result;
+      },
       async acceptInvitation({ tenantId, token } = {}) {
         const id = String(tenantId || "").trim();
         const invitationToken = String(token || "").trim();
