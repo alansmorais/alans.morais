@@ -70,6 +70,13 @@ workspaceSelect.addEventListener("change",async()=>{
    const tenant=await firebaseWorkspaceAdapter.selectTenant(workspaceSelect.value);
    activeWorkspaceName=tenant.name;workspaceName.textContent=tenant.name;
    workspaceRole.textContent=(tenant.role==="owner"?"Proprietário":tenant.role==="admin"?"Administrador":"Equipa")+" · Firebase";
+   syncAccountUI({
+    name:firebaseWorkspaceSession?.user?.displayName||"",
+    email:firebaseWorkspaceSession?.user?.email||"",
+    workspaceName:tenant.name,
+    workspaceRole:workspaceRole.textContent,
+    authenticated:true
+   });
    firebaseCatalog=null;render();return;
   }
   const tenant=await workspaceAdapter.selectTenant(workspaceSelect.value);
@@ -98,6 +105,36 @@ function professionalScheduleEditor(){
  return '<section class="panel settings-card schedule-editor"><div class="panel-heading"><div><h2>Horários individuais</h2><p>Configure até dois períodos de trabalho por dia para cada profissional.</p></div></div><form id="professionalScheduleForm"><label class="schedule-person-label">Profissional <select name="professional">'+names.map(n=>'<option>'+escapeHTML(n)+'</option>').join('')+'</select></label>'+fields+'<div class="schedule-form-footer"><small>Os períodos devem estar dentro do horário da empresa e não podem sobrepor-se.</small><button class="primary-btn" type="submit">Guardar horário do profissional</button></div></form><div class="professional-schedule-summary">'+names.map(n=>'<div class="professional-schedule-row"><strong>'+escapeHTML(n)+'</strong><span>'+days.map(([label,d])=>label+': '+((state.professionalSchedules[n]?.[d]||[]).map(p=>p.start+'–'+p.end).join(' / ')||'Fechado')).join(' · ')+'</span></div>').join('')+'</div></section>';
 }
 function settings(){const days=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];return heading("Horários e funcionamento","Configure os horários da empresa e a disponibilidade individual da equipa.")+`<section class="panel settings-card schedule-editor"><div class="panel-heading"><div><h2>Funcionamento da empresa</h2><p>O horário da empresa é o limite máximo para qualquer reserva.</p></div><span class="status">Editável</span></div><form id="companyScheduleForm">${days.map((d,i)=>{const ps=state.companySchedule[i]||[],p=ps[0],q=ps[1];return `<div class="multi-period-row"><strong>${d}</strong><label><input type="checkbox" name="open-${i}" ${p?"checked":""}> Aberto</label><div class="period-fields"><span>Período 1</span><input type="time" name="start-${i}" value="${p?.start||"09:00"}"><span>até</span><input type="time" name="end-${i}" value="${p?.end||"18:00"}"><span>pausa</span><input type="time" name="break-start-${i}" value="${p?.breaks?.[0]?.start||""}"><span>até</span><input type="time" name="break-end-${i}" value="${p?.breaks?.[0]?.end||""}"></div><div class="period-fields"><span>Período 2</span><input type="time" name="start2-${i}" value="${q?.start||""}"><span>até</span><input type="time" name="end2-${i}" value="${q?.end||""}"></div></div>`}).join("")}<div class="schedule-form-footer"><small>Desmarque o dia para fechar a empresa. O intervalo é opcional.</small><button class="primary-btn" type="submit">Guardar horário da empresa</button></div></form></section>'+professionalScheduleEditor()+'<section class="panel settings-card schedule-editor"><div class="panel-heading"><div><h2>Feriados e exceções</h2><p>Datas em que a empresa estará fechada.</p></div></div><form id="exceptionForm" class="exception-form"><label>Data <input type="date" name="date" required></label><label>Motivo <input name="label" maxlength="60" placeholder="Ex.: Feriado / férias coletivas" required></label><button class="secondary-btn" type="submit">Adicionar dia fechado</button></form>${state.exceptions.map((x,i)=>`<div class="setting-row"><div><strong>${escapeHTML(x.date.split("-").reverse().join("/"))}</strong><small>${escapeHTML(x.label)}</small></div><button class="secondary-btn" data-action="remove-exception" data-index="${i}">Remover</button></div>`).join("")||'<p class="empty-state">Nenhuma exceção cadastrada.</p>'}</section><div class="demo-banner">Configurações guardadas localmente neste navegador. Ainda não são enviadas ao Google Sheets nem sincronizadas com outros dispositivos.</div>`}
+function initialsFrom(name,email){
+ const source=String(name||"").trim()||String(email||"").split("@")[0]||"AS";
+ const parts=source.split(/[\s._-]+/).filter(Boolean);
+ if(parts.length>=2)return (parts[0][0]+parts[1][0]).toUpperCase();
+ return source.slice(0,2).toUpperCase();
+}
+function syncAccountUI({name,email,workspaceName:wsName,workspaceRole:wsRole,authenticated=false}={}){
+ const displayName=String(name||"").trim()||(authenticated?(email||"Utilizador"):"Administrador");
+ const displayEmail=String(email||"").trim()||(authenticated?"Conta autenticada":"Conta de demonstração");
+ const initials=initialsFrom(name,email);
+ const profile=document.querySelector(".profile");
+ if(profile){
+  const avatar=profile.querySelector(".profile-avatar");
+  const strong=profile.querySelector("strong");
+  const small=profile.querySelector("small");
+  if(avatar)avatar.textContent=initials;
+  if(strong)strong.textContent=displayName;
+  if(small)small.textContent=displayEmail;
+ }
+ const topAvatar=document.getElementById("topAccountButton")||document.querySelector(".top-avatar");
+ if(topAvatar)topAvatar.textContent=initials;
+ window.BookingDashboardControls?.setAccountContext?.({
+  name:displayName,
+  email:displayEmail,
+  initials,
+  workspaceName:wsName||activeWorkspaceName,
+  workspaceRole:wsRole||workspaceRole?.textContent||"",
+  authenticated
+ });
+}
 function updateAppointmentsBadge(count){
  const badge=document.querySelector('.nav-item[data-view="appointments"] i');
  if(!badge)return;
@@ -131,6 +168,15 @@ function renderFirebaseView(){
    const serviceName=id=>services.find(s=>s.id===id)?.name||"Serviço";
    const items=Array.isArray(agendaResult.appointments)?agendaResult.appointments:[];
    updateAppointmentsBadge(items.length);
+   const pendingNotifications=items.filter(a=>a.status==="pending").map(a=>({
+    id:"appt-pending-"+a.id,
+    title:"Agendamento pendente",
+    message:(a.clientName||"Cliente")+" · "+serviceName(a.serviceId)+" ("+new Date(a.startAtMs).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})+")",
+    view:"appointments",
+    viewLabel:"Agendamentos",
+    read:false
+   }));
+   window.BookingDashboardControls?.setNotifications?.(pendingNotifications);
    let clients=[];
    if(state.view==="clients"||state.view==="calendar"||state.view==="appointments"){
     const clientResult=await firebaseWorkspaceAdapter.getClients({tenantId}).catch(()=>({clients:[]}));
@@ -306,14 +352,16 @@ function renderFirebaseView(){
     const currentTenant=(firebaseWorkspaceSession?.tenants||[]).find(t=>t.tenantId===tenantId);
     const slug=currentTenant?.slug||"";
     const publicUrl=window.location.origin+window.location.pathname+"?s="+encodeURIComponent(slug);
-    body=heading("Página pública de agendamento","Personalize o endereço e compartilhe a página de reservas com os seus clientes.")+
-      '<section class="panel settings-card public-link-card"><div class="panel-heading"><div><h2>Link público da empresa</h2><p>O endereço pode ser personalizado e deve ser único.</p></div><span class="status">Publicado e Ativo</span></div>'+
-      '<form id="firebasePublicSlugForm" class="public-slug-form"><div class="form-field"><label for="publicSlugInput">Endereço personalizado</label><div class="public-slug-input"><span>'+escapeHTML(window.location.origin+window.location.pathname)+'?s=</span><input id="publicSlugInput" name="slug" value="'+escapeHTML(slug)+'" minlength="3" maxlength="40" pattern="[a-zA-Z0-9-]+" autocomplete="off" required></div><small>Escolha de 3 a 40 caracteres. Use letras, números e hífens. O endereço precisa estar disponível.</small></div><button class="primary-btn" type="submit">Guardar endereço</button></form>'+
-      '<div class="setting-row public-url-row"><div><strong>Endereço público</strong><small id="publicBookingUrl">'+escapeHTML(publicUrl)+'</small></div>'+
-      '<div class="public-link-actions"><button class="secondary-btn" data-action="copy-public-link" data-url="'+escapeHTML(publicUrl)+'">Copiar link</button>'+
-      '<a class="primary-btn" style="text-decoration:none;" href="'+escapeHTML(publicUrl)+'" target="_blank" rel="noopener">Abrir agendamento online ↗</a></div></div>'+
-      '<div class="setting-row"><div><strong>Identificador da empresa</strong><small>Slug: '+escapeHTML(slug)+' · Fuso horário: '+escapeHTML(currentTenant?.timezone||"America/Sao_Paulo")+'</small></div></div>'+
-      '</section>';
+    const branding=currentTenant?.branding||{};
+    body=heading("Página pública de agendamento","Personalize a vitrine da sua empresa e compartilhe seu link de reservas.")+
+      '<section class="panel settings-card public-link-card"><div class="panel-heading"><div><h2>Endereço público</h2><p>Escolha o endereço que seus clientes vão compartilhar.</p></div><span class="status">Ativo</span></div>'+
+      '<form id="publicSlugForm" class="public-slug-form"><div class="form-field"><label for="publicSlugInput">Seu endereço personalizado</label><div class="slug-input-wrap"><span>'+escapeHTML(window.location.host+window.location.pathname+'?s=')+'</span><input id="publicSlugInput" name="slug" value="'+escapeHTML(slug)+'" minlength="3" maxlength="40" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></div><small>Use letras minúsculas, números e hífens. Mínimo de 3 caracteres.</small></div><button class="primary-btn" type="submit">Salvar endereço</button></form>'+
+      '<div class="setting-row"><div><strong>Link para seus clientes</strong><small id="publicBookingUrl">'+escapeHTML(publicUrl)+'</small></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="secondary-btn" data-action="copy-public-link" data-url="'+escapeHTML(publicUrl)+'">Copiar link</button><a class="primary-btn" style="text-decoration:none;" href="'+escapeHTML(publicUrl)+'" target="_blank" rel="noopener">Pré-visualizar página ↗</a></div></div></section>'+
+      '<section class="panel settings-card public-branding-card"><div class="panel-heading"><div><h2>Identidade da página</h2><p>Logo, apresentação, cores e estilo da página de agendamento.</p></div></div>'+
+      '<form id="publicBrandingForm" class="public-branding-form" data-current-logo="'+escapeHTML(branding.logoDataUrl||'')+'"><div class="form-grid"><div class="form-field"><label>Nome público da empresa</label><input name="name" maxlength="80" value="'+escapeHTML(branding.name||currentTenant?.name||"")+'" required></div><div class="form-field"><label>Localização</label><input name="location" maxlength="160" value="'+escapeHTML(branding.location||"")+'" placeholder="Cidade, bairro ou endereço"></div><div class="form-field"><label>WhatsApp / telefone</label><input name="phone" maxlength="40" value="'+escapeHTML(branding.phone||"")+'" placeholder="+55 ..."></div><div class="form-field"><label>Apresentação</label><textarea name="description" maxlength="400" rows="3" placeholder="Conte aos clientes sobre sua empresa">'+escapeHTML(branding.description||"")+'</textarea></div></div>'+
+      '<div class="branding-logo-field"><div><strong>Logotipo</strong><small>PNG, JPG ou WebP · até 180 KB</small></div><input type="file" name="logo" accept="image/png,image/jpeg,image/webp"><div class="logo-preview">'+(branding.logoDataUrl?'<img src="'+escapeHTML(branding.logoDataUrl)+'" alt="Logotipo atual">':'<span>Prévia do logotipo</span>')+'</div></div>'+
+      '<div class="branding-controls"><label>Cor principal <input type="color" name="primaryColor" value="'+escapeHTML(branding.primaryColor||"#4568e8")+'"></label><label>Cor de destaque <input type="color" name="accentColor" value="'+escapeHTML(branding.accentColor||"#159b72")+'"></label><label>Layout <select name="layout"><option value="classic" '+((branding.layout||"classic")==="classic"?"selected":"")+'>Clássico</option><option value="editorial" '+(branding.layout==="editorial"?"selected":"")+'>Editorial</option><option value="minimal" '+(branding.layout==="minimal"?"selected":"")+'>Minimalista</option></select></label></div>'+
+      '<div class="schedule-form-footer"><small>As alterações são salvas na conta da empresa e aparecem na página pública.</small><button class="primary-btn" type="submit">Salvar personalização</button></div></form></section>';
    }
    content.innerHTML=body+demoNotice;
   }catch(error){
@@ -350,10 +398,31 @@ window.BookingApp=Object.freeze({
    window.BookingTeam.configureLive({workspaceAdapter:adapter,tenantId:selected});
   }
   document.querySelector(".demo-pill").textContent=window.BookingFirebaseRuntime?.mode==="firebase-emulator"?"FIREBASE EMULATOR":"FIREBASE CONECTADO";
-  const profile=document.querySelector(".profile");if(profile){profile.querySelector("strong").textContent=session.user?.displayName||session.user?.email||"Utilizador";profile.querySelector("small").textContent="Conta autenticada";}
+  syncAccountUI({
+   name:session.user?.displayName||"",
+   email:session.user?.email||"",
+   workspaceName:tenant?.name||activeWorkspaceName,
+   workspaceRole:workspaceRole.textContent,
+   authenticated:true
+  });
+  // Public booking URLs are a standalone customer experience. Auth restoration may
+  // still connect the Firebase workspace, but must never render the admin dashboard
+  // into the same #content element and overwrite the public landing page.
+  if(publicSlugParam)return;
   state.view="overview";state.query="";render();
  },
- disconnectFirebaseWorkspace(){firebaseMode=false;firebaseWorkspaceAdapter=null;firebaseWorkspaceSession=null;firebaseCatalog=null;workspaceSelect.innerHTML="";document.querySelector(".demo-pill").textContent="MODO DEMONSTRAÇÃO";render();}
+ disconnectFirebaseWorkspace(){
+  firebaseMode=false;firebaseWorkspaceAdapter=null;firebaseWorkspaceSession=null;firebaseCatalog=null;
+  workspaceSelect.innerHTML="";
+  activeWorkspaceName="Barbearia Modelo";
+  workspaceName.textContent="Barbearia Modelo";
+  workspaceRole.textContent="Plano demonstração";
+  document.querySelector(".demo-pill").textContent="MODO DEMONSTRAÇÃO";
+  syncAccountUI({authenticated:false});
+  window.BookingDashboardControls?.setNotifications?.([]);
+  updateAppointmentsBadge(0);
+  render();
+ }
 });
 function toast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600);}
 function toTzMs(dateStr, timeStr, tz = "America/Sao_Paulo") {
@@ -445,6 +514,33 @@ document.addEventListener("submit",async e=>{
   await firebaseWorkspaceAdapter.saveCatalogItem(payload);
   firebaseCatalog=null;render();toast(isService?"Serviço guardado.":"Profissional guardado.");
  }catch(error){toast(error.message||"Não foi possível guardar o cadastro.");}
+});
+document.addEventListener("submit",async e=>{
+ const form=e.target;
+ if(!firebaseMode||!["publicSlugForm","publicBrandingForm"].includes(form.id))return;
+ e.preventDefault();
+ const tenantId=firebaseWorkspaceAdapter?.getSelectedTenantId();
+ const values=new FormData(form);
+ try{
+  if(form.id==="publicSlugForm"){
+   const slug=String(values.get("slug")||"").trim().toLowerCase();
+   const result=await firebaseWorkspaceAdapter.updateTenantSlug({tenantId,slug});
+   firebaseWorkspaceSession=await firebaseWorkspaceAdapter.getSession();
+   render();
+   toast(result.unchanged?"Este já é o endereço atual.":"Endereço público atualizado com sucesso.");
+   return;
+  }
+  let logoDataUrl=form.dataset.currentLogo||"";
+  const file=form.elements.logo.files?.[0];
+  if(file){
+   if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>180*1024)throw new Error("Escolha um logotipo PNG, JPG ou WebP de até 180 KB.");
+   logoDataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||""));reader.onerror=()=>reject(new Error("Não foi possível ler o logotipo."));reader.readAsDataURL(file);});
+  }
+  const branding={name:String(values.get("name")||"").trim(),location:String(values.get("location")||"").trim(),phone:String(values.get("phone")||"").trim(),description:String(values.get("description")||"").trim(),logoDataUrl,primaryColor:String(values.get("primaryColor")||"#4568e8"),accentColor:String(values.get("accentColor")||"#159b72"),layout:String(values.get("layout")||"classic")};
+  await firebaseWorkspaceAdapter.updateTenantBranding({tenantId,branding});
+  firebaseWorkspaceSession=await firebaseWorkspaceAdapter.getSession();
+  render();toast("Página pública personalizada e salva.");
+ }catch(error){toast(error.message||"Não foi possível salvar as alterações.");}
 });
 document.addEventListener("click",async e=>{
  const button=e.target.closest('[data-action]');
@@ -602,6 +698,7 @@ document.addEventListener("click",e=>{const b=e.target.closest('[data-action="re
 document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
 
 async function initPublicCustomerBooking(slug){
+ document.body.classList.add("public-booking-mode");
  const gate=document.getElementById("authGate");if(gate)gate.hidden=true;
  const sidebar=document.getElementById("sidebar");if(sidebar)sidebar.style.display="none";
  const main=document.querySelector(".main-area");if(main)main.style.marginLeft="0";
@@ -627,8 +724,21 @@ async function initPublicCustomerBooking(slug){
   const selectedServiceId=services[0]?.id||"";
   const selectedDate=isoDate(new Date(Date.now()+86400000));
 
-  content.innerHTML=`<div style="max-width:680px;margin:24px auto;padding:0 16px;"><div class="panel" style="margin-bottom:20px;text-align:center;padding:28px 20px;"><div class="brand-mark" style="margin:0 auto 12px;width:48px;height:48px;font-size:24px;">${escapeHTML(tenant.name.charAt(0))}</div><h1 style="font:800 24px Manrope;margin:0 0 6px;">${escapeHTML(tenant.name)}</h1><p style="margin:0;color:#7d8798;font-size:12px;">Agendamento online seguro e em tempo real</p></div><form id="publicBookingForm" class="panel settings-card" style="max-width:100%;"><div class="panel-heading"><div><h2>1. Selecione o serviço</h2><p>Preço e duração do serviço</p></div></div><div class="form-grid" style="grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:10px;margin-bottom:24px;">${services.map(s=>`<label style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;"><input type="radio" name="publicService" value="${escapeHTML(s.id)}" ${s.id===selectedServiceId?'checked':''}><div><strong>${escapeHTML(s.name)}</strong><small style="display:block;color:#7d8798;">${s.durationMinutes} min · ${new Intl.NumberFormat('pt-BR',{style:'currency',currency:s.currency||'BRL'}).format(s.priceMinor/100)}</small></div></label>`).join("")}</div><div class="panel-heading"><div><h2>2. Profissional</h2><p>Escolha um profissional ou qualquer disponível</p></div></div><div class="form-grid" style="grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));gap:10px;margin-bottom:24px;"><label style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;"><input type="radio" name="publicPro" value="" checked><div><strong>Qualquer profissional</strong><small style="display:block;color:#7d8798;">Primeiro disponível</small></div></label>${pros.map(p=>`<label style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;"><input type="radio" name="publicPro" value="${escapeHTML(p.id)}"><div><strong>${escapeHTML(p.name)}</strong></div></label>`).join("")}</div><div class="panel-heading"><div><h2>3. Data e horário</h2><p>Disponibilidade real da agenda</p></div></div><div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;"><div class="form-field"><label>Data</label><input type="date" id="publicBookingDate" value="${selectedDate}" min="${isoDate(today)}" required></div><div class="form-field"><label>Horário disponível</label><select id="publicBookingSlotSelect" required><option value="">A procurar horários...</option></select></div></div><p id="publicSlotMsg" class="availability-message" style="margin-top:-14px;margin-bottom:20px;"></p><div class="panel-heading"><div><h2>4. Os seus dados</h2><p>Para registo da sua reserva</p></div></div><div class="form-grid" style="gap:12px;margin-bottom:24px;"><div class="form-field"><label>Nome completo</label><input name="clientName" required maxlength="100" placeholder="Ex.: Lucas Silva"></div><div class="form-field"><label>WhatsApp / Telefone</label><input name="clientPhone" type="tel" required maxlength="30" placeholder="(11) 98888-7777"></div><div class="form-field"><label>E-mail (opcional)</label><input name="clientEmail" type="email" maxlength="254" placeholder="voce@email.com"></div><div class="form-field"><label>Observações (opcional)</label><input name="notes" maxlength="300" placeholder="Ex.: Primeira visita"></div></div><div style="border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:flex-end;"><button class="primary-btn" type="submit" id="btnConfirmPublicBooking" style="padding:14px 28px;font-size:13px;">Confirmar agendamento</button></div></form></div>`;
-
+  const branding=tenant.branding||{};
+  const primary=/^#[0-9a-fA-F]{6}$/.test(branding.primaryColor||"")?branding.primaryColor:"#4568e8";
+  const accent=/^#[0-9a-fA-F]{6}$/.test(branding.accentColor||"")?branding.accentColor:"#159b72";
+  const layout=["classic","editorial","minimal"].includes(branding.layout)?branding.layout:"classic";
+  const publicName=branding.name||tenant.name;
+  const logo=typeof branding.logoDataUrl==="string"&&/^data:image\/(png|jpeg|webp);base64,/.test(branding.logoDataUrl)?branding.logoDataUrl:"";
+  content.innerHTML=`<main class="public-site layout-${layout}" style="--site-primary:${primary};--site-accent:${accent};"><div class="site-wrap">
+   <nav class="site-nav"><div class="site-brand">${logo?'<img class="site-logo" src="'+escapeHTML(logo)+'" alt="Logo '+escapeHTML(publicName)+'">':'<span class="site-mark">'+escapeHTML(publicName.charAt(0).toUpperCase())+'</span>'}<span>${escapeHTML(publicName)}</span></div><span class="site-kicker">Agendamento online</span></nav>
+   <section class="site-hero"><div><div class="site-kicker">SEJA BEM-VINDO(A)</div><h1>${escapeHTML(publicName)}</h1><p>${escapeHTML(branding.description||"Agende seu próximo atendimento de forma simples, rápida e segura. Escolha o serviço, o profissional e o melhor horário para você.")}</p><a class="site-cta" href="#booking">Agendar agora ↓</a><div class="site-meta">${branding.location?'<span>⌖ '+escapeHTML(branding.location)+'</span>':""}${branding.phone?'<span>WhatsApp: '+escapeHTML(branding.phone)+'</span>':""}</div></div><div class="site-hero-art">${logo?'<img src="'+escapeHTML(logo)+'" alt="" style="max-width:72%;max-height:160px;object-fit:contain;filter:drop-shadow(0 5px 15px #0002)">':escapeHTML(publicName.charAt(0).toUpperCase())}</div></section>
+   <section class="site-section"><h2>Nossos serviços</h2><p>Escolha o atendimento ideal para você.</p><div class="site-cards">${services.map(s=>'<article class="site-card"><strong>'+escapeHTML(s.name)+'</strong><small>'+s.durationMinutes+' minutos de atendimento</small><div class="site-price">'+new Intl.NumberFormat('pt-BR',{style:'currency',currency:s.currency||'BRL'}).format(s.priceMinor/100)+'</div></article>').join("")||'<article class="site-card">Consulte nossos serviços disponíveis.</article>'}</div></section>
+   ${pros.length?'<section class="site-section"><h2>Conheça nossa equipe</h2><p>Profissionais preparados para atender você.</p><div class="site-cards">'+pros.map(p=>'<article class="site-card"><strong>'+escapeHTML(p.name)+'</strong><small>Profissional</small></article>').join("")+'</div></section>':""}
+   <section class="site-booking" id="booking"><div class="panel" style="padding:24px 20px;margin-bottom:16px;"><div class="site-kicker">RESERVE SEU HORÁRIO</div><h2 style="font:800 26px Manrope;margin:8px 0 5px;">Faça seu agendamento</h2><p style="font-size:12px;color:#758196;margin:0;">Selecione o serviço, profissional e horário disponíveis.</p></div>
+   <form id="publicBookingForm" class="panel settings-card" style="max-width:100%;"><div class="panel-heading"><div><h2>1. Selecione o serviço</h2><p>Preço e duração do serviço</p></div></div><div class="form-grid" style="grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:10px;margin-bottom:24px;">${services.map(s=>`<label style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;"><input type="radio" name="publicService" value="${escapeHTML(s.id)}" ${s.id===selectedServiceId?'checked':''}><div><strong>${escapeHTML(s.name)}</strong><small style="display:block;color:#7d8798;">${s.durationMinutes} min · ${new Intl.NumberFormat('pt-BR',{style:'currency',currency:s.currency||'BRL'}).format(s.priceMinor/100)}</small></div></label>`).join("")}</div><div class="panel-heading"><div><h2>2. Profissional</h2><p>Escolha um profissional ou qualquer disponível</p></div></div><div class="form-grid" style="grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));gap:10px;margin-bottom:24px;"><label style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;"><input type="radio" name="publicPro" value="" checked><div><strong>Qualquer profissional</strong><small style="display:block;color:#7d8798;">Primeiro disponível</small></div></label>${pros.map(p=>`<label style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;"><input type="radio" name="publicPro" value="${escapeHTML(p.id)}"><div><strong>${escapeHTML(p.name)}</strong></div></label>`).join("")}</div><div class="panel-heading"><div><h2>3. Data e horário</h2><p>Disponibilidade real da agenda</p></div></div><div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;"><div class="form-field"><label>Data</label><input type="date" id="publicBookingDate" value="${selectedDate}" min="${isoDate(today)}" required></div><div class="form-field"><label>Horário disponível</label><select id="publicBookingSlotSelect" required><option value="">A procurar horários...</option></select></div></div><p id="publicSlotMsg" class="availability-message" style="margin-top:-14px;margin-bottom:20px;"></p><div class="panel-heading"><div><h2>4. Seus dados</h2><p>Para confirmar sua reserva</p></div></div><div class="form-grid" style="gap:12px;margin-bottom:24px;"><div class="form-field"><label>Nome completo</label><input name="clientName" required maxlength="100" placeholder="Seu nome"></div><div class="form-field"><label>WhatsApp / Telefone</label><input name="clientPhone" type="tel" required maxlength="30" placeholder="(11) 98888-7777"></div><div class="form-field"><label>E-mail (opcional)</label><input name="clientEmail" type="email" maxlength="254" placeholder="voce@email.com"></div><div class="form-field"><label>Observações (opcional)</label><input name="notes" maxlength="300" placeholder="Alguma informação adicional"></div></div><div style="border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:flex-end;"><button class="primary-btn" type="submit" id="btnConfirmPublicBooking" style="padding:14px 28px;font-size:13px;">Confirmar agendamento</button></div></form></section>
+   <footer style="text-align:center;color:#8b95a5;font-size:10px;margin-top:35px;">Agendamento online seguro · ${escapeHTML(publicName)}</footer>
+  </div></main>`;
   const form=document.getElementById("publicBookingForm"),dateEl=document.getElementById("publicBookingDate"),slotSelect=document.getElementById("publicBookingSlotSelect"),slotMsg=document.getElementById("publicSlotMsg"),submitBtn=document.getElementById("btnConfirmPublicBooking");
 
   async function refreshSlots(){
@@ -694,20 +804,3 @@ if(publicSlugParam){
  render();
 }
 
-
-document.addEventListener("submit",async event=>{
- const form=event.target;
- if(form.id!=="firebasePublicSlugForm"||!firebaseMode)return;
- event.preventDefault();
- const button=form.querySelector('button[type="submit"]');
- const tenantId=firebaseWorkspaceAdapter?.getSelectedTenantId();
- const slug=String(form.elements.slug.value||"").trim();
- button.disabled=true;
- try{
-  const result=await firebaseWorkspaceAdapter.updateTenantSlug({tenantId,slug});
-  firebaseWorkspaceSession=await firebaseWorkspaceAdapter.getSession();
-  render();
-  toast(result.unchanged?"Este endereço já está em uso pela empresa.":"Endereço público atualizado com sucesso.");
- }catch(error){toast(error.message||"Não foi possível atualizar o endereço.");}
- finally{button.disabled=false;}
-});

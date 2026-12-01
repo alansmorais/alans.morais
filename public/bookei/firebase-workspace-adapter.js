@@ -99,16 +99,6 @@
         }
         return result;
       },
-      async updateTenantSlug({ tenantId, slug } = {}) {
-        const id = await requireSelectedTenant(tenantId);
-        const value = String(slug || "").trim().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "")
-          .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-        if (value.length < 3 || value.length > 40 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) {
-          throw new Error("Use de 3 a 40 caracteres: letras sem acentos, números e hífens.");
-        }
-        const result = await invoke("updateTenantSlug", { tenantId: id, slug: value });
-        return result;
-      },
       async acceptInvitation({ tenantId, token } = {}) {
         const id = String(tenantId || "").trim();
         const invitationToken = String(token || "").trim();
@@ -248,6 +238,18 @@
         return invoke("updateAppointmentStatus", {
           tenantId: id, appointmentId, status
         });
+      },
+      async updateTenantSlug({ tenantId, slug } = {}) {
+        const id = await requireSelectedTenant(tenantId);
+        const normalized = String(slug || "").trim().toLowerCase();
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(normalized) || normalized.length < 3 || normalized.length > 40) {
+          throw new Error("Use de 3 a 40 caracteres: letras minúsculas, números e hífens.");
+        }
+        return invoke("updateTenantSlug", { tenantId: id, slug: normalized });
+      },
+      async updateTenantBranding({ tenantId, branding } = {}) {
+        const id = await requireSelectedTenant(tenantId);
+        return invoke("updateTenantBranding", { tenantId: id, branding });
       },
       async getPublicBookingPage({ slug } = {}) {
         if (!slug) throw new Error("Endereço da empresa obrigatório.");
