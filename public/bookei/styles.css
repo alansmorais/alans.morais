@@ -52,3 +52,24 @@
 .invitation-actions button{min-height:40px}
 .invitation-card small{font-size:9px;line-height:1.6;color:#8a7955}
 @media(max-width:420px){.invitation-actions{grid-template-columns:1fr}}
+
+/* Production dashboard layout: use the full available viewport and keep long navigation reachable. */
+html,body{width:100%;min-width:320px;min-height:100%;overflow-x:hidden}
+.app-shell{width:100%;min-height:100vh;min-height:100dvh}
+.sidebar{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sidebar-bottom{padding-bottom:env(safe-area-inset-bottom)}
+.main-area{width:calc(100% - 254px);min-width:0;min-height:100vh;min-height:100dvh}
+.content{width:100%;max-width:none;margin:0;padding:34px clamp(22px,3vw,52px) 44px}
+.public-link-card{max-width:980px}
+.public-slug-form{display:flex;align-items:flex-end;gap:14px;padding:8px 0 20px}
+.public-slug-form .form-field{flex:1;min-width:0}
+.public-slug-form .form-field>small{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+.public-slug-input{display:flex;align-items:center;min-width:0;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.public-slug-input>span{padding:11px 0 11px 11px;color:#7d8798;font-size:11px;white-space:nowrap}
+.public-slug-input input{width:100%;min-width:0;border:0!important;outline:0;padding:11px!important;font:11px 'DM Sans';}
+.public-link-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.public-url-row{align-items:center;flex-wrap:wrap}
+@media(min-width:1500px){.content{padding-left:clamp(38px,3.2vw,64px);padding-right:clamp(38px,3.2vw,64px)}}
+@media(max-width:1000px){.main-area{width:calc(100% - 225px)}}
+@media(max-width:700px){.main-area{width:100%;min-height:100dvh}.content{padding:25px 16px 35px}.public-slug-form{align-items:stretch;flex-direction:column}.public-slug-input>span{font-size:9px}.public-link-actions{width:100%}.public-link-actions>*{flex:1;text-align:center}.sidebar{height:100dvh;max-height:100dvh}}
+@media(max-width:420px){.public-slug-input>span{font-size:8px}.public-slug-input input{font-size:10px!important;padding-left:7px!important}}
