@@ -306,11 +306,12 @@ function renderFirebaseView(){
     const currentTenant=(firebaseWorkspaceSession?.tenants||[]).find(t=>t.tenantId===tenantId);
     const slug=currentTenant?.slug||"";
     const publicUrl=window.location.origin+window.location.pathname+"?s="+encodeURIComponent(slug);
-    body=heading("Página pública de agendamento","Link público para os seus clientes realizarem agendamentos online.")+
-      '<section class="panel settings-card"><div class="panel-heading"><div><h2>Link público da empresa</h2><p>Compartilhe no WhatsApp, Instagram e redes sociais.</p></div><span class="status">Publicado e Ativo</span></div>'+
-      '<div class="setting-row"><div><strong>Endereço público</strong><small id="publicBookingUrl">'+escapeHTML(publicUrl)+'</small></div>'+
-      '<div style="display:flex;gap:8px;"><button class="secondary-btn" data-action="copy-public-link" data-url="'+escapeHTML(publicUrl)+'">Copiar link</button>'+
-      '<a class="primary-btn" style="text-decoration:none;" href="'+escapeHTML(publicUrl)+'" target="_blank">Abrir agendamento online ↗</a></div></div>'+
+    body=heading("Página pública de agendamento","Personalize o endereço e compartilhe a página de reservas com os seus clientes.")+
+      '<section class="panel settings-card public-link-card"><div class="panel-heading"><div><h2>Link público da empresa</h2><p>O endereço pode ser personalizado e deve ser único.</p></div><span class="status">Publicado e Ativo</span></div>'+
+      '<form id="firebasePublicSlugForm" class="public-slug-form"><div class="form-field"><label for="publicSlugInput">Endereço personalizado</label><div class="public-slug-input"><span>'+escapeHTML(window.location.origin+window.location.pathname)+'?s=</span><input id="publicSlugInput" name="slug" value="'+escapeHTML(slug)+'" minlength="3" maxlength="40" pattern="[a-zA-Z0-9-]+" autocomplete="off" required></div><small>Escolha de 3 a 40 caracteres. Use letras, números e hífens. O endereço precisa estar disponível.</small></div><button class="primary-btn" type="submit">Guardar endereço</button></form>'+
+      '<div class="setting-row public-url-row"><div><strong>Endereço público</strong><small id="publicBookingUrl">'+escapeHTML(publicUrl)+'</small></div>'+
+      '<div class="public-link-actions"><button class="secondary-btn" data-action="copy-public-link" data-url="'+escapeHTML(publicUrl)+'">Copiar link</button>'+
+      '<a class="primary-btn" style="text-decoration:none;" href="'+escapeHTML(publicUrl)+'" target="_blank" rel="noopener">Abrir agendamento online ↗</a></div></div>'+
       '<div class="setting-row"><div><strong>Identificador da empresa</strong><small>Slug: '+escapeHTML(slug)+' · Fuso horário: '+escapeHTML(currentTenant?.timezone||"America/Sao_Paulo")+'</small></div></div>'+
       '</section>';
    }
@@ -693,3 +694,20 @@ if(publicSlugParam){
  render();
 }
 
+
+document.addEventListener("submit",async event=>{
+ const form=event.target;
+ if(form.id!=="firebasePublicSlugForm"||!firebaseMode)return;
+ event.preventDefault();
+ const button=form.querySelector('button[type="submit"]');
+ const tenantId=firebaseWorkspaceAdapter?.getSelectedTenantId();
+ const slug=String(form.elements.slug.value||"").trim();
+ button.disabled=true;
+ try{
+  const result=await firebaseWorkspaceAdapter.updateTenantSlug({tenantId,slug});
+  firebaseWorkspaceSession=await firebaseWorkspaceAdapter.getSession();
+  render();
+  toast(result.unchanged?"Este endereço já está em uso pela empresa.":"Endereço público atualizado com sucesso.");
+ }catch(error){toast(error.message||"Não foi possível atualizar o endereço.");}
+ finally{button.disabled=false;}
+});
