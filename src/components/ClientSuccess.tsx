@@ -36,7 +36,7 @@ export const ClientSuccess: React.FC<ClientSuccessProps> = ({ currentLang, theme
       tag: 'Psychoterapia & Zdrowie',
     },
     {
-      previewImg: 'https://www.danielatorp.cz/wp-content/uploads/2020/05/untitled-design-7.jpg',
+      previewImg: 'https://she.alansmsolutions.com/images/daniela.jpg',
       alt: 'Daniela Torp Intimacy Coach system rezerwacji online',
       tag: 'Prywatny Kalendarz',
     },

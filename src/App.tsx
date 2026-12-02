@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Language, Theme } from './types';
+import { Language, SolutionId, Theme } from './types';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { RoiCalculator } from './components/RoiCalculator';
@@ -11,6 +11,7 @@ import { ContactModal } from './components/ContactModal';
 import { LegalModals } from './components/LegalModals';
 import { Footer } from './components/Footer';
 import { SolutionDetailView } from './components/SolutionDetailView';
+import { AlanSMBookingDetailView } from './components/AlanSMBookingDetailView';
 import { AdminDashboardModal } from './components/AdminDashboardModal';
 import { FloatingContact } from './components/FloatingContact';
 import { ReferralPage } from './components/ReferralPage';
@@ -54,11 +55,20 @@ const getInitialLanguage = (): Language => {
 };
 
 // Helper to determine initial solution from URL
-const getInitialSolution = (): 'website' | 'booking' | 'deliveryhub' | 'restaurant' | 'tracking' | 'crm' | 'referral' | null => {
+const getInitialSolution = (): SolutionId | null => {
   if (typeof window !== 'undefined') {
     const params = new URLSearchParams(window.location.search);
     const solutionParam = params.get('solution');
-    if (solutionParam === 'website' || solutionParam === 'booking' || solutionParam === 'deliveryhub' || solutionParam === 'restaurant' || solutionParam === 'tracking' || solutionParam === 'crm' || solutionParam === 'referral') {
+    if (
+      solutionParam === 'alansm-booking' ||
+      solutionParam === 'website' ||
+      solutionParam === 'booking' ||
+      solutionParam === 'deliveryhub' ||
+      solutionParam === 'restaurant' ||
+      solutionParam === 'tracking' ||
+      solutionParam === 'crm' ||
+      solutionParam === 'referral'
+    ) {
       return solutionParam;
     }
   }
@@ -111,7 +121,7 @@ const SEO_CONFIG: Record<Language, {
 export default function App() {
   const [isBrRoute, setIsBrRoute] = useState<boolean>(isBrazilRoute);
   const [currentLang, setCurrentLang] = useState<Language>(getInitialLanguage);
-  const [activeSolution, setActiveSolution] = useState<'website' | 'booking' | 'deliveryhub' | 'restaurant' | 'tracking' | 'crm' | 'referral' | null>(getInitialSolution);
+  const [activeSolution, setActiveSolution] = useState<SolutionId | null>(getInitialSolution);
 
   const [theme, setTheme] = useState<Theme>(() => {
     try {
@@ -205,6 +215,12 @@ export default function App() {
 
     if (activeSolution) {
       const solutionNames: Record<string, Record<Language, { title: string; desc: string }>> = {
+        'alansm-booking': {
+          pl: { title: 'AlanSM Booking — System Rezerwacji Online i Zarządzania Firmą | AlanSM Solutions', desc: 'Rozpocznij 7-dniowy bezpłatny okres próbny AlanSM Booking. Rezerwacje online dla klientów, zarządzanie usługami i specjalistami, godziny dostępności, panel administracyjny i publiczna strona firmy.' },
+          en: { title: 'AlanSM Booking — Online Booking & Business Management System | AlanSM Solutions', desc: 'Start your 7-day free trial of AlanSM Booking. Online booking for clients, services and professionals management, working hours, admin dashboard, and personalized public booking page.' },
+          br: { title: 'AlanSM Booking — Sistema de Agendamento Online e Gestão de Empresas | AlanSM Solutions', desc: 'Comece seu teste grátis de 7 dias do AlanSM Booking. Agendamento online para clientes, gestão de serviços e profissionais, horários e disponibilidade, painel administrativo e página pública personalizada.' },
+          es: { title: 'AlanSM Booking — Sistema de Reservas Online y Gestión de Empresas | AlanSM Solutions', desc: 'Comienza tu prueba gratuita de 7 días de AlanSM Booking. Reservas online para clientes, gestión de servicios y profesionales, horarios y disponibilidad, panel administrativo y página pública personalizada.' }
+        },
         'website': {
           pl: { title: 'Strony i Portale Biznesowe | ASM Solutions', desc: 'Szybkie strony internetowe, landing page oraz profesjonalne panele klienta o bezkompromisowej szybkości i integracji.' },
           en: { title: 'Business Websites & Portals | ASM Solutions', desc: 'Bespoke high-performance websites, landing pages, and interactive client portals.' },
@@ -319,7 +335,7 @@ export default function App() {
     setContactModalOpen(true);
   };
 
-  const handleSelectSolution = (solutionId: 'website' | 'booking' | 'deliveryhub' | 'restaurant' | 'tracking' | 'crm' | 'referral' | null) => {
+  const handleSelectSolution = (solutionId: SolutionId | null) => {
     setActiveSolution(solutionId);
     try {
       const url = new URL(window.location.href);
@@ -392,7 +408,13 @@ export default function App() {
 
       {/* Main Content */}
       <main className="space-y-6 md:space-y-8 pt-20 sm:pt-22 pb-8">
-        {activeSolution === 'referral' ? (
+        {activeSolution === 'alansm-booking' ? (
+          <AlanSMBookingDetailView
+            currentLang={currentLang}
+            theme={theme}
+            onBack={() => handleSelectSolution(null)}
+          />
+        ) : activeSolution === 'referral' ? (
           <ReferralPage 
             currentLang={currentLang}
             theme={theme}

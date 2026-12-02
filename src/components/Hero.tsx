@@ -83,15 +83,15 @@ export const Hero: React.FC<HeroProps> = ({ currentLang, theme, onOpenContact })
           </div>
 
           {/* Mockup Body Preview */}
-          <div className="relative h-56 sm:h-72 md:h-96 w-full overflow-hidden bg-slate-950">
+          <div className="relative h-56 sm:h-72 md:h-96 w-full overflow-hidden bg-white">
             <img 
-              src="https://raw.githubusercontent.com/alansmorais/alans.morais/refs/heads/main/images/clinic_klinika_dashboard_admin.png" 
-              alt="AlanSM Solutions Panel Administracyjny i Dashboard Systemu Rezerwacji Kliniki" 
+              src="/images/alansm-booking-weekly-schedule.png" 
+              alt="AlanSM Booking — Administrative Dashboard and Weekly Schedule" 
               loading="eager"
-              className="w-full h-full object-cover object-top opacity-95 transition-transform duration-500 hover:scale-[1.02]"
+              className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.01]"
             />
             <div className={`absolute inset-0 bg-gradient-to-t ${
-              isDark ? 'from-[#090d16] via-[#090d16]/20 to-transparent' : 'from-white via-white/10 to-transparent'
+              isDark ? 'from-[#090d16] via-[#090d16]/25 to-transparent' : 'from-white via-white/15 to-transparent'
             }`} />
 
             {/* Floating Live Metric Cards on the Image */}

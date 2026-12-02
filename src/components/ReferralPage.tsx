@@ -380,7 +380,7 @@ export const ReferralPage: React.FC<ReferralPageProps> = ({
             </button>
             <div className="hidden sm:flex items-center gap-2 pl-2">
               <img 
-                src="https://raw.githubusercontent.com/alansmorais/alansmsolutions/refs/heads/main/Logo_Transparent.png" 
+                src="/images/logo-transparent.png" 
                 alt="AlanSM Solutions" 
                 className="w-7 h-7 object-contain"
               />

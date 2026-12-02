@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, Globe, ArrowRight, Instagram, Facebook, Linkedin, Mail, MapPin, Sun, Moon, Shield, ChevronDown, Monitor, Calendar, Bike, Utensils, Receipt, Cpu } from 'lucide-react';
-import { Language, Theme } from '../types';
+import { Language, SolutionId, Theme } from '../types';
 import { translations } from '../translations';
 
 interface NavbarProps {
@@ -10,8 +10,8 @@ interface NavbarProps {
   onToggleTheme: () => void;
   onOpenContact: (pkg?: string, price?: string) => void;
   onOpenAdmin: () => void;
-  activeSolution: 'website' | 'booking' | 'deliveryhub' | 'restaurant' | 'tracking' | 'crm' | 'referral' | null;
-  onSelectSolution: (solutionId: 'website' | 'booking' | 'deliveryhub' | 'restaurant' | 'tracking' | 'crm' | 'referral' | null) => void;
+  activeSolution: SolutionId | null;
+  onSelectSolution: (solutionId: SolutionId | null) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -34,6 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     pl: {
       trigger: 'Systemy Live (Dema)',
       items: {
+        'alansm-booking': '★ AlanSM Booking (7 dni za darmo)',
         website: '1. Portale i Strony WWW',
         booking: '2. Prywatny System Rezerwacji',
         deliveryhub: '3. Logistyka DeliveryHub',
@@ -46,6 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     en: {
       trigger: 'Live Portals (Demos)',
       items: {
+        'alansm-booking': '★ AlanSM Booking (7-Day Free Trial)',
         website: '1. Web Portals & Sites',
         booking: '2. Private Booking System',
         deliveryhub: '3. DeliveryHub Logistics',
@@ -58,6 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     br: {
       trigger: 'Portais Live (Demos)',
       items: {
+        'alansm-booking': '★ AlanSM Booking (7 dias grátis)',
         website: '1. Portais e Páginas Web',
         booking: '2. Sistema de Agendamento',
         deliveryhub: '3. Logística DeliveryHub',
@@ -70,6 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     es: {
       trigger: 'Portales en Vivo (Demos)',
       items: {
+        'alansm-booking': '★ AlanSM Booking (7 días gratis)',
         website: '1. Portales y Sitios Web',
         booking: '2. Sistema de Reservas',
         deliveryhub: '3. Logística DeliveryHub',
@@ -200,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-13 flex items-center justify-between">
         <a href="/" className="flex items-center gap-2.5 group">
           <img 
-            src="https://raw.githubusercontent.com/alansmorais/alansmsolutions/refs/heads/main/Logo_Transparent.png" 
+            src="/images/logo-transparent.png" 
             alt="AlanSM Solutions logo" 
             className={`w-8 h-8 rounded-lg object-contain p-0.5 transition-transform group-hover:scale-105 ${
               isDark ? 'bg-slate-900 border border-slate-800' : 'bg-slate-100 border border-slate-300'

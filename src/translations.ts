@@ -48,10 +48,92 @@ export const translations = {
         deliveryDesc: 'Bez pośredników i prowizji',
         bookingTitle: 'Rezerwacje Online',
         bookingSub: '24/7 Zapisy Klientów',
-        bookingDesc: 'Automatyczne SMS & WhatsApp',
+        bookingDesc: 'Kalendarz online i panel admina',
         crmTitle: 'CRM & Integracje',
         crmSub: 'Auto-Synchronizacja',
         crmDesc: 'Płatności i bazy danych'
+      }
+    },
+    alansmBooking: {
+      badge: 'System SaaS Samoobsługowy • 7 dni za darmo',
+      name: 'AlanSM Booking',
+      subtitle: 'System Rezerwacji Online i Zarządzania Firmą',
+      desc: 'Profesjonalny system rezerwacji online i zarządzania firmą. Zarządzaj kalendarzem, usługami, specjalistami oraz własną publiczną stroną rezerwacji samodzielnie — bez konieczności umawiania konsultacji.',
+      features: [
+        'Rezerwacje online dla klientów',
+        'Zarządzanie usługami i specjalistami',
+        'Zarządzanie godzinami pracy i dostępnością',
+        'Panel administracyjny',
+        'Spersonalizowana publiczna strona firmy',
+        'Samodzielny dostęp — bez konieczności konsultacji'
+      ],
+      ctaPrimary: 'Rozpocznij 7-dniowy bezpłatny okres próbny',
+      ctaSecondaryPrefix: 'Masz już konto?',
+      ctaSecondaryAction: 'Zaloguj się',
+      detailsBtn: 'Zobacz szczegóły produktu',
+      views: {
+        dashboard: 'Panel główny',
+        schedule: 'Harmonogram tygodniowy'
+      },
+      previewAltDashboard: 'AlanSM Booking — panel administracyjny z podsumowaniem rezerwacji i harmonogramu',
+      previewAltSchedule: 'AlanSM Booking — widok tygodniowego harmonogramu rezerwacji i dostępności zespołu',
+      detail: {
+        backLabel: 'Wróć do strony głównej',
+        heroBadge: 'Produkt SaaS • Bez konsultacji • 7 dni za darmo',
+        heroTitle: 'AlanSM Booking',
+        heroSubtitle: 'System Rezerwacji Online i Zarządzania Firmą',
+        heroDesc: 'Uruchom własny system rezerwacji online w kilka minut. AlanSM Booking daje Twojej firmie przejrzysty panel administracyjny, zarządzanie usługami i specjalistami, kontrolę godzin pracy oraz indywidualną publiczną stronę rezerwacji dla klientów — w pełni samodzielnie.',
+        galleryTitle: 'Prawdziwy podgląd systemu AlanSM Booking',
+        galleryDesc: 'Przejrzysty interfejs zaprojektowany do codziennej pracy salonów, gabinetów, klinik i firm usługowych.',
+        dashboardCaption: 'Panel główny: podgląd nadchodzących wizyt, kluczowych wskaźników i zasad pracy zespołu.',
+        scheduleCaption: 'Harmonogram tygodniowy: czytelny kalendarz rezerwacji, blokad terminów i filtr według specjalisty.',
+        featuresTitle: 'Co zawiera AlanSM Booking',
+        detailedFeatures: [
+          {
+            title: 'Rezerwacje online dla klientów',
+            desc: 'Klienci wybierają usługę, specjalistę oraz wolny termin bezpośrednio na Twojej stronie rezerwacji.'
+          },
+          {
+            title: 'Zarządzanie usługami i specjalistami',
+            desc: 'Twórz katalog usług z czasem trwania i przypisuj je do poszczególnych członków zespołu.'
+          },
+          {
+            title: 'Godziny pracy i dostępność',
+            desc: 'Konfiguruj godziny otwarcia firmy, indywidualne grafiki specjalistów, urlopy oraz blokady terminów.'
+          },
+          {
+            title: 'Panel administracyjny',
+            desc: 'Zarządzaj wizytami, harmonogramem tygodniowym, bazą klientów i dostępami zespołu z jednego miejsca.'
+          },
+          {
+            title: 'Spersonalizowana publiczna strona firmy',
+            desc: 'Udostępniaj klientom dedykowany link do publicznej strony rezerwacji z nazwą i ofertą Twojej firmy.'
+          },
+          {
+            title: 'Samodzielny start bez konsultacji',
+            desc: 'Załóż konto samodzielnie i przetestuj pełne środowisko podczas 7-dniowego bezpłatnego okresu próbnego.'
+          }
+        ],
+        stepsTitle: 'Jak zacząć w 3 prostych krokach',
+        steps: [
+          {
+            step: '01',
+            title: 'Utwórz konto próbne',
+            desc: 'Kliknij przycisk rozpoczęcia 7-dniowego bezpłatnego okresu próbnego i zarejestruj przestrzeń roboczą swojej firmy.'
+          },
+          {
+            step: '02',
+            title: 'Skonfiguruj usługi i grafik',
+            desc: 'Dodaj oferowane usługi, specjalistów oraz godziny dostępności w panelu administracyjnym.'
+          },
+          {
+            step: '03',
+            title: 'Udostępnij stronę rezerwacji',
+            desc: 'Przekaż klientom swój publiczny link rezerwacji i zarządzaj nadchodzącymi wizytami z panelu.'
+          }
+        ],
+        ctaTitle: 'Gotowy, aby wypróbować AlanSM Booking?',
+        ctaDesc: 'Rozpocznij 7-dniowy bezpłatny okres próbny już teraz — bez konieczności umawiania rozmowy sprzedażowej.'
       }
     },
     roi: {
@@ -112,7 +194,7 @@ export const translations = {
         { title: 'Winiarnie, Adegas i Sklepy Specjalistyczne', desc: 'Katalog produktów, zarządzanie dostawcami i automatyzacja sprzedaży.' },
         { title: 'Kawiarnie i Piekarnie', desc: 'Błyskawiczna sprzedaż przy kasie i kontrola dziennego utargu.' },
         { title: 'Sklepy Całodobowe & Convenience', desc: 'Skanowanie kodów, praca w trybie offline i szybkie uzupełnianie braków.' },
-        { title: 'Gabinety, Salony i Trenerzy', desc: 'Prywatny kalendarz rezerwacji, płatności online i przypomnienia SMS/WhatsApp.' },
+        { title: 'Gabinety, Salony i Trenerzy', desc: 'Kalendarz rezerwacji online, zarządzanie grafikami oraz publiczna strona zapisów.' },
       ]
     },
     wizard: {
@@ -259,10 +341,92 @@ export const translations = {
         deliveryDesc: 'No intermediaries or fees',
         bookingTitle: 'Online Bookings',
         bookingSub: '24/7 Client Scheduling',
-        bookingDesc: 'Automated SMS & WhatsApp',
+        bookingDesc: 'Online schedule & admin panel',
         crmTitle: 'CRM & Integrations',
         crmSub: 'Auto-Synchronization',
         crmDesc: 'Payments and Databases'
+      }
+    },
+    alansmBooking: {
+      badge: 'Self-Service SaaS • 7-Day Free Trial',
+      name: 'AlanSM Booking',
+      subtitle: 'Online Booking & Business Management System',
+      desc: 'Professional online booking and business management system. Manage your schedule, services, professionals, and personalized public booking page independently — no consultation required.',
+      features: [
+        'Online booking for clients',
+        'Services & professionals management',
+        'Working hours & availability control',
+        'Administrative dashboard',
+        'Personalized public business page',
+        'Independent access — no consultation required'
+      ],
+      ctaPrimary: 'Start your 7-day free trial',
+      ctaSecondaryPrefix: 'Already have an account?',
+      ctaSecondaryAction: 'Sign in',
+      detailsBtn: 'View product details',
+      views: {
+        dashboard: 'Overview Dashboard',
+        schedule: 'Weekly Schedule'
+      },
+      previewAltDashboard: 'AlanSM Booking — administrative dashboard with upcoming appointments and schedule rules',
+      previewAltSchedule: 'AlanSM Booking — weekly schedule calendar with bookings, blocks, and team filter',
+      detail: {
+        backLabel: 'Back to Home',
+        heroBadge: 'Self-Service Product • No Consultation Needed • 7-Day Free Trial',
+        heroTitle: 'AlanSM Booking',
+        heroSubtitle: 'Online Booking & Business Management System',
+        heroDesc: 'Launch your own online booking system in minutes. AlanSM Booking gives your business a clean administrative dashboard, service and professional management, full control over working hours and availability, and a personalized public booking page for your clients — completely self-service.',
+        galleryTitle: 'Real AlanSM Booking Interface Preview',
+        galleryDesc: 'Designed for daily operations in salons, clinics, studios, and service businesses.',
+        dashboardCaption: 'Overview Dashboard: upcoming appointments, key operational counters, and schedule rules at a glance.',
+        scheduleCaption: 'Weekly Schedule: clear calendar view of appointments, time blocks, and filtering by professional.',
+        featuresTitle: 'What Is Included in AlanSM Booking',
+        detailedFeatures: [
+          {
+            title: 'Online booking for clients',
+            desc: 'Clients choose a service, preferred professional, and available time slot directly from your booking page.'
+          },
+          {
+            title: 'Services & professionals management',
+            desc: 'Organize your service catalog with durations and assign services to each team member.'
+          },
+          {
+            title: 'Working hours & availability control',
+            desc: 'Set business hours, individual professional schedules, time off, closures, and specific time blocks.'
+          },
+          {
+            title: 'Administrative dashboard',
+            desc: 'Manage appointments, weekly schedules, client records, and team access from a single workspace.'
+          },
+          {
+            title: 'Personalized public business page',
+            desc: 'Share a dedicated public booking link featuring your business name, services, and real-time availability.'
+          },
+          {
+            title: 'Independent onboarding without consultation',
+            desc: 'Create your account directly and explore the full workspace during your 7-day free trial.'
+          }
+        ],
+        stepsTitle: 'Get Started in 3 Simple Steps',
+        steps: [
+          {
+            step: '01',
+            title: 'Create your trial account',
+            desc: 'Click Start your 7-day free trial and register your business workspace in minutes.'
+          },
+          {
+            step: '02',
+            title: 'Configure services & hours',
+            desc: 'Add your services, team members, and working hours inside the administrative dashboard.'
+          },
+          {
+            step: '03',
+            title: 'Share your booking page',
+            desc: 'Publish your personalized business link so clients can book online while you track everything in one place.'
+          }
+        ],
+        ctaTitle: 'Ready to try AlanSM Booking?',
+        ctaDesc: 'Start your 7-day free trial directly right now — no consultation or sales call required.'
       }
     },
     roi: {
@@ -323,7 +487,7 @@ export const translations = {
         { title: 'Wine Shops & Adegas', desc: 'Stock control by category, supplier management, and POS.' },
         { title: 'Cafes & Bakeries', desc: 'Quick counter service, split bills, and daily cash flow.' },
         { title: 'Convenience Stores', desc: 'Barcode scanning, offline resilience, and fast restocking.' },
-        { title: 'Service Providers & Salons', desc: 'Private booking portals, client intake, and automated reminders.' },
+        { title: 'Service Providers & Salons', desc: 'Online booking calendars, staff availability, and public booking pages.' },
       ]
     },
     wizard: {
@@ -470,10 +634,92 @@ export const translations = {
         deliveryDesc: 'Sem intermediários ou taxas',
         bookingTitle: 'Agendamentos Online',
         bookingSub: 'Reservas 24/7',
-        bookingDesc: 'WhatsApp & SMS Automáticos',
+        bookingDesc: 'Agenda online e painel admin',
         crmTitle: 'CRM & Integrações',
         crmSub: 'Auto-Sincronização',
         crmDesc: 'Pagamentos e Banco de Dados'
+      }
+    },
+    alansmBooking: {
+      badge: 'SaaS de Autoatendimento • 7 dias grátis',
+      name: 'AlanSM Booking',
+      subtitle: 'Sistema de Agendamento Online e Gestão de Empresas',
+      desc: 'Sistema profissional de agendamentos online e gestão de empresas. Gerencie sua agenda, serviços, profissionais e página pública personalizada de forma independente — sem precisar solicitar uma consultoria.',
+      features: [
+        'Agendamento online para clientes',
+        'Gestão de serviços e profissionais',
+        'Gestão de horários e disponibilidade',
+        'Painel administrativo',
+        'Página pública personalizada da empresa',
+        'Acesso independente — sem necessidade de consultoria'
+      ],
+      ctaPrimary: 'Comece seu teste grátis de 7 dias',
+      ctaSecondaryPrefix: 'Já tem uma conta?',
+      ctaSecondaryAction: 'Entrar',
+      detailsBtn: 'Ver detalhes do produto',
+      views: {
+        dashboard: 'Painel administrativo',
+        schedule: 'Agenda semanal'
+      },
+      previewAltDashboard: 'AlanSM Booking — painel administrativo com próximos agendamentos e regras da agenda',
+      previewAltSchedule: 'AlanSM Booking — visualização de agenda semanal com horários, reservas e bloqueios da equipe',
+      detail: {
+        backLabel: 'Voltar ao Início',
+        heroBadge: 'Produto SaaS • Sem Consultoria • 7 dias grátis',
+        heroTitle: 'AlanSM Booking',
+        heroSubtitle: 'Sistema de Agendamento Online e Gestão de Empresas',
+        heroDesc: 'Coloque seu sistema de agendamentos online no ar em poucos minutos. O AlanSM Booking oferece à sua empresa um painel administrativo completo, gestão de serviços e profissionais, controle de horários e disponibilidade e uma página pública personalizada para seus clientes — com total autonomia.',
+        galleryTitle: 'Visualização real do AlanSM Booking',
+        galleryDesc: 'Interface profissional pensada para a rotina diária de salões, clínicas, estúdios e empresas de serviços.',
+        dashboardCaption: 'Painel administrativo: próximos agendamentos, indicadores principais e regras de funcionamento em um só lugar.',
+        scheduleCaption: 'Agenda semanal: calendário claro com reservas, bloqueios de horário e filtro por profissional.',
+        featuresTitle: 'O que o AlanSM Booking oferece',
+        detailedFeatures: [
+          {
+            title: 'Agendamento online para clientes',
+            desc: 'Seus clientes escolhem o serviço, o profissional e o horário disponível diretamente na página pública da sua empresa.'
+          },
+          {
+            title: 'Gestão de serviços e profissionais',
+            desc: 'Cadastre seu catálogo de serviços com duração definida e organize cada profissional da equipe.'
+          },
+          {
+            title: 'Gestão de horários e disponibilidade',
+            desc: 'Configure horários de funcionamento, escalas individuais por profissional, férias, feriados e bloqueios pontuais.'
+          },
+          {
+            title: 'Painel administrativo',
+            desc: 'Acompanhe agendamentos, agenda semanal, cadastro de clientes e acessos da equipe em um único espaço de trabalho.'
+          },
+          {
+            title: 'Página pública personalizada da empresa',
+            desc: 'Compartilhe o link público exclusivo da sua empresa com serviços e horários atualizados em tempo real.'
+          },
+          {
+            title: 'Acesso independente sem consultoria',
+            desc: 'Crie sua conta agora mesmo e explore o sistema completo durante o teste grátis de 7 dias.'
+          }
+        ],
+        stepsTitle: 'Comece em 3 passos simples',
+        steps: [
+          {
+            step: '01',
+            title: 'Crie sua conta de teste',
+            desc: 'Clique em Comece seu teste grátis de 7 dias e registre o espaço da sua empresa em poucos minutos.'
+          },
+          {
+            step: '02',
+            title: 'Configure serviços e horários',
+            desc: 'Cadastre seus serviços, profissionais e horários de atendimento direto no painel administrativo.'
+          },
+          {
+            step: '03',
+            title: 'Compartilhe sua página pública',
+            desc: 'Divulgue o link personalizado da sua empresa para receber agendamentos online e gerencie tudo pelo painel.'
+          }
+        ],
+        ctaTitle: 'Pronto para testar o AlanSM Booking?',
+        ctaDesc: 'Comece seu teste grátis de 7 dias agora mesmo — sem precisar agendar consultoria.'
       }
     },
     roi: {
@@ -510,7 +756,7 @@ export const translations = {
         { title: 'Adegas & Bebidas', desc: 'Controle por categorias, fornecedores e vendas rápidas.' },
         { title: 'Cafés & Padarias', desc: 'Atendimento ágil no balcão e fechamento de caixa diário.' },
         { title: 'Conveniências', desc: 'Leitura de código de barras e operação offline estável.' },
-        { title: 'Clínicas, Salões & Coaches', desc: 'Agendamento privado, pagamentos e lembretes automáticos.' },
+        { title: 'Clínicas, Salões & Coaches', desc: 'Agenda online, gestão de disponibilidade e página pública de reservas.' },
       ]
     },
     wizard: {
@@ -657,10 +903,92 @@ export const translations = {
         deliveryDesc: 'Sin intermediarios ni tasas',
         bookingTitle: 'Reservas Online',
         bookingSub: 'Citas 24/7',
-        bookingDesc: 'WhatsApp & SMS Automáticos',
+        bookingDesc: 'Agenda online y panel admin',
         crmTitle: 'CRM & Integraciones',
         crmSub: 'Auto-Sincronización',
         crmDesc: 'Pagos y Bases de Datos'
+      }
+    },
+    alansmBooking: {
+      badge: 'SaaS de Autoservicio • 7 días gratis',
+      name: 'AlanSM Booking',
+      subtitle: 'Sistema de Reservas Online y Gestión de Empresas',
+      desc: 'Sistema profesional de reservas online y gestión de empresas. Administra tu agenda, servicios, profesionales y página pública personalizada de forma independiente — sin necesidad de solicitar una consulta.',
+      features: [
+        'Reservas online para clientes',
+        'Gestión de servicios y profesionales',
+        'Gestión de horarios y disponibilidad',
+        'Panel administrativo',
+        'Página pública personalizada de la empresa',
+        'Acceso independiente — sin necesidad de consulta'
+      ],
+      ctaPrimary: 'Comienza tu prueba gratuita de 7 días',
+      ctaSecondaryPrefix: '¿Ya tienes una cuenta?',
+      ctaSecondaryAction: 'Iniciar sesión',
+      detailsBtn: 'Ver detalles del producto',
+      views: {
+        dashboard: 'Panel de control',
+        schedule: 'Agenda semanal'
+      },
+      previewAltDashboard: 'AlanSM Booking — panel administrativo con próximas citas y reglas de horario',
+      previewAltSchedule: 'AlanSM Booking — vista de agenda semanal con horarios, reservas y bloqueos del equipo',
+      detail: {
+        backLabel: 'Volver al Inicio',
+        heroBadge: 'Producto SaaS • Sin Consulta • 7 días gratis',
+        heroTitle: 'AlanSM Booking',
+        heroSubtitle: 'Sistema de Reservas Online y Gestión de Empresas',
+        heroDesc: 'Pon en marcha tu sistema de reservas online en minutos. AlanSM Booking ofrece a tu negocio un panel administrativo claro, gestión de servicios y profesionales, control de horarios y disponibilidad y una página pública personalizada para tus clientes — con total independencia.',
+        galleryTitle: 'Vista real del sistema AlanSM Booking',
+        galleryDesc: 'Interfaz profesional diseñada para la operación diaria de salones, clínicas, estudios y negocios de servicios.',
+        dashboardCaption: 'Panel administrativo: próximas citas, indicadores clave y reglas de horario en un solo lugar.',
+        scheduleCaption: 'Agenda semanal: calendario claro con reservas, bloqueos de horario y filtro por profesional.',
+        featuresTitle: 'Qué incluye AlanSM Booking',
+        detailedFeatures: [
+          {
+            title: 'Reservas online para clientes',
+            desc: 'Tus clientes eligen el servicio, el profesional y el horario disponible directamente en tu página pública.'
+          },
+          {
+            title: 'Gestión de servicios y profesionales',
+            desc: 'Organiza tu catálogo de servicios con duración definida y asigna cada miembro del equipo.'
+          },
+          {
+            title: 'Gestión de horarios y disponibilidad',
+            desc: 'Configura horarios de apertura, turnos individuales por profesional, vacaciones, festivos y bloqueos puntuales.'
+          },
+          {
+            title: 'Panel administrativo',
+            desc: 'Gestiona reservas, agenda semanal, clientes y accesos del equipo desde un único espacio de trabajo.'
+          },
+          {
+            title: 'Página pública personalizada de la empresa',
+            desc: 'Comparte el enlace público exclusivo de tu negocio con servicios y disponibilidad actualizada.'
+          },
+          {
+            title: 'Acceso independiente sin consulta',
+            desc: 'Crea tu cuenta ahora mismo y prueba el sistema completo durante la prueba gratuita de 7 días.'
+          }
+        ],
+        stepsTitle: 'Empieza en 3 sencillos pasos',
+        steps: [
+          {
+            step: '01',
+            title: 'Crea tu cuenta de prueba',
+            desc: 'Haz clic en Comienza tu prueba gratuita de 7 días y registra el espacio de tu empresa en minutos.'
+          },
+          {
+            step: '02',
+            title: 'Configura servicios y horarios',
+            desc: 'Añade tus servicios, profesionales y horarios de atención directamente en el panel administrativo.'
+          },
+          {
+            step: '03',
+            title: 'Comparte tu página de reservas',
+            desc: 'Difunde el enlace personalizado de tu empresa para recibir reservas online y gestiona todo desde el panel.'
+          }
+        ],
+        ctaTitle: '¿Listo para probar AlanSM Booking?',
+        ctaDesc: 'Comienza tu prueba gratuita de 7 días ahora mismo — sin necesidad de solicitar una consulta.'
       }
     },
     roi: {
@@ -697,7 +1025,7 @@ export const translations = {
         { title: 'Bodegas y Tiendas Gourmet', desc: 'Control por categorías, proveedores y ventas directas.' },
         { title: 'Cafeterías y Panaderías', desc: 'Atención rápida en mostrador y cuadre de caja diario.' },
         { title: 'Tiendas de Conveniencia', desc: 'Lector de código de barras y funcionamiento offline estable.' },
-        { title: 'Clínicas, Salones y Coaches', desc: 'Reservas privadas, cobros y recordatorios automáticos.' },
+        { title: 'Clínicas, Salones y Coaches', desc: 'Agenda online, gestión de disponibilidad y página pública de reservas.' },
       ]
     },
     wizard: {
