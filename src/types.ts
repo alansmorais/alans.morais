@@ -1,6 +1,7 @@
 export type Language = 'pl' | 'en' | 'br' | 'es';
 export type Currency = 'PLN' | 'USD' | 'BRL' | 'EUR';
 export type Theme = 'dark' | 'light';
+export type SolutionId = 'alansm-booking' | 'website' | 'booking' | 'deliveryhub' | 'restaurant' | 'tracking' | 'crm' | 'referral';
 
 export interface ProjectQuote {
   packageName: string;

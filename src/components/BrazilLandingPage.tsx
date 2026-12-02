@@ -407,7 +407,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
               className="flex items-center gap-2.5 group"
             >
               <img 
-                src="https://raw.githubusercontent.com/alansmorais/alansmsolutions/refs/heads/main/Logo_Transparent.png" 
+                src="/images/logo-transparent.png" 
                 alt="AlanSM Solutions Logo" 
                 className="w-8 h-8 object-contain"
               />
@@ -1387,7 +1387,7 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div className="flex items-center gap-3">
             <img 
-              src="https://raw.githubusercontent.com/alansmorais/alansmsolutions/refs/heads/main/Logo_Transparent.png" 
+              src="/images/logo-transparent.png" 
               alt="AlanSM Solutions" 
               className="w-7 h-7 object-contain"
             />

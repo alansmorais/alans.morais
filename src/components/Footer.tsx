@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="md:col-span-2 space-y-3">
           <div className="flex items-center gap-2.5">
             <img 
-              src="https://raw.githubusercontent.com/alansmorais/alansmsolutions/refs/heads/main/Logo_Transparent.png" 
+              src="/images/logo-transparent.png" 
               alt="AlanSM Solutions logo" 
               className={`w-8 h-8 rounded-lg object-contain p-0.5 ${
                 isDark ? 'bg-slate-900 border border-slate-800' : 'bg-slate-100 border border-slate-300'
