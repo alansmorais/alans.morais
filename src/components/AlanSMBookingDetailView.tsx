@@ -14,8 +14,8 @@ import {
 import { Language, Theme } from '../types';
 import { translations } from '../translations';
 
-export const ALANSM_BOOKING_TRIAL_URL = 'https://alansm-booking-preview.pages.dev/?register=1';
-export const ALANSM_BOOKING_SIGNIN_URL = 'https://alansm-booking-preview.pages.dev/';
+export const ALANSM_BOOKING_TRIAL_URL = 'https://alansmsolutions.com/bookei/?register=1';
+export const ALANSM_BOOKING_SIGNIN_URL = 'https://alansmsolutions.com/bookei/';
 
 interface AlanSMBookingDetailViewProps {
   currentLang: Language;
