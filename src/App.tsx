@@ -17,39 +17,100 @@ import { FloatingContact } from './components/FloatingContact';
 import { ReferralPage } from './components/ReferralPage';
 import { BrazilLandingPage } from './components/BrazilLandingPage';
 
-// Helper to detect if user is on the dedicated Brazilian landing page route (/br/)
+const GEO_API_URL = 'https://alansm-booking-api-production.alanpkmorais.workers.dev/geo';
+
+const SPANISH_COUNTRIES = new Set([
+  'ES', 'MX', 'AR', 'CO', 'CL', 'PE', 'VE', 'EC', 'GT', 'CU',
+  'BO', 'DO', 'HN', 'PY', 'SV', 'NI', 'CR', 'PA', 'UY', 'PR'
+]);
+
+const BRAZIL_TIMEZONES = new Set([
+  'America/Sao_Paulo', 'America/Fortaleza', 'America/Recife', 'America/Bahia',
+  'America/Belem', 'America/Manaus', 'America/Cuiaba', 'America/Campo_Grande',
+  'America/Porto_Velho', 'America/Boa_Vista', 'America/Rio_Branco', 'America/Maceio',
+  'America/Araguaina', 'America/Noronha', 'America/Santarem', 'Brazil/East',
+  'Brazil/West', 'Brazil/Acre', 'Brazil/DeNoronha'
+]);
+
+const SPANISH_TIMEZONE_PREFIXES = [
+  'Europe/Madrid', 'Atlantic/Canary', 'America/Mexico_City', 'America/Bogota',
+  'America/Lima', 'America/Santiago', 'America/Argentina/', 'America/Buenos_Aires',
+  'America/Caracas', 'America/Montevideo', 'America/Asuncion', 'America/La_Paz',
+  'America/Guayaquil', 'America/Havana', 'America/Santo_Domingo', 'America/Guatemala',
+  'America/Costa_Rica', 'America/Panama', 'America/El_Salvador', 'America/Managua',
+  'America/Tegucigalpa'
+];
+
+function countryToLang(countryCode: string): Language {
+  const code = String(countryCode || '').trim().toUpperCase();
+  if (code === 'PL') return 'pl';
+  if (code === 'BR' || code === 'PT') return 'br';
+  if (SPANISH_COUNTRIES.has(code)) return 'es';
+  return 'en';
+}
+
+function detectLocaleFallback(): Language {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz === 'Europe/Warsaw') return 'pl';
+    if (BRAZIL_TIMEZONES.has(tz)) return 'br';
+    if (SPANISH_TIMEZONE_PREFIXES.some(p => tz === p || tz.startsWith(p))) return 'es';
+  } catch {}
+  try {
+    const langs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ''];
+    for (const raw of langs) {
+      const l = String(raw || '').toLowerCase();
+      if (l.startsWith('pl')) return 'pl';
+      if (l.startsWith('pt')) return 'br';
+      if (l.startsWith('es')) return 'es';
+      if (l.startsWith('en')) return 'en';
+    }
+  } catch {}
+  return 'en';
+}
+
+function getLangFromPath(pathname: string): Language | null {
+  const path = String(pathname || '').toLowerCase();
+  if (path === '/pl' || path.startsWith('/pl/')) return 'pl';
+  if (path === '/br' || path.startsWith('/br/') || path === '/pt' || path.startsWith('/pt/')) return 'br';
+  if (path === '/es' || path.startsWith('/es/')) return 'es';
+  if (path === '/en' || path.startsWith('/en/')) return 'en';
+  return null;
+}
+
+// Helper to detect if user explicitly requested the standalone Brazilian campaign page (?route=br)
 const isBrazilRoute = (): boolean => {
   if (typeof window !== 'undefined') {
-    const path = window.location.pathname.toLowerCase();
     const params = new URLSearchParams(window.location.search);
-    return path === '/br' || path === '/br/' || path.startsWith('/br/') || params.get('route') === 'br';
+    return params.get('route') === 'br';
   }
   return false;
 };
 
-// Helper to determine initial language from URL path or param or storage
+// Helper to determine initial language from URL folder (/pl, /br, /es, /en), query param, or saved choice
 const getInitialLanguage = (): Language => {
   if (typeof window !== 'undefined') {
-    const path = window.location.pathname.toLowerCase();
-    if (path.startsWith('/en')) return 'en';
-    if (path.startsWith('/br') || path.startsWith('/pt')) return 'br';
-    if (path.startsWith('/es')) return 'es';
-    if (path.startsWith('/pl')) return 'pl';
+    const fromPath = getLangFromPath(window.location.pathname);
+    if (fromPath) return fromPath;
 
     const params = new URLSearchParams(window.location.search);
-    const langParam = params.get('lang') as Language;
+    const langParam = (params.get('lang') || '').toLowerCase() as Language;
     if (langParam && ['pl', 'en', 'br', 'es'].includes(langParam)) {
       return langParam;
     }
 
     try {
-      const saved = localStorage.getItem('user_lang') as Language;
+      const saved = (localStorage.getItem('user_lang_manual') || localStorage.getItem('user_lang')) as Language;
       if (saved && ['pl', 'en', 'br', 'es'].includes(saved)) {
         return saved;
       }
     } catch (e) {
       console.warn('localStorage is blocked or unavailable:', e);
     }
+
+    return detectLocaleFallback();
   }
   return 'pl';
 };
@@ -88,7 +149,7 @@ const SEO_CONFIG: Record<Language, {
     title: 'ASM Solutions | Automatyzacja Biznesu, Systemy Rezerwacji i DeliveryHub Kraków',
     desc: 'ASM Solutions tworzy niezależne systemy rezerwacji online, platformy zamówień DeliveryHub bez prowizji (0%), integracje CRM i automatyzacje dla firm.',
     locale: 'pl_PL',
-    canonical: 'https://alansmsolutions.com/',
+    canonical: 'https://alansmsolutions.com/pl/',
     ogTitle: 'ASM Solutions | Automatyzacja Biznesu i Systemy Cyfrowe',
     ogDesc: 'Zaoszczędź 20% prowizji. Niezależne systemy rezerwacji wizyt, platformy zamówień gastronomicznych bez pośredników i procesy CRM.'
   },
@@ -96,7 +157,7 @@ const SEO_CONFIG: Record<Language, {
     title: 'ASM Solutions | Business Automation, Booking Systems & DeliveryHub Platforms',
     desc: 'ASM Solutions builds independent online booking calendars, 0% commission DeliveryHub food ordering systems, CRM workflows, and digital solutions.',
     locale: 'en_US',
-    canonical: 'https://alansmsolutions.com/?lang=en',
+    canonical: 'https://alansmsolutions.com/en/',
     ogTitle: 'ASM Solutions | Business Automation & Digital Engineering',
     ogDesc: 'Save 20% in marketplace fees. Custom online booking systems, direct food ordering without third parties, and automated CRM pipelines.'
   },
@@ -104,7 +165,7 @@ const SEO_CONFIG: Record<Language, {
     title: 'ASM Solutions | Automação Comercial, Sistemas de Agendamento e DeliveryHub',
     desc: 'ASM Solutions cria sistemas próprios de agendamento online, plataformas DeliveryHub sem comissões (taxa 0%), integrações CRM e automações para negócios.',
     locale: 'pt_BR',
-    canonical: 'https://alansmsolutions.com/?lang=br',
+    canonical: 'https://alansmsolutions.com/br/',
     ogTitle: 'ASM Solutions | Automação e Sistemas Digitais',
     ogDesc: 'Economize até 20% em taxas de marketplaces. Sistemas próprios de agendamento, plataformas de delivery direto e automação de processos.'
   },
@@ -112,7 +173,7 @@ const SEO_CONFIG: Record<Language, {
     title: 'ASM Solutions | Automatización de Negocios, Sistemas de Reservas y DeliveryHub',
     desc: 'ASM Solutions desarrolla sistemas privados de reservas online, plataformas de pedidos DeliveryHub sin comisiones (0%), CRM y automatizaciones empresariales.',
     locale: 'es_ES',
-    canonical: 'https://alansmsolutions.com/?lang=es',
+    canonical: 'https://alansmsolutions.com/es/',
     ogTitle: 'ASM Solutions | Automatización y Sistemas Digitales',
     ogDesc: 'Ahorre el 20% en comisiones de plataformas intermediarias. Sistemas propios de reservas, pedidos a domicilio directos y automatización CRM.'
   }
@@ -154,6 +215,60 @@ export default function App() {
     }
   });
   const [adminDashboardOpen, setAdminDashboardOpen] = useState(false);
+
+  // Automatic geo-location folder redirect on root (/) — never interrupts explicit /pl, /br, /es, /en visits or crawlers
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const path = window.location.pathname;
+    if (path !== '/' && path !== '/index.html') return;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('route') || params.has('solution')) return;
+
+    const ua = navigator.userAgent || '';
+    if (/bot|crawl|spider|slurp|facebookexternalhit|linkedinbot|whatsapp|preview/i.test(ua)) return;
+
+    const explicitLang = (params.get('lang') || '').toLowerCase() as Language;
+    if (explicitLang && ['pl', 'br', 'es', 'en'].includes(explicitLang)) {
+      params.delete('lang');
+      const qs = params.toString();
+      window.location.replace(`/${explicitLang}/${qs ? `?${qs}` : ''}${window.location.hash}`);
+      return;
+    }
+
+    try {
+      const manual = localStorage.getItem('user_lang_manual') as Language;
+      if (manual && ['pl', 'br', 'es', 'en'].includes(manual)) {
+        window.location.replace(`/${manual}/${window.location.search}${window.location.hash}`);
+        return;
+      }
+    } catch {}
+
+    let cancelled = false;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 1200);
+
+    fetch(GEO_API_URL, { signal: controller.signal })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (cancelled) return;
+        const country = typeof data?.country === 'string' ? data.country : '';
+        const targetLang = country ? countryToLang(country) : detectLocaleFallback();
+        window.location.replace(`/${targetLang}/${window.location.search}${window.location.hash}`);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        const targetLang = detectLocaleFallback();
+        window.location.replace(`/${targetLang}/${window.location.search}${window.location.hash}`);
+      })
+      .finally(() => window.clearTimeout(timeoutId));
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, []);
   
   // Sync discount to storage
   useEffect(() => {
@@ -355,19 +470,18 @@ export default function App() {
     setCurrentLang(lang);
     try {
       localStorage.setItem('user_lang', lang);
+      localStorage.setItem('user_lang_manual', lang);
     } catch (e) {
       console.warn('localStorage is blocked or unavailable:', e);
     }
-    
-    // Update browser URL without refreshing so search crawlers and share links have dedicated URLs
+
+    // Update browser URL cleanly to /pl/, /br/, /es/, /en/ without reloading
     try {
       const url = new URL(window.location.href);
-      if (lang === 'pl') {
-        url.searchParams.delete('lang');
-      } else {
-        url.searchParams.set('lang', lang);
-      }
-      window.history.pushState({ lang, project: null, solution: activeSolution }, '', url.toString());
+      url.searchParams.delete('lang');
+      const qs = url.searchParams.toString();
+      const targetUrl = `/${lang}/${qs ? `?${qs}` : ''}${url.hash}`;
+      window.history.pushState({ lang, project: null, solution: activeSolution }, '', targetUrl);
     } catch (e) {
       console.error(e);
     }
