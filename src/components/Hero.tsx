@@ -85,7 +85,7 @@ export const Hero: React.FC<HeroProps> = ({ currentLang, theme, onOpenContact })
           {/* Mockup Body Preview */}
           <div className="relative h-56 sm:h-72 md:h-96 w-full overflow-hidden bg-white">
             <img 
-              src="/images/alansm-booking-weekly-schedule.png" 
+              src="/images/alansm-booking-weekly-schedule.png?v=2" 
               alt="AlanSM Booking — Administrative Dashboard and Weekly Schedule" 
               loading="eager"
               className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.01]"

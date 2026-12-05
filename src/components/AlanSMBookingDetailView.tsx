@@ -181,7 +181,7 @@ export const AlanSMBookingDetailView: React.FC<AlanSMBookingDetailViewProps> = (
             </div>
             <div className="bg-white">
               <img
-                src="/images/alansm-booking-dashboard.png"
+                src="/images/alansm-booking-dashboard.png?v=2"
                 alt={t.previewAltDashboard}
                 loading="eager"
                 className="w-full h-auto block object-contain"
@@ -224,7 +224,7 @@ export const AlanSMBookingDetailView: React.FC<AlanSMBookingDetailViewProps> = (
             </div>
             <div className="bg-white">
               <img
-                src="/images/alansm-booking-weekly-schedule.png"
+                src="/images/alansm-booking-weekly-schedule.png?v=2"
                 alt={t.previewAltSchedule}
                 loading="lazy"
                 className="w-full h-auto block object-contain"

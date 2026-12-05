@@ -178,8 +178,8 @@ export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, the
                 <img
                   src={
                     previewView === 'dashboard'
-                      ? '/images/alansm-booking-dashboard.png'
-                      : '/images/alansm-booking-weekly-schedule.png'
+                      ? '/images/alansm-booking-dashboard.png?v=2'
+                      : '/images/alansm-booking-weekly-schedule.png?v=2'
                   }
                   alt={
                     previewView === 'dashboard'
