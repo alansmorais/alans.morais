@@ -16,6 +16,21 @@ import { translations } from '../translations';
 
 export const ALANSM_BOOKING_TRIAL_URL = 'https://alansmsolutions.com/bookei/?register=1';
 export const ALANSM_BOOKING_SIGNIN_URL = 'https://alansmsolutions.com/bookei/';
+export const ALANSM_BOOKING_PL_TRIAL_URL = 'https://alansmsolutions.com/rezerwacje/?register=1';
+export const ALANSM_BOOKING_PL_SIGNIN_URL = 'https://alansmsolutions.com/rezerwacje/';
+
+export function getAlanSMBookingUrls(lang: Language) {
+  if (lang === 'pl') {
+    return {
+      trialUrl: ALANSM_BOOKING_PL_TRIAL_URL,
+      signinUrl: ALANSM_BOOKING_PL_SIGNIN_URL
+    };
+  }
+  return {
+    trialUrl: ALANSM_BOOKING_TRIAL_URL,
+    signinUrl: ALANSM_BOOKING_SIGNIN_URL
+  };
+}
 
 interface AlanSMBookingDetailViewProps {
   currentLang: Language;
@@ -31,6 +46,7 @@ export const AlanSMBookingDetailView: React.FC<AlanSMBookingDetailViewProps> = (
   const isDark = theme === 'dark';
   const t = translations[currentLang]?.alansmBooking || translations.pl.alansmBooking;
   const d = t.detail;
+  const { trialUrl, signinUrl } = getAlanSMBookingUrls(currentLang);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -93,7 +109,7 @@ export const AlanSMBookingDetailView: React.FC<AlanSMBookingDetailViewProps> = (
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3.5">
             <a
-              href={ALANSM_BOOKING_TRIAL_URL}
+              href={trialUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/25 hover:scale-[1.01]"
@@ -103,7 +119,7 @@ export const AlanSMBookingDetailView: React.FC<AlanSMBookingDetailViewProps> = (
             </a>
 
             <a
-              href={ALANSM_BOOKING_SIGNIN_URL}
+              href={signinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-xs font-semibold border transition-colors ${
@@ -342,7 +358,7 @@ export const AlanSMBookingDetailView: React.FC<AlanSMBookingDetailViewProps> = (
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
           <a
-            href={ALANSM_BOOKING_TRIAL_URL}
+            href={trialUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/25"
@@ -352,7 +368,7 @@ export const AlanSMBookingDetailView: React.FC<AlanSMBookingDetailViewProps> = (
           </a>
 
           <a
-            href={ALANSM_BOOKING_SIGNIN_URL}
+            href={signinUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={`text-xs font-semibold transition-colors ${

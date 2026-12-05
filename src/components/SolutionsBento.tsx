@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Globe, Calendar, Bike, Utensils, Receipt, Cpu, ArrowRight, CheckCircle2, Sparkles, LogIn } from 'lucide-react';
 import { Language, SolutionId, Theme } from '../types';
 import { translations } from '../translations';
-import { ALANSM_BOOKING_SIGNIN_URL, ALANSM_BOOKING_TRIAL_URL } from './AlanSMBookingDetailView';
+import { getAlanSMBookingUrls } from './AlanSMBookingDetailView';
 
 interface SolutionsBentoProps {
   currentLang: Language;
@@ -14,6 +14,7 @@ interface SolutionsBentoProps {
 export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, theme, onOpenContact, onSelectSolution }) => {
   const t = translations[currentLang]?.solutions || translations.pl.solutions;
   const bookingProduct = translations[currentLang]?.alansmBooking || translations.pl.alansmBooking;
+  const { trialUrl: bookingTrialUrl, signinUrl: bookingSigninUrl } = getAlanSMBookingUrls(currentLang);
   const isDark = theme === 'dark';
   const [previewView, setPreviewView] = useState<'dashboard' | 'schedule'>('dashboard');
 
@@ -125,7 +126,7 @@ export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, the
             <div className="pt-1 space-y-2.5">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                 <a
-                  href={ALANSM_BOOKING_TRIAL_URL}
+                  href={bookingTrialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/25 hover:scale-[1.01]"
@@ -156,7 +157,7 @@ export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, the
                   {bookingProduct.ctaSecondaryPrefix}
                 </span>
                 <a
-                  href={ALANSM_BOOKING_SIGNIN_URL}
+                  href={bookingSigninUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-blue-500 hover:text-blue-400 underline underline-offset-2 transition-colors"
