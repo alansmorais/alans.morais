@@ -5,6 +5,7 @@ import {
   Check,
   ChevronDown,
   Clock,
+  ExternalLink,
   Globe,
   LayoutDashboard,
   LogIn,
@@ -17,7 +18,7 @@ import {
   X
 } from 'lucide-react';
 import { Language, Theme } from '../types';
-import { BOOKING_SITE_COPY } from '../data/bookingSiteCopy';
+import { BOOKING_SITE_COPY, PortfolioCategory } from '../data/bookingSiteCopy';
 import { getAlanSMBookingUrls } from './AlanSMBookingDetailView';
 
 interface BookingLandingProps {
@@ -50,7 +51,14 @@ export const BookingLanding: React.FC<BookingLandingProps> = ({
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [previewTab, setPreviewTab] = useState<'dashboard' | 'schedule'>('dashboard');
+  const [portfolioCategory, setPortfolioCategory] = useState<PortfolioCategory>('all');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const visibleProjects =
+    portfolioCategory === 'all'
+      ? copy.portfolio.projects
+      : copy.portfolio.projects.filter(p => p.category === portfolioCategory);
+  const categoryLabelMap = Object.fromEntries(copy.portfolio.categories.map(c => [c.id, c.label]));
 
   const featureIcons = [Calendar, Clock, Users, ShieldCheck, Globe, LayoutDashboard];
 
@@ -94,6 +102,9 @@ export const BookingLanding: React.FC<BookingLandingProps> = ({
             </a>
             <a href="#custom" className={`${muted} hover:text-blue-500 transition-colors`}>
               {copy.nav.custom}
+            </a>
+            <a href="#portfolio" className={`${muted} hover:text-blue-500 transition-colors`}>
+              {copy.nav.portfolio}
             </a>
             <a href="#faq" className={`${muted} hover:text-blue-500 transition-colors`}>
               {copy.nav.faq}
@@ -218,6 +229,9 @@ export const BookingLanding: React.FC<BookingLandingProps> = ({
               </a>
               <a href="#custom" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
                 {copy.nav.custom}
+              </a>
+              <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
+                {copy.nav.portfolio}
               </a>
               <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="py-1.5">
                 {copy.nav.faq}
@@ -557,6 +571,129 @@ export const BookingLanding: React.FC<BookingLandingProps> = ({
                   <h3 className={`text-sm font-bold mb-1.5 ${headingColor}`}>{seg.name}</h3>
                   <p className={`text-xs leading-relaxed ${muted}`}>{seg.desc}</p>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Categorized Portfolio / Works Built */}
+        <section id="portfolio" className="py-16 sm:py-20">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="max-w-2xl mx-auto text-center mb-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-blue-500 mb-2">
+                {copy.portfolio.eyebrow}
+              </p>
+              <h2 className={`text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 ${headingColor}`}>
+                {copy.portfolio.title}
+              </h2>
+              <p className={`text-sm sm:text-base ${muted}`}>{copy.portfolio.subtitle}</p>
+            </div>
+
+            {/* Category Filter Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-9" role="tablist" aria-label="Portfolio categories">
+              {copy.portfolio.categories.map(cat => {
+                const count =
+                  cat.id === 'all'
+                    ? copy.portfolio.projects.length
+                    : copy.portfolio.projects.filter(p => p.category === cat.id).length;
+                const active = portfolioCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setPortfolioCategory(cat.id)}
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border transition-all ${
+                      active
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-lg shadow-blue-600/20'
+                        : isDark
+                        ? 'bg-slate-900/80 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:text-slate-950'
+                    }`}
+                  >
+                    <span>{cat.label}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                        active
+                          ? 'bg-white/20 text-white'
+                          : isDark
+                          ? 'bg-slate-800 text-slate-400'
+                          : 'bg-slate-100 text-slate-500'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Filtered Project Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {visibleProjects.map(project => (
+                <article
+                  key={project.id}
+                  className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition-all group hover:border-blue-500/45 ${surface}`}
+                >
+                  <div>
+                    <div
+                      className={`h-44 overflow-hidden relative flex items-center justify-center ${
+                        project.imageFit === 'contain'
+                          ? 'bg-white p-6'
+                          : isDark
+                          ? 'bg-slate-950'
+                          : 'bg-slate-100'
+                      }`}
+                    >
+                      <img
+                        src={project.image}
+                        alt={`${project.name} — ${project.role}`}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className={
+                          project.imageFit === 'contain'
+                            ? 'max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500'
+                            : 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
+                        }
+                      />
+                      <span
+                        className={`absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-md border ${
+                          isDark
+                            ? 'bg-slate-950/80 text-blue-300 border-slate-700/80'
+                            : 'bg-white/90 text-blue-700 border-slate-200'
+                        }`}
+                      >
+                        {categoryLabelMap[project.category] || project.category}
+                      </span>
+                    </div>
+
+                    <div className="p-5">
+                      <h3 className={`text-base font-extrabold mb-1 ${headingColor}`}>{project.name}</h3>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-blue-500 mb-2.5">
+                        {project.role}
+                      </p>
+                      <p className={`text-xs leading-relaxed ${muted}`}>{project.desc}</p>
+                    </div>
+                  </div>
+
+                  <div className="px-5 pb-5">
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${
+                        isDark
+                          ? 'border-slate-700 bg-slate-800/70 text-slate-100 hover:bg-blue-600 hover:border-blue-600 hover:text-white'
+                          : 'border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-900 hover:border-slate-900 hover:text-white'
+                      }`}
+                    >
+                      <Globe className="w-3.5 h-3.5" />
+                      <span>{copy.portfolio.visitLabel}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </article>
               ))}
             </div>
           </div>

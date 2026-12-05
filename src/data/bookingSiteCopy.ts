@@ -1,5 +1,18 @@
 import { Language } from '../types';
 
+export type PortfolioCategory = 'all' | 'beauty' | 'therapy' | 'tourism' | 'saas';
+
+export interface PortfolioProject {
+  id: string;
+  category: Exclude<PortfolioCategory, 'all'>;
+  name: string;
+  role: string;
+  desc: string;
+  url: string;
+  image: string;
+  imageFit?: 'cover' | 'contain';
+}
+
 export interface BookingCopy {
   seoTitle: string;
   seoDesc: string;
@@ -7,6 +20,7 @@ export interface BookingCopy {
     features: string;
     pricing: string;
     custom: string;
+    portfolio: string;
     faq: string;
     signin: string;
     cta: string;
@@ -60,6 +74,14 @@ export interface BookingCopy {
     title: string;
     items: { name: string; desc: string }[];
   };
+  portfolio: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    visitLabel: string;
+    categories: { id: PortfolioCategory; label: string }[];
+    projects: PortfolioProject[];
+  };
   faq: {
     eyebrow: string;
     title: string;
@@ -91,6 +113,7 @@ export const BOOKING_SITE_COPY: Record<Language, BookingCopy> = {
       features: 'Funkcje',
       pricing: 'Cennik',
       custom: 'Systemy dedykowane',
+      portfolio: 'Realizacje',
       faq: 'FAQ',
       signin: 'Zaloguj się',
       cta: '7 dni za darmo'
@@ -190,6 +213,81 @@ export const BOOKING_SITE_COPY: Record<Language, BookingCopy> = {
         { name: 'Konsultanci i specjaliści', desc: 'Proste umawianie spotkań 1:1 i pełna kontrola nad wolnymi oknami w tygodniu.' }
       ]
     },
+    portfolio: {
+      eyebrow: 'ZREALIZOWANE PROJEKTY',
+      title: 'Prace i wdrożenia pogrupowane według kategorii',
+      subtitle: 'Prawdziwe strony, systemy rezerwacji i platformy zbudowane dla klientów w Polsce i Brazylii.',
+      visitLabel: 'Otwórz projekt na żywo',
+      categories: [
+        { id: 'all', label: 'Wszystkie' },
+        { id: 'beauty', label: 'Beauty & Salony' },
+        { id: 'therapy', label: 'Terapia & Coaching' },
+        { id: 'tourism', label: 'Turystyka' },
+        { id: 'saas', label: 'Systemy SaaS' }
+      ],
+      projects: [
+        {
+          id: 'alansm-booking-pl',
+          category: 'saas',
+          name: 'AlanSM Booking (PL & BR)',
+          role: 'Platforma rezerwacji online SaaS',
+          desc: 'Wielofirmowy system rezerwacji z grafikiem tygodniowym, publiczną stroną firmy oraz płatnościami BLIK i Pix.',
+          url: 'https://alansmsolutions.com/rezerwacje/',
+          image: '/images/alansm-booking-weekly-schedule.png',
+          imageFit: 'cover'
+        },
+        {
+          id: 'joanna-filek',
+          category: 'therapy',
+          name: 'Joanna Filek',
+          role: 'Psychoterapia · Kraków',
+          desc: 'Strona gabinetu psychoterapii wraz z przejrzystą ścieżką umawiania wizyt i kontaktem dla pacjentów.',
+          url: 'https://joannafilek.com/',
+          image: 'https://joannafilek.com/images/joanna.png',
+          imageFit: 'cover'
+        },
+        {
+          id: 'daniela-torp',
+          category: 'therapy',
+          name: 'Daniela Torp',
+          role: 'Intimacy Coach · Prywatny kalendarz',
+          desc: 'Dedykowana strona ekspercka i prywatny system rezerwacji sesji indywidualnych online.',
+          url: 'https://she.alansmsolutions.com/',
+          image: 'https://she.alansmsolutions.com/images/daniela.jpg',
+          imageFit: 'cover'
+        },
+        {
+          id: 'salao-michelly',
+          category: 'beauty',
+          name: 'Salão da Michelly',
+          role: 'Salon urody i rezerwacje',
+          desc: 'Spersonalizowana witryna salonu z prezentacją usług i wygodnym umawianiem wizyt.',
+          url: 'https://www.salaodamichelly.alansmsolutions.com/',
+          image: 'https://raw.githubusercontent.com/alansmorais/salaomichelly/refs/heads/main/Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png',
+          imageFit: 'contain'
+        },
+        {
+          id: 'jessica-franco',
+          category: 'beauty',
+          name: 'Jessica Franco',
+          role: 'Nail Designer & Salon',
+          desc: 'Nowoczesna wizytówka stylistki paznokci z portfolio i szybką rezerwacją terminów.',
+          url: 'https://jessicafranco.alansmsolutions.com/',
+          image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=600&auto=format&fit=crop',
+          imageFit: 'cover'
+        },
+        {
+          id: 'litoral-em-movimento',
+          category: 'tourism',
+          name: 'Litoral em Movimento',
+          role: 'Turystyka i wycieczki',
+          desc: 'Platforma lokalnych atrakcji i rezerwacji doświadczeń turystycznych na wybrzeżu São Paulo.',
+          url: 'https://www.litoralemmovimento.alansmsolutions.com/',
+          image: 'https://www.litoralemmovimento.alansmsolutions.com/images/logo.jpg',
+          imageFit: 'contain'
+        }
+      ]
+    },
     faq: {
       eyebrow: 'NAJCZĘSTSZE PYTANIA',
       title: 'Wszystko, co warto wiedzieć przed startem',
@@ -240,6 +338,7 @@ export const BOOKING_SITE_COPY: Record<Language, BookingCopy> = {
       features: 'Recursos',
       pricing: 'Planos',
       custom: 'Sob medida',
+      portfolio: 'Portfólio',
       faq: 'Dúvidas',
       signin: 'Entrar',
       cta: '7 dias grátis'
@@ -339,6 +438,81 @@ export const BOOKING_SITE_COPY: Record<Language, BookingCopy> = {
         { name: 'Consultores e autônomos', desc: 'Agendamento direto 1:1 com controle total da sua disponibilidade semanal.' }
       ]
     },
+    portfolio: {
+      eyebrow: 'PROJETOS REALIZADOS',
+      title: 'Trabalhos entregues organizados por categoria',
+      subtitle: 'Sites reais, sistemas de agendamento e plataformas publicadas para clientes no Brasil e na Polônia.',
+      visitLabel: 'Visitar projeto ao vivo',
+      categories: [
+        { id: 'all', label: 'Todos' },
+        { id: 'beauty', label: 'Beleza & Salões' },
+        { id: 'therapy', label: 'Terapia & Coaching' },
+        { id: 'tourism', label: 'Turismo' },
+        { id: 'saas', label: 'Plataformas SaaS' }
+      ],
+      projects: [
+        {
+          id: 'alansm-booking-br',
+          category: 'saas',
+          name: 'AlanSM Booking (BR & PL)',
+          role: 'Sistema SaaS de Agendamento Online',
+          desc: 'Plataforma multiempresa com agenda semanal, página pública personalizada e liberação via Pix e BLIK.',
+          url: 'https://alansmsolutions.com/bookei/',
+          image: '/images/alansm-booking-weekly-schedule.png',
+          imageFit: 'cover'
+        },
+        {
+          id: 'salao-michelly',
+          category: 'beauty',
+          name: 'Salão da Michelly',
+          role: 'Salão de Beleza & Reservas',
+          desc: 'Site personalizado de salão com vitrine de serviços e experiência direta de agendamento.',
+          url: 'https://www.salaodamichelly.alansmsolutions.com/',
+          image: 'https://raw.githubusercontent.com/alansmorais/salaomichelly/refs/heads/main/Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png',
+          imageFit: 'contain'
+        },
+        {
+          id: 'jessica-franco',
+          category: 'beauty',
+          name: 'Jessica Franco',
+          role: 'Nail Designer & Estúdio',
+          desc: 'Portal elegante para nail designer com portfólio de trabalhos e reserva rápida de horários.',
+          url: 'https://jessicafranco.alansmsolutions.com/',
+          image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=600&auto=format&fit=crop',
+          imageFit: 'cover'
+        },
+        {
+          id: 'joanna-filek',
+          category: 'therapy',
+          name: 'Joanna Filek',
+          role: 'Psicoterapia · Cracóvia',
+          desc: 'Plataforma profissional de psicoterapia com informações claras e agendamento de consultas.',
+          url: 'https://joannafilek.com/',
+          image: 'https://joannafilek.com/images/joanna.png',
+          imageFit: 'cover'
+        },
+        {
+          id: 'daniela-torp',
+          category: 'therapy',
+          name: 'Daniela Torp',
+          role: 'Intimacy Coach · Agenda Privada',
+          desc: 'Site autoral com calendário privado de sessões individuais e atendimento internacional.',
+          url: 'https://she.alansmsolutions.com/',
+          image: 'https://she.alansmsolutions.com/images/daniela.jpg',
+          imageFit: 'cover'
+        },
+        {
+          id: 'litoral-em-movimento',
+          category: 'tourism',
+          name: 'Litoral em Movimento',
+          role: 'Turismo & Experiências',
+          desc: 'Portal de passeios e experiências turísticas no Litoral Norte de São Paulo.',
+          url: 'https://www.litoralemmovimento.alansmsolutions.com/',
+          image: 'https://www.litoralemmovimento.alansmsolutions.com/images/logo.jpg',
+          imageFit: 'contain'
+        }
+      ]
+    },
     faq: {
       eyebrow: 'PERGUNTAS FREQUENTES',
       title: 'Tire suas dúvidas antes de começar',
@@ -389,6 +563,7 @@ export const BOOKING_SITE_COPY: Record<Language, BookingCopy> = {
       features: 'Features',
       pricing: 'Pricing',
       custom: 'Custom Systems',
+      portfolio: 'Portfolio',
       faq: 'FAQ',
       signin: 'Sign in',
       cta: '7-day free trial'
@@ -488,6 +663,81 @@ export const BOOKING_SITE_COPY: Record<Language, BookingCopy> = {
         { name: 'Consultants & Specialists', desc: 'Simple direct appointment booking with full control over weekly hours.' }
       ]
     },
+    portfolio: {
+      eyebrow: 'SELECTED WORK',
+      title: 'Projects built — organized by category',
+      subtitle: 'Real live websites, custom booking portals, and SaaS platforms shipped for clients in Poland & Brazil.',
+      visitLabel: 'Visit live project',
+      categories: [
+        { id: 'all', label: 'All' },
+        { id: 'beauty', label: 'Beauty & Salons' },
+        { id: 'therapy', label: 'Therapy & Coaching' },
+        { id: 'tourism', label: 'Tourism' },
+        { id: 'saas', label: 'SaaS Platforms' }
+      ],
+      projects: [
+        {
+          id: 'alansm-booking-en',
+          category: 'saas',
+          name: 'AlanSM Booking (PL & BR)',
+          role: 'Multi-tenant Online Booking SaaS',
+          desc: 'Full appointment SaaS with weekly schedule, branded public booking pages, and BLIK / Pix billing.',
+          url: 'https://alansmsolutions.com/rezerwacje/',
+          image: '/images/alansm-booking-weekly-schedule.png',
+          imageFit: 'cover'
+        },
+        {
+          id: 'joanna-filek',
+          category: 'therapy',
+          name: 'Joanna Filek',
+          role: 'Psychotherapy · Kraków',
+          desc: 'Clinical practice website with clear appointment booking flow for therapy clients.',
+          url: 'https://joannafilek.com/',
+          image: 'https://joannafilek.com/images/joanna.png',
+          imageFit: 'cover'
+        },
+        {
+          id: 'daniela-torp',
+          category: 'therapy',
+          name: 'Daniela Torp',
+          role: 'Intimacy Coach · Private Calendar',
+          desc: 'Bespoke coaching brand portal with private 1-on-1 session scheduling.',
+          url: 'https://she.alansmsolutions.com/',
+          image: 'https://she.alansmsolutions.com/images/daniela.jpg',
+          imageFit: 'cover'
+        },
+        {
+          id: 'salao-michelly',
+          category: 'beauty',
+          name: 'Salão da Michelly',
+          role: 'Beauty Salon & Booking',
+          desc: 'Custom salon web presence with service showcase and direct client booking.',
+          url: 'https://www.salaodamichelly.alansmsolutions.com/',
+          image: 'https://raw.githubusercontent.com/alansmorais/salaomichelly/refs/heads/main/Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png',
+          imageFit: 'contain'
+        },
+        {
+          id: 'jessica-franco',
+          category: 'beauty',
+          name: 'Jessica Franco',
+          role: 'Nail Designer & Studio',
+          desc: 'Modern nail studio showcase and direct booking portal built for mobile visitors.',
+          url: 'https://jessicafranco.alansmsolutions.com/',
+          image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=600&auto=format&fit=crop',
+          imageFit: 'cover'
+        },
+        {
+          id: 'litoral-em-movimento',
+          category: 'tourism',
+          name: 'Litoral em Movimento',
+          role: 'Tourism & Experiences',
+          desc: 'Regional tourism & local activity portal on the northern coast of São Paulo.',
+          url: 'https://www.litoralemmovimento.alansmsolutions.com/',
+          image: 'https://www.litoralemmovimento.alansmsolutions.com/images/logo.jpg',
+          imageFit: 'contain'
+        }
+      ]
+    },
     faq: {
       eyebrow: 'FAQ',
       title: 'Quick answers before you start',
@@ -538,6 +788,7 @@ export const BOOKING_SITE_COPY: Record<Language, BookingCopy> = {
       features: 'Funciones',
       pricing: 'Precios',
       custom: 'A medida',
+      portfolio: 'Proyectos',
       faq: 'Preguntas',
       signin: 'Iniciar sesión',
       cta: '7 días gratis'
@@ -635,6 +886,81 @@ export const BOOKING_SITE_COPY: Record<Language, BookingCopy> = {
         { name: 'Estudios de tatuaje', desc: 'Gestiona sesiones y bloqueos desde tu enlace en bio.' },
         { name: 'Entrenadores personales', desc: 'Organiza clases y sesiones 1:1 sin caos en WhatsApp.' },
         { name: 'Consultores', desc: 'Reserva directa con control total de tus horas disponibles.' }
+      ]
+    },
+    portfolio: {
+      eyebrow: 'PROYECTOS REALIZADOS',
+      title: 'Trabajos entregados organizados por categoría',
+      subtitle: 'Webs reales, portales de citas y plataformas SaaS publicadas para clientes en Polonia y Brasil.',
+      visitLabel: 'Ver proyecto en vivo',
+      categories: [
+        { id: 'all', label: 'Todos' },
+        { id: 'beauty', label: 'Belleza y Salones' },
+        { id: 'therapy', label: 'Terapia y Coaching' },
+        { id: 'tourism', label: 'Turismo' },
+        { id: 'saas', label: 'Plataformas SaaS' }
+      ],
+      projects: [
+        {
+          id: 'alansm-booking-es',
+          category: 'saas',
+          name: 'AlanSM Booking (PL & BR)',
+          role: 'Plataforma SaaS de Citas Online',
+          desc: 'Sistema multiempresa con agenda semanal, página pública personalizada y pagos BLIK / Pix.',
+          url: 'https://alansmsolutions.com/bookei/',
+          image: '/images/alansm-booking-weekly-schedule.png',
+          imageFit: 'cover'
+        },
+        {
+          id: 'joanna-filek',
+          category: 'therapy',
+          name: 'Joanna Filek',
+          role: 'Psicoterapia · Cracovia',
+          desc: 'Sitio web clínico con reservas claras para sesiones presenciales y online.',
+          url: 'https://joannafilek.com/',
+          image: 'https://joannafilek.com/images/joanna.png',
+          imageFit: 'cover'
+        },
+        {
+          id: 'daniela-torp',
+          category: 'therapy',
+          name: 'Daniela Torp',
+          role: 'Intimacy Coach · Agenda Privada',
+          desc: 'Portal de coaching con calendario privado de sesiones 1 a 1.',
+          url: 'https://she.alansmsolutions.com/',
+          image: 'https://she.alansmsolutions.com/images/daniela.jpg',
+          imageFit: 'cover'
+        },
+        {
+          id: 'salao-michelly',
+          category: 'beauty',
+          name: 'Salão da Michelly',
+          role: 'Salón de Belleza y Reservas',
+          desc: 'Web personalizada con catálogo de servicios y reserva directa de turnos.',
+          url: 'https://www.salaodamichelly.alansmsolutions.com/',
+          image: 'https://raw.githubusercontent.com/alansmorais/salaomichelly/refs/heads/main/Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png',
+          imageFit: 'contain'
+        },
+        {
+          id: 'jessica-franco',
+          category: 'beauty',
+          name: 'Jessica Franco',
+          role: 'Nail Designer & Estudio',
+          desc: 'Portafolio moderno y portal de citas optimizado para móvil.',
+          url: 'https://jessicafranco.alansmsolutions.com/',
+          image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=600&auto=format&fit=crop',
+          imageFit: 'cover'
+        },
+        {
+          id: 'litoral-em-movimento',
+          category: 'tourism',
+          name: 'Litoral em Movimento',
+          role: 'Turismo y Experiencias',
+          desc: 'Portal de turismo local y excursiones en la costa de São Paulo.',
+          url: 'https://www.litoralemmovimento.alansmsolutions.com/',
+          image: 'https://www.litoralemmovimento.alansmsolutions.com/images/logo.jpg',
+          imageFit: 'contain'
+        }
       ]
     },
     faq: {
