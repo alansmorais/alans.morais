@@ -7,4 +7,8 @@
     color: #0B132B;
     -webkit-font-smoothing: antialiased;
   }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
 }
