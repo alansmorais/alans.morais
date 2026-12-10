@@ -12,3 +12,30 @@
     scroll-margin-top: 84px;
   }
 }
+
+@keyframes portfolio-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.portfolio-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: portfolio-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.portfolio-marquee-viewport:hover .portfolio-marquee-track,
+.portfolio-marquee-viewport:focus-within .portfolio-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-marquee-track {
+    animation: none;
+  }
+}
