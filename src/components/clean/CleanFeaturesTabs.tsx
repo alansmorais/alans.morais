@@ -20,7 +20,7 @@ export const CleanFeaturesTabs: React.FC<CleanFeaturesTabsProps> = ({ currentLan
       return (
         <img
           src="/images/alansm-booking-weekly-schedule.png?v=2"
-          alt="AlanSM Booking weekly calendar"
+          alt="Bookei weekly calendar"
           loading="lazy"
           className="w-full h-auto rounded-2xl shadow-2xl border border-slate-700 bg-white"
         />
@@ -30,7 +30,7 @@ export const CleanFeaturesTabs: React.FC<CleanFeaturesTabsProps> = ({ currentLan
       return (
         <img
           src="/images/alansm-booking-dashboard.png?v=2"
-          alt="AlanSM Booking dashboard"
+          alt="Bookei dashboard"
           loading="lazy"
           className="w-full h-auto rounded-2xl shadow-2xl border border-slate-700 bg-white"
         />
@@ -91,7 +91,7 @@ export const CleanFeaturesTabs: React.FC<CleanFeaturesTabsProps> = ({ currentLan
               A
             </div>
             <div>
-              <div className="text-xs font-extrabold text-[#0B132B]">AlanSM Studio</div>
+              <div className="text-xs font-extrabold text-[#0B132B]">Bookei Studio</div>
               <div className="text-[10px] text-slate-500 flex items-center gap-1">
                 <Globe className="w-3 h-3 text-blue-500" />
                 <span>{currentLang === 'pl' ? '/rezerwacje/?company=studio' : '/bookei/?company=studio'}</span>

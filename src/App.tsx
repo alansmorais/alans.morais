@@ -114,22 +114,22 @@ const SEO_CONFIG: Record<
   { title: string; desc: string; locale: string }
 > = {
   pl: {
-    title: 'AlanSM Booking | System Rezerwacji Online dla Firm — 0% Prowizji, 7 Dni Za Darmo',
+    title: 'Bookei | System Rezerwacji Online dla Firm — 0% Prowizji, 7 Dni Za Darmo',
     desc: 'Własna strona rezerwacji online, kalendarz tygodniowy i panel firmy bez prowizji (0%). Testuj 7 dni za darmo — oferta startowa 20 zł/mies. przez BLIK.',
     locale: 'pl_PL',
   },
   br: {
-    title: 'AlanSM Booking | Sistema de Agendamento Online — 0% Comissão, 7 Dias Grátis',
+    title: 'Bookei | Sistema de Agendamento Online — 0% Comissão, 7 Dias Grátis',
     desc: 'Sua própria página de agendamento online, agenda semanal e painel administrativo sem comissão (0%). Teste 7 dias grátis — oferta fundadora R$ 20/mês via Pix.',
     locale: 'pt_BR',
   },
   es: {
-    title: 'AlanSM Booking | Sistema de Reservas Online — 0% Comisión, 7 Días Gratis',
+    title: 'Bookei | Sistema de Reservas Online — 0% Comisión, 7 Días Gratis',
     desc: 'Tu propia página de reservas online, agenda semanal y panel de gestión sin comisiones (0%). Prueba 7 días gratis.',
     locale: 'es_ES',
   },
   en: {
-    title: 'AlanSM Booking | Online Booking System for Businesses — 0% Commission, 7 Days Free',
+    title: 'Bookei | Online Booking System for Businesses — 0% Commission, 7 Days Free',
     desc: 'Your own branded online booking page, weekly team calendar, and admin dashboard with 0% commission. Start your 7-day free trial in 5 minutes.',
     locale: 'en_US',
   },

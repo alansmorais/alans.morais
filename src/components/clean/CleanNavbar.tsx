@@ -55,12 +55,12 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
           >
             <img
               src="/images/logo-transparent.png"
-              alt="AlanSM Solutions"
+              alt="Bookei by AlanSM Solutions"
               className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 p-1 object-contain"
             />
-            <div className="flex items-baseline gap-1">
-              <span className="font-extrabold text-lg tracking-tight text-white">AlanSM</span>
-              <span className="font-medium text-lg tracking-tight text-blue-400">Booking</span>
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-extrabold text-xl tracking-tight text-white">Bookei</span>
+              <span className="text-[11px] font-medium text-blue-400/90 hidden sm:inline">by AlanSM</span>
             </div>
           </a>
 

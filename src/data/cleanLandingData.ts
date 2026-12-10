@@ -253,8 +253,8 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       titleHighlight: 'gdy czeka na odpowiedź',
       titleSuffix: 'w wiadomościach',
       subtitle:
-        'Jesteś w trakcie wizyty. Klient nie czeka i rezerwuje u konkurencji. Z AlanSM Booking wybiera wolną godzinę od razu na Twojej stronie — 24/7.',
-      withoutTitle: 'Bez AlanSM Booking',
+        'Jesteś w trakcie wizyty. Klient nie czeka i rezerwuje u konkurencji. Z Bookei wybiera wolną godzinę od razu na Twojej stronie — 24/7.',
+      withoutTitle: 'Bez Bookei',
       withoutBadge: '6 wiadomości czeka',
       withoutMessages: [
         'Hej, masz coś wolnego w sobotę?',
@@ -263,7 +263,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
         'Halo, widziałaś moją wiadomość?',
       ],
       withoutFoot: 'Odpisujesz dopiero wieczorem. Połowa klientów już umówiła się gdzie indziej.',
-      withTitle: 'Z AlanSM Booking',
+      withTitle: 'Z Bookei',
       withBadge: '0 wiadomości do odpisywania',
       withBookings: [
         { time: 'Sob 09:00', client: 'Katarzyna N.', service: 'Manicure hybrydowy', status: 'Potwierdzona' },
@@ -568,7 +568,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       items: [
         {
           q: 'Jak działa 7-dniowy bezpłatny okres próbny?',
-          a: 'Zakładasz konto w 2 minuty bez podawania karty płatniczej. Przez pełne 7 dni korzystasz ze wszystkich funkcji AlanSM Booking — własnej strony rezerwacji, kalendarza i panelu zarządzania.',
+          a: 'Zakładasz konto w 2 minuty bez podawania karty płatniczej. Przez pełne 7 dni korzystasz ze wszystkich funkcji Bookei — własnej strony rezerwacji, kalendarza i panelu zarządzania.',
         },
         {
           q: 'Czy naprawdę płacę 0% prowizji od rezerwacji?',
@@ -595,7 +595,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
     footer: {
       tagline: 'Niezależne systemy rezerwacji online i nowoczesne oprogramowanie dla firm w Europie i Ameryce Południowej.',
       navTitle: 'Nawigacja',
-      productTitle: 'AlanSM Booking',
+      productTitle: 'Bookei',
       languagesTitle: 'Języki',
       contactTitle: 'Kontakt',
       tryFree: 'Testuj 7 dni za darmo',
@@ -685,8 +685,8 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       titleHighlight: 'enquanto esperam',
       titleSuffix: 'sua resposta no WhatsApp',
       subtitle:
-        'Você está atendendo. O cliente cansa de esperar e marca com outro profissional. Com o AlanSM Booking, ele escolhe o horário sozinho na hora — 24h por dia.',
-      withoutTitle: 'Sem o AlanSM Booking',
+        'Você está atendendo. O cliente cansa de esperar e marca com outro profissional. Com o Bookei, ele escolhe o horário sozinho na hora — 24h por dia.',
+      withoutTitle: 'Sem o Bookei',
       withoutBadge: '6 mensagens esperando',
       withoutMessages: [
         'Oi, tem horário sábado?',
@@ -695,7 +695,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
         'Oi, viu minha mensagem?',
       ],
       withoutFoot: 'Você responde só à noite. Metade já marcou em outro lugar.',
-      withTitle: 'Com o AlanSM Booking',
+      withTitle: 'Com o Bookei',
       withBadge: '0 mensagens para responder',
       withBookings: [
         { time: 'Sáb 09:00', client: 'Lucas Ferreira', service: 'Corte masculino', status: 'Confirmado' },
@@ -1027,7 +1027,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
     footer: {
       tagline: 'Sistemas próprios de agendamento online e engenharia digital limpa para empresas no Brasil e na Europa.',
       navTitle: 'Navegação',
-      productTitle: 'AlanSM Booking',
+      productTitle: 'Bookei',
       languagesTitle: 'Idiomas',
       contactTitle: 'Contato',
       tryFree: 'Testar 7 dias grátis',
@@ -1117,8 +1117,8 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       titleHighlight: 'mientras esperan',
       titleSuffix: 'tu respuesta por WhatsApp',
       subtitle:
-        'Estás atendiendo. El cliente se cansa de esperar y reserva en otro sitio. Con AlanSM Booking elige su hora al instante en tu página — 24/7.',
-      withoutTitle: 'Sin AlanSM Booking',
+        'Estás atendiendo. El cliente se cansa de esperar y reserva en otro sitio. Con Bookei elige su hora al instante en tu página — 24/7.',
+      withoutTitle: 'Sin Bookei',
       withoutBadge: '6 mensajes esperando',
       withoutMessages: [
         'Hola, ¿tienes hueco el sábado?',
@@ -1127,7 +1127,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
         '¿Viste mi mensaje?',
       ],
       withoutFoot: 'Respondes por la noche. La mitad ya reservó en otro lugar.',
-      withTitle: 'Con AlanSM Booking',
+      withTitle: 'Con Bookei',
       withBadge: '0 mensajes por responder',
       withBookings: [
         { time: 'Sáb 09:00', client: 'Laura M.', service: 'Manicura', status: 'Confirmada' },
@@ -1455,7 +1455,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
     footer: {
       tagline: 'Sistemas independientes de reservas online e ingeniería digital limpia para negocios en Europa y LATAM.',
       navTitle: 'Navegación',
-      productTitle: 'AlanSM Booking',
+      productTitle: 'Bookei',
       languagesTitle: 'Idiomas',
       contactTitle: 'Contacto',
       tryFree: 'Probar 7 días gratis',
@@ -1545,8 +1545,8 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       titleHighlight: 'while waiting',
       titleSuffix: 'for a chat reply',
       subtitle:
-        'You are busy with a client. They get tired of waiting and book elsewhere. With AlanSM Booking, they pick an open slot on your page instantly — 24/7.',
-      withoutTitle: 'Without AlanSM Booking',
+        'You are busy with a client. They get tired of waiting and book elsewhere. With Bookei, they pick an open slot on your page instantly — 24/7.',
+      withoutTitle: 'Without Bookei',
       withoutBadge: '6 messages waiting',
       withoutMessages: [
         'Hi, anything free this Saturday?',
@@ -1555,7 +1555,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
         'Hey, did you see my message?',
       ],
       withoutFoot: 'You reply late at night. Half of them already booked somewhere else.',
-      withTitle: 'With AlanSM Booking',
+      withTitle: 'With Bookei',
       withBadge: '0 messages to answer',
       withBookings: [
         { time: 'Sat 09:00', client: 'Emma Taylor', service: 'Manicure & Care', status: 'Confirmed' },
@@ -1883,7 +1883,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
     footer: {
       tagline: 'Independent online booking systems and clean digital engineering for businesses across Europe and Latin America.',
       navTitle: 'Navigation',
-      productTitle: 'AlanSM Booking',
+      productTitle: 'Bookei',
       languagesTitle: 'Languages',
       contactTitle: 'Contact',
       tryFree: 'Start 7-day free trial',

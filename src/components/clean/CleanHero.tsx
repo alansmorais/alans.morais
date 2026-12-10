@@ -226,7 +226,7 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang }) => {
                     <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white">
                       <img
                         src="/images/alansm-booking-weekly-schedule.png?v=2"
-                        alt="AlanSM Booking weekly calendar preview"
+                        alt="Bookei weekly calendar preview"
                         loading="eager"
                         className="w-full h-36 object-cover object-left-top"
                       />
@@ -244,7 +244,7 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang }) => {
                 <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white shadow-xl">
                   <img
                     src="/images/alansm-booking-weekly-schedule.png?v=2"
-                    alt="AlanSM Booking weekly calendar"
+                    alt="Bookei weekly calendar"
                     loading="eager"
                     className="w-full h-auto block"
                   />
@@ -255,7 +255,7 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang }) => {
                 <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white shadow-xl">
                   <img
                     src="/images/alansm-booking-dashboard.png?v=2"
-                    alt="AlanSM Booking dashboard"
+                    alt="Bookei dashboard"
                     loading="eager"
                     className="w-full h-auto block"
                   />
