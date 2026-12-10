@@ -24,19 +24,21 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
   const { trialUrl, signinUrl } = getAlanSMBookingUrls(currentLang);
 
   return (
-    <footer className="bg-[#0B132B] text-slate-300 pt-16 pb-10">
+    <footer className="bg-[#060911] text-slate-300 pt-16 pb-10">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         {/* Top Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
           {/* Brand + Socials */}
           <div className="md:col-span-4 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
-                <span className="text-white font-extrabold text-base">A</span>
-              </div>
+              <img
+                src="/images/logo-transparent.png"
+                alt="AlanSM Solutions"
+                className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 p-1 object-contain"
+              />
               <div className="flex items-baseline gap-1">
                 <span className="font-extrabold text-lg text-white">AlanSM</span>
-                <span className="font-medium text-lg text-slate-400">Solutions</span>
+                <span className="font-medium text-lg text-blue-400">Solutions</span>
               </div>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xs">
@@ -48,7 +50,7 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 hover:border-blue-500/50 text-white flex items-center justify-center transition-colors"
               >
                 <Instagram className="w-4 h-4" />
               </a>
@@ -57,7 +59,7 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 hover:border-blue-500/50 text-white flex items-center justify-center transition-colors"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
@@ -66,14 +68,14 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 hover:border-blue-500/50 text-white flex items-center justify-center transition-colors"
               >
                 <Facebook className="w-4 h-4" />
               </a>
               <a
                 href="mailto:kontakt@alansmsolutions.com"
                 aria-label="Email"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 hover:border-blue-500/50 text-white flex items-center justify-center transition-colors"
               >
                 <Mail className="w-4 h-4" />
               </a>
@@ -85,10 +87,10 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">{t.navTitle}</h4>
             <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
               <li><a href="#features" className="hover:text-white transition-colors">{nav.features}</a></li>
+              <li><a href="#segments" className="hover:text-white transition-colors">{nav.segments}</a></li>
               <li><a href="#how-it-works" className="hover:text-white transition-colors">{nav.howItWorks}</a></li>
               <li><a href="#pricing" className="hover:text-white transition-colors">{nav.pricing}</a></li>
               <li><a href="#portfolio" className="hover:text-white transition-colors">{nav.portfolio}</a></li>
-              <li><a href="#faq" className="hover:text-white transition-colors">{nav.faq}</a></li>
             </ul>
           </div>
 
@@ -131,15 +133,15 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{t.location}</p>
             <a
               href="mailto:kontakt@alansmsolutions.com"
-              className="block text-xs sm:text-sm text-blue-400 hover:text-blue-300 transition-colors break-all"
+              className="block text-xs sm:text-sm text-blue-400 hover:text-sky-300 transition-colors break-all"
             >
               kontakt@alansmsolutions.com
             </a>
           </div>
         </div>
 
-        {/* Sleek Translucent CTA Banner (Pratti-inspired footer banner) */}
-        <div className="my-8 rounded-2xl bg-white/[0.06] border border-white/10 px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        {/* Sleek Dark-Blue CTA Banner */}
+        <div className="my-8 rounded-2xl bg-[#111a2e] border border-blue-500/25 px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <p className="font-bold text-sm sm:text-base text-white">{t.bannerTitle}</p>
             <p className="text-xs text-slate-400 mt-0.5">{t.bannerSub}</p>
@@ -147,7 +149,7 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
           <button
             type="button"
             onClick={() => onOpenContact('Custom Booking / Web Project', '')}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-[#0B132B] hover:bg-blue-50 text-xs sm:text-sm font-bold shrink-0 transition-colors"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shrink-0 transition-colors shadow-lg shadow-blue-600/20"
           >
             <span>{t.bannerCta}</span>
             <ArrowUpRight className="w-4 h-4" />

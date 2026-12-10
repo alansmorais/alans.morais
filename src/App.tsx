@@ -4,6 +4,7 @@ import { CleanNavbar } from './components/clean/CleanNavbar';
 import { CleanHero } from './components/clean/CleanHero';
 import { CleanComparison } from './components/clean/CleanComparison';
 import { CleanHowItWorks } from './components/clean/CleanHowItWorks';
+import { CleanSegments } from './components/clean/CleanSegments';
 import { CleanFeaturesTabs } from './components/clean/CleanFeaturesTabs';
 import { CleanPricing } from './components/clean/CleanPricing';
 import { CleanPortfolio } from './components/clean/CleanPortfolio';
@@ -195,10 +196,10 @@ export default function App() {
     };
   }, []);
 
-  // Ensure crisp light background
+  // Ensure signature deep dark-blue background
   useEffect(() => {
-    document.documentElement.classList.remove('dark');
-    document.body.style.backgroundColor = '#ffffff';
+    document.documentElement.classList.add('dark');
+    document.body.style.backgroundColor = '#090d16';
   }, []);
 
   // Dynamic SEO metadata per language
@@ -267,7 +268,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#0B132B] antialiased">
+    <div className="min-h-screen bg-[#090d16] text-[#f1f5f9] antialiased">
       <CleanNavbar
         currentLang={currentLang}
         onLanguageChange={handleLanguageChange}
@@ -279,7 +280,7 @@ export default function App() {
           <div className="pt-8 pb-16">
             <AlanSMBookingDetailView
               currentLang={currentLang}
-              theme="light"
+              theme="dark"
               onBack={() => handleSelectSolution(null)}
             />
           </div>
@@ -288,6 +289,7 @@ export default function App() {
             <CleanHero currentLang={currentLang} />
             <CleanComparison currentLang={currentLang} />
             <CleanHowItWorks currentLang={currentLang} />
+            <CleanSegments currentLang={currentLang} />
             <CleanFeaturesTabs currentLang={currentLang} />
             <CleanPricing currentLang={currentLang} onOpenContact={handleOpenContact} />
             <CleanPortfolio currentLang={currentLang} />
@@ -309,14 +311,14 @@ export default function App() {
         onClose={() => setContactModalOpen(false)}
         initialPackage={selectedPackage}
         currentLang={currentLang}
-        theme="light"
+        theme="dark"
       />
 
       <LegalModals
         type={legalModalType}
         onClose={() => setLegalModalType(null)}
         currentLang={currentLang}
-        theme="light"
+        theme="dark"
       />
     </div>
   );

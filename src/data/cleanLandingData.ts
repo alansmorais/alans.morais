@@ -16,6 +16,39 @@ export interface CleanStep {
   pills: string[];
 }
 
+export interface CleanSegmentCard {
+  id: string;
+  title: string;
+  desc: string;
+  tag: string;
+  image: string;
+}
+
+export interface CleanHeroSegmentPreset {
+  id: string;
+  label: string;
+  studioName: string;
+  service1: string;
+  price1: string;
+  service2: string;
+  price2: string;
+  bookingClient: string;
+  bookingDetail: string;
+}
+
+export interface CleanPricingTier {
+  id: 'solo' | 'studio' | 'custom';
+  name: string;
+  badge?: string;
+  price: string;
+  period: string;
+  regularPriceNote?: string;
+  staffLimit: string;
+  desc: string;
+  cta: string;
+  features: string[];
+}
+
 export interface CleanFaqItem {
   q: string;
   a: string;
@@ -34,6 +67,7 @@ export interface CleanPortfolioItem {
 export interface CleanLandingContent {
   nav: {
     features: string;
+    segments: string;
     howItWorks: string;
     pricing: string;
     portfolio: string;
@@ -51,17 +85,13 @@ export interface CleanLandingContent {
     ctaPrimary: string;
     ctaSecondary: string;
     microcopy: string;
-    mockupClientLabel: string;
-    mockupOwnerLabel: string;
+    viewAsLabel: string;
+    workflowTabs: { id: 'booking' | 'calendar' | 'dashboard'; label: string }[];
+    presets: CleanHeroSegmentPreset[];
     mockupPaymentBadge: string;
     mockupPushTitle: string;
-    mockupPushBody: string;
     mockupConfirmBadge: string;
     mockupServiceTitle: string;
-    mockupServiceRow1: string;
-    mockupServiceRow2: string;
-    mockupPrice1: string;
-    mockupPrice2: string;
   };
   comparison: {
     titlePrefix: string;
@@ -89,6 +119,14 @@ export interface CleanLandingContent {
     zeroFeeBadge: string;
     cta: string;
   };
+  segments: {
+    eyebrow: string;
+    titleMain: string;
+    titleAccent: string;
+    subtitle: string;
+    cardCta: string;
+    items: CleanSegmentCard[];
+  };
   features: {
     titleMain: string;
     titleAccent: string;
@@ -98,40 +136,14 @@ export interface CleanLandingContent {
     cta: string;
   };
   pricing: {
+    eyebrow: string;
     titleMain: string;
     titleAccent: string;
     subtitle: string;
-    recommendedBadge: string;
-    plans: {
-      founder: {
-        name: string;
-        tagline: string;
-        price: string;
-        period: string;
-        shortPrice: string;
-        subNote: string;
-        promoNote: string;
-        cta: string;
-        microcopy: string;
-        features: string[];
-        roiNote: string;
-        guarantee: string;
-      };
-      custom: {
-        name: string;
-        tagline: string;
-        price: string;
-        period: string;
-        shortPrice: string;
-        subNote: string;
-        promoNote: string;
-        cta: string;
-        microcopy: string;
-        features: string[];
-        roiNote: string;
-        guarantee: string;
-      };
-    };
+    tiers: CleanPricingTier[];
+    roiBannerStrong: string;
+    roiBannerText: string;
+    paymentNote: string;
   };
   portfolio: {
     eyebrow: string;
@@ -171,6 +183,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
   pl: {
     nav: {
       features: 'Funkcje',
+      segments: 'Branże',
       howItWorks: 'Jak to działa',
       pricing: 'Cennik',
       portfolio: 'Realizacje',
@@ -179,27 +192,61 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       cta: 'Testuj 7 dni za darmo',
     },
     hero: {
-      proofPillStrong: 'Oferta startowa dla 10 firm',
-      proofPillText: '20 zł/mies. przez BLIK · 0% prowizji',
+      proofPillStrong: 'Oferta startowa · 10 miejsc',
+      proofPillText: 'Solo od 20 zł/mies. przez BLIK · 0% prowizji',
       eyebrow: 'System rezerwacji online dla salonów, gabinetów i specjalistów',
       titleMain: 'Twój klient umawia się sam.',
       titleAccent: 'Ty tylko pracujesz.',
       subtitle:
-        'Własna strona rezerwacji, kalendarz tygodniowy i panel firmy w jednym miejscu. Koniec z odpisywaniem w nocy na wiadomości „czy jest wolny termin?”.',
-      ctaPrimary: 'Rozpocznij 7 dni za darmo',
-      ctaSecondary: 'Zobacz jak działa',
-      microcopy: 'Bez karty płatniczej · gotowe w 5 minut · 0% prowizji od wizyt',
-      mockupClientLabel: 'Twój klient',
-      mockupOwnerLabel: 'Twój panel',
+        'Własna strona rezerwacji, grafik tygodniowy i panel zarządzania zespołem w jednym miejscu. Koniec z traceniem klientów, którzy czekają na odpowiedź.',
+      ctaPrimary: 'Testuj 7 dni za darmo',
+      ctaSecondary: 'Zobacz cennik',
+      microcopy: '7 dni za darmo bez karty płatniczej · uruchomienie w 5 minut · 0% prowizji',
+      viewAsLabel: 'Zobacz jako:',
+      workflowTabs: [
+        { id: 'booking', label: 'Strona klienta' },
+        { id: 'calendar', label: 'Grafik tygodniowy' },
+        { id: 'dashboard', label: 'Panel firmy' },
+      ],
+      presets: [
+        {
+          id: 'barber',
+          label: 'Barbershop',
+          studioName: 'Barber Studio Kraków',
+          service1: 'Strzyżenie męskie + broda',
+          price1: '110 zł · 45 min',
+          service2: 'Combo Classic',
+          price2: '85 zł · 30 min',
+          bookingClient: 'Marek Wiśniewski',
+          bookingDetail: 'Strzyżenie + broda · Sob 10:30',
+        },
+        {
+          id: 'beauty',
+          label: 'Salon urody',
+          studioName: 'Atelier Piękna',
+          service1: 'Manicure hybrydowy',
+          price1: '130 zł · 60 min',
+          service2: 'Stylizacja brwi i rzęs',
+          price2: '150 zł · 45 min',
+          bookingClient: 'Anna Kowalska',
+          bookingDetail: 'Manicure hybrydowy · Pt 14:00',
+        },
+        {
+          id: 'clinic',
+          label: 'Gabinet / Terapia',
+          studioName: 'Gabinet Konsultacji',
+          service1: 'Konsultacja indywidualna',
+          price1: '200 zł · 50 min',
+          service2: 'Sesja kontrolna online',
+          price2: '160 zł · 45 min',
+          bookingClient: 'Katarzyna Nowak',
+          bookingDetail: 'Konsultacja · Czw 11:00',
+        },
+      ],
       mockupPaymentBadge: '0% prowizji · BLIK',
       mockupPushTitle: 'Nowa rezerwacja online',
-      mockupPushBody: 'Anna Kowalska · Strzyżenie · Sob 10:30',
       mockupConfirmBadge: 'Termin potwierdzony',
       mockupServiceTitle: 'Wybierz usługę',
-      mockupServiceRow1: 'Strzyżenie i stylizacja',
-      mockupServiceRow2: 'Konsultacja indywidualna',
-      mockupPrice1: '120 zł · 45 min',
-      mockupPrice2: '180 zł · 60 min',
     },
     comparison: {
       titlePrefix: '7 na 10 klientów rezygnuje,',
@@ -254,7 +301,58 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       publishedBadge: 'Strona opublikowana',
       confirmedBadge: 'Rezerwacja zapisana automatycznie',
       zeroFeeBadge: '0% prowizji od każdej wizyty',
-      cta: 'Uruchom bezpłatny test',
+      cta: 'Uruchom 7-dniowy test za darmo',
+    },
+    segments: {
+      eyebrow: 'STWORZONY DLA TWOJEJ BRANŻY',
+      titleMain: 'Dopasowany do firm,',
+      titleAccent: 'które żyją z kalendarza',
+      subtitle: 'Niezależnie czy pracujesz solo, czy zarządzasz zespołem specjalistów — konfiguracja zajmuje kilka minut.',
+      cardCta: 'Testuj za darmo →',
+      items: [
+        {
+          id: 'barber',
+          title: 'Barbershop',
+          desc: 'Szybkie zapisy na strzyżenie i brodę, wybór konkretnego barbera i zero pustych luk w grafiku.',
+          tag: 'Zapisy 24/7',
+          image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'salon',
+          title: 'Salon fryzjerski',
+          desc: 'Wszystkie fotele, czasy usług i dostępność zespołu pod pełną kontrolą w jednym widoku.',
+          tag: 'Zespół i fotele',
+          image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'clinic',
+          title: 'Klinika estetyczna',
+          desc: 'Profesjonalna wizytówka zabiegów, dokładne przedziały czasowe i prywatna baza pacjentów.',
+          tag: 'Estetyka',
+          image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'nails',
+          title: 'Manicure i stylizacja',
+          desc: 'Klientki rezerwują paznokcie, brwi i rzęsy w 3 kliknięciach z linku na Instagramie.',
+          tag: 'Link w bio',
+          image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'therapy',
+          title: 'Psychoterapia i coaching',
+          desc: 'Spokojny, dyskretny kalendarz sesji stacjonarnych i online bez pośredników i reklam.',
+          tag: 'Prywatny kalendarz',
+          image: 'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'health',
+          title: 'Fizjoterapia i trening',
+          desc: 'Indywidualne godziny przyjęć, przerwy regeneracyjne i łatwe blokowanie urlopów.',
+          tag: 'Zdrowie i sport',
+          image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=700&auto=format&fit=crop',
+        },
+      ],
     },
     features: {
       titleMain: 'Wszystko, czego potrzebuje Twój biznes,',
@@ -329,7 +427,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
           desc: 'Przetestuj wszystko przez 7 dni za darmo. Jeśli system Ci się spodoba, przedłużasz prostym BLIKIEM na telefon.',
           bullets: [
             '7 dni pełnego dostępu zupełnie bez zobowiązań',
-            'Oferta dla 10 pierwszych firm: tylko 20 zł/mies.',
+            'Plan Solo od 20 zł/mies. (oferta startowa dla 10 firm)',
             'Szybka aktywacja BLIK na telefon (786 847 620)',
           ],
           replaces: 'drogie abonamenty z ukrytymi prowizjami',
@@ -338,56 +436,71 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       cta: 'Wypróbuj za darmo przez 7 dni',
     },
     pricing: {
-      titleMain: 'Prosty, uczciwy cennik —',
-      titleAccent: '0% prowizji od wizyt',
-      subtitle: 'Jedna odzyskana wizyta miesięcznie z nawiązką spłaca cały system.',
-      recommendedBadge: 'Polecany · 10 miejsc',
-      plans: {
-        founder: {
-          name: 'Plan Startowy (Founder)',
-          tagline: 'Pełny system AlanSM Booking dla pierwszych 10 firm w Polsce',
+      eyebrow: 'PRZEJRZYSTY CENNIK · PLN',
+      titleMain: 'Plany już od 20 zł miesięcznie —',
+      titleAccent: 'zawsze 0% prowizji',
+      subtitle: 'Rozpocznij 7-dniowy bezpłatny okres próbny bez podpinania karty. Wybierz plan dopasowany do wielkości Twojego zespołu.',
+      tiers: [
+        {
+          id: 'solo',
+          name: 'Solo',
+          badge: 'Oferta startowa · 10 miejsc',
           price: '20 zł',
           period: '/mies.',
-          shortPrice: '20 zł',
-          subNote: 'Po 7-dniowym bezpłatnym okresie próbnym · płatność BLIK na telefon',
-          promoNote: 'Cena promocyjna dla pierwszych 10 firm — bez podpinania karty',
-          cta: 'Rozpocznij 7 dni za darmo',
-          microcopy: 'Bez karty kredytowej · uruchomienie w 5 minut',
+          regularPriceNote: 'Cena regularna 29 zł/mies. · dla pierwszych 10 firm 20 zł',
+          staffLimit: '1 specjalista',
+          desc: 'Dla niezależnych specjalistów, gabinetów i jednoosobowych salonów.',
+          cta: 'Testuj 7 dni za darmo',
           features: [
-            'Nielimitowana liczba rezerwacji online (0% prowizji)',
-            'Własna spersonalizowana strona rezerwacji',
+            'Nielimitowane rezerwacje online (0% prowizji)',
+            'Własna strona rezerwacji z logo i kolorami',
             'Grafik tygodniowy i panel administracyjny',
-            'Zarządzanie usługami, zespołem i godzinami pracy',
-            'Blokady urlopów i przerw w pracy',
+            'Godziny pracy, przerwy i blokady urlopów',
             'Prywatna baza klientów i historia wizyt',
-            'Prosta płatność BLIK bez automatycznych pobrań z karty',
-            'Bezpośrednie wsparcie twórcy systemu',
+            'Prosta płatność BLIK bez karty kredytowej',
           ],
-          roiNote: 'Zamiast oddawać 15–20% prowizji portalom, płacisz stałe 20 zł miesięcznie i zatrzymujesz 100% swojego przychodu.',
-          guarantee: '7 dni testów za darmo — przedłużasz tylko, jeśli widzisz realne efekty.',
         },
-        custom: {
-          name: 'System Dedykowany / Custom',
-          tagline: 'Indywidualna strona, rezerwacje, CRM lub automatyzacja pod Twoją firmę',
+        {
+          id: 'studio',
+          name: 'Studio',
+          badge: 'Polecany dla zespołów',
+          price: '59 zł',
+          period: '/mies.',
+          regularPriceNote: 'Stała cena miesięczna · 0% prowizji od wizyt',
+          staffLimit: '2 do 6 specjalistów',
+          desc: 'Dla rozwijających się salonów, barbershopów i klinik z zespołem.',
+          cta: 'Testuj 7 dni za darmo',
+          features: [
+            'Wszystko z planu Solo',
+            'Do 6 specjalistów z osobnymi grafikami',
+            'Role i uprawnienia zespołu (Admin / Specjalista)',
+            'Filtrowanie grafiku według każdego pracownika',
+            'Indywidualne urlopy i nieobecności w zespole',
+            'Priorytetowe wsparcie wdrożeniowe',
+          ],
+        },
+        {
+          id: 'custom',
+          name: 'Custom / Multi-unit',
           price: 'Wycena',
           period: 'indywidualna',
-          shortPrice: 'Indywidualnie',
-          subNote: 'Projekt szyty na miarę przez AlanSM Solutions (Kraków & zdalnie)',
-          promoNote: 'Dedykowana domena, własne integracje i indywidualny design',
-          cta: 'Zapytaj o wycenę projektu',
-          microcopy: 'Bezpłatna konsultacja · odpowiedź w 24h',
+          regularPriceNote: 'Projekt szyty na miarę przez AlanSM Solutions',
+          staffLimit: '7+ specjalistów lub dedykowany system',
+          desc: 'Dla większych klinik, sieci salonów oraz firm szukających dedykowanej strony lub CRM.',
+          cta: 'Zapytaj o wycenę',
           features: [
-            'Projekt graficzny 100% dopasowany do Twojej marki',
-            'Własna domena i zaawansowane SEO pod Google',
-            'Dedykowane formularze, płatności lub panel klienta',
-            'Integracje z CRM (Salesforce, webhooki, e-mail)',
-            'Automatyzacja procesów i raportowania w firmie',
-            'Pełne wdrożenie, szkolenie i opieka techniczna',
+            'Nielimitowana liczba specjalistów i lokalizacji',
+            'Indywidualny design strony i własna domena',
+            'Zaawansowane SEO pod Google',
+            'Integracje CRM (Salesforce, webhooki, API)',
+            'Dedykowane automatyzacje procesów',
+            'Bezpośrednia opieka inżyniera',
           ],
-          roiNote: 'Idealne rozwiązanie dla klinik, marek premium i firm potrzebujących niestandardowej architektury.',
-          guarantee: 'Jasny harmonogram, stały kontakt z inżynierem i zero ukrytych kosztów.',
         },
-      },
+      ],
+      roiBannerStrong: 'Miesiąc planu Solo kosztuje mniej niż pół jednej wizyty.',
+      roiBannerText: 'Jeśli jedna klientka nie zrezygnuje czekając na odpowiedź w wiadomości, system zwraca się z ogromną nawiązką.',
+      paymentNote: '7 dni za darmo bez karty · Płatność w Polsce przez BLIK na telefon (786 847 620) · 0% prowizji od rezerwacji.',
     },
     portfolio: {
       eyebrow: 'WYBRANE REALIZACJE',
@@ -459,7 +572,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
         },
         {
           q: 'Czy naprawdę płacę 0% prowizji od rezerwacji?',
-          a: 'Tak. Nie pobieramy żadnego procentu od Twoich wizyt ani od nowych klientów. Płacisz wyłącznie stałą opłatę miesięczną (w ofercie startowej 20 zł/mies.).',
+          a: 'Tak. Nie pobieramy żadnego procentu od Twoich wizyt ani od nowych klientów. Płacisz wyłącznie stałą opłatę miesięczną (Solo od 20 zł/mies. w ofercie startowej, Studio 59 zł/mies.).',
         },
         {
           q: 'Jak wygląda płatność po zakończeniu testu?',
@@ -470,16 +583,12 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
           a: 'Nie! Klient klika Twój link (np. z Instagrama lub Google Maps), wybiera usługę, specjalistę i wolną godzinę bezpośrednio w przeglądarce telefonu.',
         },
         {
-          q: 'Czy mogę dodać kilku specjalistów i różne godziny pracy?',
-          a: 'Tak. Możesz dodać cały zespół, ustawić indywidualne godziny pracy, przerwy oraz blokady urlopowe dla każdej osoby osobno.',
-        },
-        {
-          q: 'Czy system działa dobrze na telefonie?',
-          a: 'Tak, zarówno publiczna strona rezerwacji dla klientów, jak i Twój panel administracyjny są zaprojektowane z myślą o wygodnej obsłudze na smartfonie i komputerze.',
+          q: 'Czy mogę przejść z planu Solo na Studio, gdy rozwinę zespół?',
+          a: 'Oczywiście — w każdej chwili możesz dodać kolejnych specjalistów i zmienić plan bez utraty jakichkolwiek danych ani linku rezerwacji.',
         },
         {
           q: 'Czy tworzysz też indywidualne strony i dedykowane systemy?',
-          a: 'Tak — oprócz gotowego systemu AlanSM Booking projektujemy dedykowane strony WWW, prywatne portale klienta oraz integracje CRM. Kliknij „Zapytaj o wycenę”, aby omówić swój projekt.',
+          a: 'Tak — w ramach planu Custom projektujemy dedykowane strony WWW, prywatne portale klienta oraz integracje CRM.',
         },
       ],
     },
@@ -506,35 +615,70 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
   br: {
     nav: {
       features: 'Recursos',
+      segments: 'Segmentos',
       howItWorks: 'Como funciona',
-      pricing: 'Preços',
+      pricing: 'Planos',
       portfolio: 'Projetos',
       faq: 'FAQ',
       signIn: 'Entrar',
       cta: 'Testar 7 dias grátis',
     },
     hero: {
-      proofPillStrong: 'Oferta de lançamento · 10 vagas',
-      proofPillText: 'R$ 20/mês via Pix · 0% de comissão',
-      eyebrow: 'Sistema de agendamento online para salões, barbearias, clínicas e profissionais',
-      titleMain: 'Seu cliente agenda sozinho.',
+      proofPillStrong: 'Oferta fundadora · 10 vagas',
+      proofPillText: 'Solo por R$ 20/mês via Pix · 0% comissão',
+      eyebrow: 'Sistema de agendamento online para salões, barbearias, clínicas e autônomos',
+      titleMain: 'Agenda cheia, menos faltas.',
       titleAccent: 'Você só atende.',
       subtitle:
-        'Página própria de agendamento, agenda semanal e painel completo num só lugar. Chega de perder clientes esperando resposta no WhatsApp.',
+        'Da profissional autônoma ao estúdio com equipe: página própria de agendamento, agenda semanal e painel completo num só lugar — sem comissão por cliente.',
       ctaPrimary: 'Testar 7 dias grátis',
-      ctaSecondary: 'Ver como funciona',
-      microcopy: 'Sem cartão de crédito · pronto em 5 minutos · 0% de comissão',
-      mockupClientLabel: 'Seu cliente',
-      mockupOwnerLabel: 'Seu painel',
+      ctaSecondary: 'Ver planos',
+      microcopy: '7 dias grátis sem cartão de crédito · pronto em 5 minutos · 0% de comissão',
+      viewAsLabel: 'Ver como:',
+      workflowTabs: [
+        { id: 'booking', label: 'Cliente agenda' },
+        { id: 'calendar', label: 'Agenda semanal' },
+        { id: 'dashboard', label: 'Painel gestão' },
+      ],
+      presets: [
+        {
+          id: 'barber',
+          label: 'Barbearia',
+          studioName: 'Barbearia Modelo',
+          service1: 'Corte masculino + barba',
+          price1: 'R$ 75 · 45 min',
+          service2: 'Degradê navalhado',
+          price2: 'R$ 50 · 30 min',
+          bookingClient: 'Lucas Ferreira',
+          bookingDetail: 'Corte + barba · Sáb 10:30',
+        },
+        {
+          id: 'beauty',
+          label: 'Salão de beleza',
+          studioName: 'Studio Bella',
+          service1: 'Corte + escova modelada',
+          price1: 'R$ 120 · 60 min',
+          service2: 'Design de sobrancelhas',
+          price2: 'R$ 55 · 30 min',
+          bookingClient: 'Mariana Alves',
+          bookingDetail: 'Corte + escova · Sex 14:30',
+        },
+        {
+          id: 'clinic',
+          label: 'Clínica / Terapia',
+          studioName: 'Espaço Saúde',
+          service1: 'Avaliação personalizada',
+          price1: 'R$ 150 · 50 min',
+          service2: 'Sessão de retorno',
+          price2: 'R$ 120 · 45 min',
+          bookingClient: 'Camila Rocha',
+          bookingDetail: 'Avaliação · Qui 11:00',
+        },
+      ],
       mockupPaymentBadge: '0% comissão · Pix',
       mockupPushTitle: 'Novo agendamento pelo site',
-      mockupPushBody: 'Mariana Alves · Corte + escova · Sáb 10:30',
       mockupConfirmBadge: 'Horário confirmado',
       mockupServiceTitle: 'Escolha o serviço',
-      mockupServiceRow1: 'Corte + finalização',
-      mockupServiceRow2: 'Avaliação personalizada',
-      mockupPrice1: 'R$ 80 · 45 min',
-      mockupPrice2: 'R$ 120 · 60 min',
     },
     comparison: {
       titlePrefix: '7 em cada 10 clientes desistem',
@@ -589,7 +733,58 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       publishedBadge: 'Página publicada',
       confirmedBadge: 'Agendamento salvo na hora',
       zeroFeeBadge: '0% de comissão por agendamento',
-      cta: 'Começar teste grátis agora',
+      cta: 'Testar 7 dias grátis agora',
+    },
+    segments: {
+      eyebrow: 'FEITO PARA O SEU NEGÓCIO',
+      titleMain: 'Perfeito para quem',
+      titleAccent: 'vive de agenda',
+      subtitle: 'Do atendimento individual ao salão com várias cadeiras — personalize serviços, durações e profissionais em minutos.',
+      cardCta: 'Testar grátis →',
+      items: [
+        {
+          id: 'barber',
+          title: 'Barbearia',
+          desc: 'Agendamento rápido de corte + barba, escolha do barbeiro favorito e agenda sem buracos.',
+          tag: 'Agenda 24/7',
+          image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'salon',
+          title: 'Salão de beleza',
+          desc: 'Todas as cadeiras, serviços de longa duração e horários da equipe organizados numa tela.',
+          tag: 'Equipe completa',
+          image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'clinic',
+          title: 'Clínica de estética',
+          desc: 'Apresentação profissional dos procedimentos, intervalos certos e histórico de clientes.',
+          tag: 'Estética',
+          image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'nails',
+          title: 'Esmalteria e cílios',
+          desc: 'Clientes marcam unhas, sobrancelhas e manutenção direto pelo link na bio do Instagram.',
+          tag: 'Link na bio',
+          image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'therapy',
+          title: 'Terapia e consultoria',
+          desc: 'Agenda privada para sessões presenciais ou online com visual limpo e zero distrações.',
+          tag: 'Agenda privada',
+          image: 'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'health',
+          title: 'Personal e bem-estar',
+          desc: 'Controle individual de horários, pausas entre atendimentos e bloqueio rápido de folgas.',
+          tag: 'Saúde',
+          image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=700&auto=format&fit=crop',
+        },
+      ],
     },
     features: {
       titleMain: 'Tudo o que o seu negócio precisa,',
@@ -661,10 +856,10 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
           id: 'billing',
           label: 'Plano via Pix',
           title: 'Preço justo sem cartão de crédito obrigatório',
-          desc: 'Teste tudo por 7 dias grátis. Quando quiser continuar, ative com Pix direto pelo painel por apenas R$ 20/mês.',
+          desc: 'Teste tudo por 7 dias grátis. Quando quiser continuar, ative com Pix direto pelo painel a partir de R$ 20/mês.',
           bullets: [
             '7 dias grátis com todos os recursos liberados',
-            'Condição fundadora (10 primeiras empresas): R$ 20/mês',
+            'Oferta fundadora Solo (10 vagas): R$ 20/mês',
             'QR Code Pix na tela — sem cobrança surpresa no cartão',
           ],
           replaces: 'mensalidades caras e taxas abusivas',
@@ -673,56 +868,71 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       cta: 'Testar 7 dias grátis',
     },
     pricing: {
-      titleMain: 'O plano ideal para o seu negócio —',
-      titleAccent: '0% de comissão',
-      subtitle: 'Um único cliente que não desiste no WhatsApp já paga o sistema o mês inteiro.',
-      recommendedBadge: 'Recomendado · 10 vagas',
-      plans: {
-        founder: {
-          name: 'Plano Fundador (Oferta)',
-          tagline: 'AlanSM Booking completo para os 10 primeiros clientes',
+      eyebrow: 'PLANOS TRANSPARENTES · BRL',
+      titleMain: 'Planos a partir de R$ 20 por mês —',
+      titleAccent: 'sempre 0% de comissão',
+      subtitle: 'Comece com 7 dias grátis sem precisar de cartão de crédito. Escolha o plano ideal para o momento do seu negócio.',
+      tiers: [
+        {
+          id: 'solo',
+          name: 'Solo',
+          badge: 'Oferta fundadora · 10 vagas',
           price: 'R$ 20',
           period: '/mês',
-          shortPrice: 'R$ 20',
-          subNote: 'Após 7 dias grátis · pagamento simples via Pix',
-          promoNote: 'Condição exclusiva para os 10 primeiros clientes — sem cartão',
+          regularPriceNote: 'Valor regular R$ 29/mês · primeiros 10 clientes pagam R$ 20',
+          staffLimit: '1 profissional',
+          desc: 'Ideal para quem atende sozinho e quer profissionalizar a agenda hoje.',
           cta: 'Testar 7 dias grátis',
-          microcopy: 'Sem cartão de crédito · pronto em 5 minutos',
           features: [
             'Agendamentos online ilimitados (taxa 0%)',
             'Página pública personalizada com sua logo e cores',
             'Agenda semanal e painel administrativo completo',
-            'Gestão de serviços, equipe e horários de atendimento',
-            'Bloqueio de férias, folgas e compromissos',
+            'Horários de atendimento, pausas e bloqueios',
             'Base de clientes própria e histórico de visitas',
-            'Ativação rápida via QR Code Pix sem fidelidade',
-            'Suporte direto com o criador do sistema',
+            'Ativação simples via Pix sem cartão de crédito',
           ],
-          roiNote: 'Sem descontar comissão por atendimento: você fica com 100% do valor de cada cliente.',
-          guarantee: '7 dias totalmente grátis — você só paga se o sistema fizer sentido para o seu dia a dia.',
         },
-        custom: {
-          name: 'Projeto Sob Medida',
-          tagline: 'Site exclusivo, portal de clientes, CRM ou automação personalizada',
+        {
+          id: 'studio',
+          name: 'Studio',
+          badge: 'Mais escolhido para equipes',
+          price: 'R$ 49',
+          period: '/mês',
+          regularPriceNote: 'Mensalidade fixa · zero comissão por agendamento',
+          staffLimit: '2 a 6 profissionais',
+          desc: 'Para barbearias, salões e clínicas que gerenciam vários profissionais.',
+          cta: 'Testar 7 dias grátis',
+          features: [
+            'Tudo o que está incluso no plano Solo',
+            'Até 6 profissionais com agendas independentes',
+            'Convite de equipe com papéis (Admin / Profissional)',
+            'Filtro semanal rápido por profissional',
+            'Férias, folgas e exceções individuais',
+            'Suporte prioritário direto com o fundador',
+          ],
+        },
+        {
+          id: 'custom',
+          name: 'Sob Medida / Multi-unidade',
           price: 'Sob',
           period: 'consulta',
-          shortPrice: 'Sob consulta',
-          subNote: 'Desenvolvido sob medida pela AlanSM Solutions (Brasil & Europa)',
-          promoNote: 'Domínio próprio, integrações sob medida e design exclusivo',
+          regularPriceNote: 'Projeto exclusivo pela AlanSM Solutions',
+          staffLimit: '7+ profissionais ou projeto customizado',
+          desc: 'Para redes, clínicas maiores ou negócios que querem site exclusivo e integrações CRM.',
           cta: 'Solicitar orçamento',
-          microcopy: 'Conversa inicial gratuita · retorno em até 24h',
           features: [
-            'Design exclusivo pensado para posicionar sua marca',
-            'Domínio próprio e otimização completa para o Google',
-            'Sistemas privados, portais de clientes ou catálogos',
-            'Integrações CRM (Salesforce, webhooks, automações)',
-            'Fluxos sob medida para economizar horas da equipe',
-            'Entrega completa, treinamento e suporte técnico',
+            'Profissionais e unidades ilimitados',
+            'Design sob medida e domínio próprio',
+            'SEO técnico avançado para o Google',
+            'Integrações CRM (Salesforce, webhooks, API)',
+            'Automações exclusivas sob demanda',
+            'Acompanhamento direto de engenharia',
           ],
-          roiNote: 'Perfeito para clínicas, marcas consolidadas e empresas que precisam de uma solução exclusiva.',
-          guarantee: 'Escopo transparente, contato direto com o engenheiro e prazo claro.',
         },
-      },
+      ],
+      roiBannerStrong: 'Um mês do plano Solo custa menos que metade de um único atendimento.',
+      roiBannerText: 'Se apenas 1 cliente agendar pelo seu link em vez de desistir no WhatsApp, o sistema já se pagou com folga.',
+      paymentNote: '7 dias grátis sem cartão · Pagamento via Pix (chave 34776327880) · 0% de comissão sobre seus serviços.',
     },
     portfolio: {
       eyebrow: 'PROJETOS ENTREGUES',
@@ -794,7 +1004,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
         },
         {
           q: 'Existe alguma comissão por agendamento feito no site?',
-          a: 'Nenhuma! A taxa é 0%. Você paga apenas o valor fixo mensal do plano (R$ 20/mês na oferta fundadora para os 10 primeiros clientes).',
+          a: 'Nenhuma! A taxa é 0%. Você paga apenas a mensalidade fixa do plano escolhido (Solo a partir de R$ 20/mês na oferta fundadora, Studio R$ 49/mês).',
         },
         {
           q: 'Como faço para pagar depois dos 7 dias grátis?',
@@ -805,16 +1015,12 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
           a: 'Não. Ele abre o link da sua página no navegador do celular, escolhe o serviço, o profissional e o horário disponível em segundos.',
         },
         {
-          q: 'Posso cadastrar mais de um profissional na equipe?',
-          a: 'Sim! Você pode cadastrar sua equipe, definir horários individuais de trabalho e bloquear férias ou folgas separadamente.',
-        },
-        {
-          q: 'Funciona bem no celular e no computador?',
-          a: 'Sim, tanto a página dos seus clientes quanto o seu painel administrativo foram pensados para funcionar perfeitamente em qualquer tela.',
+          q: 'Posso começar no Solo e mudar para o Studio quando contratar equipe?',
+          a: 'Sim! Você pode atualizar seu plano a qualquer momento mantendo todos os seus clientes, agendamentos e o mesmo link da sua página.',
         },
         {
           q: 'Vocês também criam sites exclusivos e sistemas personalizados?',
-          a: 'Sim! Além do AlanSM Booking pronto para uso, desenvolvemos sites corporativos, sistemas sob medida e automações CRM. Clique em "Solicitar orçamento" para conversar.',
+          a: 'Sim! No plano Sob Medida desenvolvemos sites corporativos, sistemas privados e automações CRM.',
         },
       ],
     },
@@ -841,6 +1047,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
   es: {
     nav: {
       features: 'Funciones',
+      segments: 'Sectores',
       howItWorks: 'Cómo funciona',
       pricing: 'Precios',
       portfolio: 'Proyectos',
@@ -849,27 +1056,61 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       cta: 'Probar 7 días gratis',
     },
     hero: {
-      proofPillStrong: 'Oferta de lanzamiento · 10 plazas',
-      proofPillText: '0% de comisión · página propia lista hoy',
-      eyebrow: 'Sistema de reservas online para salones, clínicas y profesionales',
-      titleMain: 'Tus clientes reservan solos.',
+      proofPillStrong: 'Planes desde €9/mes',
+      proofPillText: '0% de comisión · página propia lista en 5 min',
+      eyebrow: 'Sistema de reservas online para salones, clínicas, barberías y profesionales',
+      titleMain: 'Agenda llena, menos ausencias.',
       titleAccent: 'Tú solo atiendes.',
       subtitle:
-        'Tu propia página de reservas, agenda semanal y panel de gestión en un solo lugar. Deja de perder clientes esperando respuesta por WhatsApp.',
+        'Tu propia página de reservas, agenda semanal y gestión de equipo en un solo lugar. Deja de perder clientes esperando respuesta por WhatsApp.',
       ctaPrimary: 'Probar 7 días gratis',
-      ctaSecondary: 'Ver cómo funciona',
-      microcopy: 'Sin tarjeta de crédito · listo en 5 minutos · 0% comisión',
-      mockupClientLabel: 'Tu cliente',
-      mockupOwnerLabel: 'Tu panel',
+      ctaSecondary: 'Ver planes',
+      microcopy: '7 días gratis sin tarjeta de crédito · listo en 5 minutos · 0% comisión',
+      viewAsLabel: 'Ver como:',
+      workflowTabs: [
+        { id: 'booking', label: 'Reserva cliente' },
+        { id: 'calendar', label: 'Agenda semanal' },
+        { id: 'dashboard', label: 'Panel gestión' },
+      ],
+      presets: [
+        {
+          id: 'barber',
+          label: 'Barbería',
+          studioName: 'Barber Studio',
+          service1: 'Corte + arreglo de barba',
+          price1: '28 € · 45 min',
+          service2: 'Corte clásico',
+          price2: '18 € · 30 min',
+          bookingClient: 'Carlos Ruiz',
+          bookingDetail: 'Corte + barba · Sáb 10:30',
+        },
+        {
+          id: 'beauty',
+          label: 'Salón de belleza',
+          studioName: 'Estudio Bella',
+          service1: 'Manicura semipermanente',
+          price1: '32 € · 60 min',
+          service2: 'Diseño de cejas',
+          price2: '22 € · 30 min',
+          bookingClient: 'Laura Méndez',
+          bookingDetail: 'Manicura · Vie 14:30',
+        },
+        {
+          id: 'clinic',
+          label: 'Clínica / Terapia',
+          studioName: 'Centro Bienestar',
+          service1: 'Sesión individual',
+          price1: '60 € · 50 min',
+          service2: 'Consulta de seguimiento',
+          price2: '45 € · 45 min',
+          bookingClient: 'Elena Gómez',
+          bookingDetail: 'Sesión · Jue 11:00',
+        },
+      ],
       mockupPaymentBadge: '0% comisión · Online',
       mockupPushTitle: 'Nueva reserva desde tu web',
-      mockupPushBody: 'Sofía Ruiz · Corte y estilo · Sáb 10:30',
       mockupConfirmBadge: 'Cita confirmada',
       mockupServiceTitle: 'Elegir servicio',
-      mockupServiceRow1: 'Corte y peinado',
-      mockupServiceRow2: 'Consulta personalizada',
-      mockupPrice1: '35 € · 45 min',
-      mockupPrice2: '50 € · 60 min',
     },
     comparison: {
       titlePrefix: '7 de cada 10 clientes se van',
@@ -924,7 +1165,58 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       publishedBadge: 'Página publicada',
       confirmedBadge: 'Reserva guardada al instante',
       zeroFeeBadge: '0% de comisión por reserva',
-      cta: 'Empezar prueba gratuita',
+      cta: 'Empezar 7 días gratis',
+    },
+    segments: {
+      eyebrow: 'DISEÑADO PARA TU SECTOR',
+      titleMain: 'Hecho para negocios',
+      titleAccent: 'que viven de su agenda',
+      subtitle: 'Desde profesionales independientes hasta estudios con varios especialistas — configúralo en minutos.',
+      cardCta: 'Probar gratis →',
+      items: [
+        {
+          id: 'barber',
+          title: 'Barbería',
+          desc: 'Reservas rápidas de corte y barba, elección de barbero y agenda sin huecos vacíos.',
+          tag: 'Reservas 24/7',
+          image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'salon',
+          title: 'Salón de belleza',
+          desc: 'Todos los puestos, duraciones y turnos de tu equipo bajo control en una sola vista.',
+          tag: 'Equipo y puestos',
+          image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'clinic',
+          title: 'Clínica estética',
+          desc: 'Catálogo limpio de tratamientos, intervalos precisos y ficha privada de clientes.',
+          tag: 'Estética',
+          image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'nails',
+          title: 'Uñas y pestañas',
+          desc: 'Tus clientas reservan manicura y retoques en 3 toques desde tu perfil de Instagram.',
+          tag: 'Enlace en bio',
+          image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'therapy',
+          title: 'Psicología y coaching',
+          desc: 'Calendario privado para sesiones presenciales u online sin intermediarios.',
+          tag: 'Agenda privada',
+          image: 'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'health',
+          title: 'Fisioterapia y entrenamiento',
+          desc: 'Horarios personalizados, pausas entre sesiones y bloqueos rápidos de vacaciones.',
+          tag: 'Salud',
+          image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=700&auto=format&fit=crop',
+        },
+      ],
     },
     features: {
       titleMain: 'Todo lo que necesita tu negocio,',
@@ -996,10 +1288,10 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
           id: 'billing',
           label: 'Plan transparente',
           title: 'Sin tarjeta obligatoria y sin sorpresas',
-          desc: 'Prueba todas las funciones 7 días gratis y continúa solo si te aporta valor real.',
+          desc: 'Prueba todas las funciones 7 días gratis y elige Solo (€9/mes) o Studio (€19/mes).',
           bullets: [
             '7 días gratis con acceso completo',
-            'Tarifa fija plana para fundadores',
+            'Tarifa fija transparente desde €9/mes',
             '0% de comisión sobre tus ventas',
           ],
           replaces: 'plataformas con comisiones altas',
@@ -1008,56 +1300,71 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       cta: 'Probar 7 días gratis',
     },
     pricing: {
-      titleMain: 'Precios claros y honestos —',
-      titleAccent: '0% de comisión',
-      subtitle: 'Una sola cita recuperada al mes paga el sistema con creces.',
-      recommendedBadge: 'Recomendado · 10 plazas',
-      plans: {
-        founder: {
-          name: 'Plan Fundador',
-          tagline: 'AlanSM Booking completo para las primeras 10 empresas',
-          price: '5 €',
+      eyebrow: 'PRECIOS CLAROS · EUR',
+      titleMain: 'Planes desde €9 al mes —',
+      titleAccent: 'siempre 0% comisión',
+      subtitle: 'Empieza tu prueba gratuita de 7 días sin tarjeta de crédito. Escala cuando crezca tu equipo.',
+      tiers: [
+        {
+          id: 'solo',
+          name: 'Solo',
+          badge: 'Ideal independientes',
+          price: '€9',
           period: '/mes',
-          shortPrice: '5 €',
-          subNote: 'Tras 7 días gratis · sin comisiones ocultas',
-          promoNote: 'Tarifa de lanzamiento limitada a los 10 primeros clientes',
+          regularPriceNote: 'Tarifa plana mensual · 0% de comisión',
+          staffLimit: '1 profesional',
+          desc: 'Perfecto para profesionales independientes que quieren reservas automáticas 24/7.',
           cta: 'Probar 7 días gratis',
-          microcopy: 'Sin tarjeta de crédito · listo en 5 minutos',
           features: [
             'Reservas online ilimitadas (0% comisión)',
             'Página pública personalizada con tu marca',
             'Agenda semanal y panel de administración',
-            'Gestión de servicios, equipo y horarios',
-            'Bloqueo de vacaciones y descansos',
+            'Horarios semanales, pausas y bloqueos',
             'Base privada de clientes e historial',
-            'Sin permanencia ni cobros sorpresa',
-            'Soporte directo con el fundador',
+            'Sin permanencia ni cobros ocultos',
           ],
-          roiNote: 'Quédate con el 100% de cada reserva en lugar de pagar porcentajes a intermediarios.',
-          guarantee: '7 días completamente gratis — continúa solo si ves resultados reales.',
         },
-        custom: {
-          name: 'Sistema a Medida',
-          tagline: 'Web exclusiva, reservas personalizadas, CRM o automatización',
-          price: 'A medida',
-          period: 'según proyecto',
-          shortPrice: 'A medida',
-          subNote: 'Diseñado y desarrollado por AlanSM Solutions (Europa & LATAM)',
-          promoNote: 'Dominio propio, integraciones avanzadas y diseño exclusivo',
-          cta: 'Solicitar presupuesto',
-          microcopy: 'Consulta inicial gratuita · respuesta en 24h',
+        {
+          id: 'studio',
+          name: 'Studio',
+          badge: 'Recomendado · Equipos',
+          price: '€19',
+          period: '/mes',
+          regularPriceNote: 'Tarifa plana para todo el equipo · 0% comisión',
+          staffLimit: '2 a 6 profesionales',
+          desc: 'Para salones, barberías y clínicas que coordinan varios especialistas.',
+          cta: 'Probar 7 días gratis',
           features: [
-            'Diseño exclusivo alineado con tu marca',
-            'Dominio propio y SEO optimizado para Google',
-            'Portales de clientes o flujos de reserva a medida',
-            'Integraciones CRM (Salesforce, webhooks, email)',
-            'Automatización de procesos operativos',
-            'Implementación completa y soporte técnico',
+            'Todo lo incluido en el plan Solo',
+            'Hasta 6 profesionales con agendas propias',
+            'Invitaciones de equipo con roles y permisos',
+            'Filtro semanal por especialista',
+            'Vacaciones y ausencias individuales',
+            'Soporte prioritario directo',
           ],
-          roiNote: 'Ideal para clínicas, marcas consolidadas y empresas con necesidades específicas.',
-          guarantee: 'Alcance claro, trato directo con el ingeniero y cero costes ocultos.',
         },
-      },
+        {
+          id: 'custom',
+          name: 'A Medida / Multi-sede',
+          price: 'A medida',
+          period: 'presupuesto',
+          regularPriceNote: 'Desarrollado por AlanSM Solutions',
+          staffLimit: '7+ profesionales o sistema propio',
+          desc: 'Para clínicas grandes, cadenas o marcas que requieren web exclusiva e integraciones CRM.',
+          cta: 'Solicitar presupuesto',
+          features: [
+            'Profesionales y sedes ilimitadas',
+            'Diseño web exclusivo y dominio propio',
+            'SEO técnico optimizado para Google',
+            'Integraciones CRM (Salesforce, API, webhooks)',
+            'Automatizaciones a medida',
+            'Contacto directo con ingeniería',
+          ],
+        },
+      ],
+      roiBannerStrong: 'Un mes del plan Solo cuesta menos que una sola cita.',
+      roiBannerText: 'Si recuperas tan solo 1 cliente al mes que habría abandonado esperando respuesta, el sistema se paga solo.',
+      paymentNote: '7 días gratis sin tarjeta · Sin permanencia · 0% de comisión por reserva.',
     },
     portfolio: {
       eyebrow: 'PROYECTOS REALES',
@@ -1129,19 +1436,19 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
         },
         {
           q: '¿Cobráis comisión por cada cita reservada?',
-          a: 'Nunca. La comisión es del 0%. Solo pagas la tarifa fija mensual si decides continuar tras la prueba.',
+          a: 'Nunca. La comisión es del 0%. Solo pagas la tarifa fija mensual (Solo €9/mes o Studio €19/mes).',
         },
         {
           q: '¿Mis clientes deben descargar una app para reservar?',
           a: 'No. Abren tu enlace desde el navegador del móvil, eligen servicio, profesional y hora disponible en segundos.',
         },
         {
-          q: '¿Puedo añadir varios profesionales con horarios distintos?',
-          a: 'Sí, puedes gestionar todo tu equipo, configurar horarios semanales individuales y bloquear vacaciones o descansos.',
+          q: '¿Puedo empezar en Solo y pasar a Studio cuando crezca mi equipo?',
+          a: 'Sí, puedes cambiar de plan en cualquier momento sin perder tus clientes ni el enlace de tu página.',
         },
         {
           q: '¿También desarrolláis webs y sistemas a medida?',
-          a: 'Sí. Además de AlanSM Booking, creamos sitios web a medida, portales de clientes e integraciones CRM.',
+          a: 'Sí. En el plan A Medida creamos sitios web exclusivos, portales de clientes e integraciones CRM.',
         },
       ],
     },
@@ -1168,6 +1475,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
   en: {
     nav: {
       features: 'Features',
+      segments: 'Industries',
       howItWorks: 'How it works',
       pricing: 'Pricing',
       portfolio: 'Work',
@@ -1176,27 +1484,61 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       cta: 'Start 7-day free trial',
     },
     hero: {
-      proofPillStrong: 'Founder launch · 10 spots',
-      proofPillText: '0% commission · your booking page live in 5 min',
-      eyebrow: 'Online booking system for salons, clinics, studios & independent professionals',
-      titleMain: 'Your clients book online.',
+      proofPillStrong: 'Plans from $9/mo',
+      proofPillText: '0% booking commission · live in 5 minutes',
+      eyebrow: 'Online booking system for barbershops, salons, clinics & independent pros',
+      titleMain: 'Full calendar, fewer no-shows.',
       titleAccent: 'You just show up.',
       subtitle:
-        'Your own branded booking page, weekly team calendar, and admin dashboard in one clean place. Stop losing clients waiting for a reply.',
+        'From solo professionals to multi-staff studios: your own branded booking page, weekly team calendar, and admin dashboard in one clean place.',
       ctaPrimary: 'Start 7-day free trial',
-      ctaSecondary: 'See how it works',
-      microcopy: 'No credit card required · live in 5 minutes · 0% booking commission',
-      mockupClientLabel: 'Your client',
-      mockupOwnerLabel: 'Your dashboard',
+      ctaSecondary: 'View pricing',
+      microcopy: '7 days free, no credit card required · ready in 5 minutes · 0% commission',
+      viewAsLabel: 'View as:',
+      workflowTabs: [
+        { id: 'booking', label: 'Client page' },
+        { id: 'calendar', label: 'Weekly schedule' },
+        { id: 'dashboard', label: 'Owner panel' },
+      ],
+      presets: [
+        {
+          id: 'barber',
+          label: 'Barbershop',
+          studioName: 'Crown Barber Studio',
+          service1: 'Haircut & Beard Trim',
+          price1: '$45 · 45 min',
+          service2: 'Skin Fade Classic',
+          price2: '$35 · 30 min',
+          bookingClient: 'Lucas Meyer',
+          bookingDetail: 'Haircut & Beard · Sat 10:30',
+        },
+        {
+          id: 'beauty',
+          label: 'Beauty Salon',
+          studioName: 'Luna Beauty Lab',
+          service1: 'Signature Cut & Blowout',
+          price1: '$65 · 60 min',
+          service2: 'Gel Manicure & Care',
+          price2: '$45 · 45 min',
+          bookingClient: 'Emma Taylor',
+          bookingDetail: 'Gel Manicure · Fri 14:30',
+        },
+        {
+          id: 'clinic',
+          label: 'Clinic / Therapy',
+          studioName: 'Clarity Practice',
+          service1: '1-on-1 Consultation',
+          price1: '$90 · 50 min',
+          service2: 'Follow-up Session',
+          price2: '$70 · 45 min',
+          bookingClient: 'Clara Novak',
+          bookingDetail: 'Consultation · Thu 11:00',
+        },
+      ],
       mockupPaymentBadge: '0% commission · Direct',
       mockupPushTitle: 'New online booking',
-      mockupPushBody: 'Sarah Miller · Haircut & Style · Sat 10:30',
       mockupConfirmBadge: 'Slot confirmed',
       mockupServiceTitle: 'Select a service',
-      mockupServiceRow1: 'Signature Haircut & Style',
-      mockupServiceRow2: '1-on-1 Consultation',
-      mockupPrice1: '€45 · 45 min',
-      mockupPrice2: '€65 · 60 min',
     },
     comparison: {
       titlePrefix: '7 out of 10 clients move on',
@@ -1251,7 +1593,58 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       publishedBadge: 'Page live',
       confirmedBadge: 'Booking confirmed instantly',
       zeroFeeBadge: '0% commission on every booking',
-      cta: 'Start free 7-day trial',
+      cta: 'Start 7-day free trial',
+    },
+    segments: {
+      eyebrow: 'BUILT FOR YOUR INDUSTRY',
+      titleMain: 'Tailored for businesses',
+      titleAccent: 'that run on appointments',
+      subtitle: 'Whether you work solo or manage a full studio team, set up your services and availability in minutes.',
+      cardCta: 'Try free →',
+      items: [
+        {
+          id: 'barber',
+          title: 'Barbershop',
+          desc: 'Fast haircut & beard booking, barber selection, and zero awkward gaps in your day.',
+          tag: '24/7 Booking',
+          image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'salon',
+          title: 'Beauty Salon',
+          desc: 'Keep every chair, service duration, and team schedule coordinated in one view.',
+          tag: 'Multi-chair',
+          image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'clinic',
+          title: 'Aesthetics Clinic',
+          desc: 'Clean treatment menu, precise slot intervals, and a private client directory.',
+          tag: 'Aesthetics',
+          image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'nails',
+          title: 'Nail & Lash Studio',
+          desc: 'Clients book manicures, brows, and refills in 3 taps straight from your Instagram bio.',
+          tag: 'Link in bio',
+          image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'therapy',
+          title: 'Therapy & Coaching',
+          desc: 'Calm, private booking calendar for in-person or online sessions with zero distractions.',
+          tag: 'Private calendar',
+          image: 'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?q=80&w=700&auto=format&fit=crop',
+        },
+        {
+          id: 'health',
+          title: 'Wellness & Fitness',
+          desc: 'Custom working hours, buffer breaks, and one-click time-off blocks for every specialist.',
+          tag: 'Wellness',
+          image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=700&auto=format&fit=crop',
+        },
+      ],
     },
     features: {
       titleMain: 'Everything your business needs,',
@@ -1321,12 +1714,12 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
         },
         {
           id: 'billing',
-          label: 'Simple Flat Plan',
-          title: 'Transparent flat pricing with no card trap',
-          desc: 'Try everything free for 7 days. Keep using it for a simple flat monthly rate with 0% commission.',
+          label: 'Transparent Pricing',
+          title: 'Simple flat monthly plans with no card trap',
+          desc: 'Try everything free for 7 days. Continue with Solo ($9/mo) or Studio ($19/mo) — always 0% commission.',
           bullets: [
             'Full access during your 7-day free trial',
-            'Founder launch rate for the first 10 businesses',
+            'Flat predictable monthly pricing',
             'Zero hidden fees or per-booking percentages',
           ],
           replaces: 'expensive SaaS tiers and 15–20% commissions',
@@ -1335,56 +1728,71 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       cta: 'Start 7-day free trial',
     },
     pricing: {
-      titleMain: 'Simple, honest pricing —',
-      titleAccent: '0% commission',
-      subtitle: 'One single booking saved from chat drop-off pays for the entire month.',
-      recommendedBadge: 'Recommended · 10 spots',
-      plans: {
-        founder: {
-          name: 'Founder Launch Plan',
-          tagline: 'Full AlanSM Booking suite for our first 10 businesses',
-          price: '€5',
+      eyebrow: 'TRANSPARENT PRICING · USD',
+      titleMain: 'Plans starting at $9/month —',
+      titleAccent: 'always 0% commission',
+      subtitle: 'Start your 7-day free trial with no credit card required. Upgrade seamlessly as your team grows.',
+      tiers: [
+        {
+          id: 'solo',
+          name: 'Solo',
+          badge: 'Best for independents',
+          price: '$9',
           period: '/mo',
-          shortPrice: '€5',
-          subNote: 'After 7-day free trial · flat monthly rate, 0% commission',
-          promoNote: 'Limited founder pricing for our first 10 clients — no credit card required',
+          regularPriceNote: 'Flat monthly rate · 0% booking commission',
+          staffLimit: '1 professional',
+          desc: 'Everything an independent specialist needs to accept online bookings 24/7.',
           cta: 'Start 7-day free trial',
-          microcopy: 'No credit card required · ready in 5 minutes',
           features: [
             'Unlimited online bookings (0% commission)',
-            'Personalized public booking page with your logo & colors',
-            'Weekly schedule and full admin dashboard',
-            'Services, team members & working hours management',
-            'Vacation, break & time-off blocking',
-            'Private client directory and visit history',
-            'No lock-in contracts or surprise card charges',
-            'Direct support from the founder',
+            'Branded public booking page with logo & colors',
+            'Weekly calendar & full admin dashboard',
+            'Working hours, breaks & vacation blocking',
+            'Private client directory & visit history',
+            'No lock-in contracts or surprise fees',
           ],
-          roiNote: 'Keep 100% of every appointment instead of handing 15–20% to booking marketplaces.',
-          guarantee: '7 days completely free — continue only if it saves you time and brings bookings.',
         },
-        custom: {
-          name: 'Custom / Bespoke System',
-          tagline: 'Tailored booking platform, website, client portal, or CRM automation',
+        {
+          id: 'studio',
+          name: 'Studio',
+          badge: 'Recommended · Teams',
+          price: '$19',
+          period: '/mo',
+          regularPriceNote: 'Flat rate for the whole team · 0% commission',
+          staffLimit: '2 to 6 professionals',
+          desc: 'Built for barbershops, salons, and clinics coordinating multiple specialists.',
+          cta: 'Start 7-day free trial',
+          features: [
+            'Everything included in Solo',
+            'Up to 6 professionals with individual schedules',
+            'Role-based team access (Admin / Specialist)',
+            'Instant per-specialist calendar filtering',
+            'Individual time-off & holiday blocks',
+            'Priority direct founder support',
+          ],
+        },
+        {
+          id: 'custom',
+          name: 'Custom / Multi-unit',
           price: 'Custom',
           period: 'quote',
-          shortPrice: 'Custom',
-          subNote: 'Engineered to fit your business by AlanSM Solutions (EU & LATAM)',
-          promoNote: 'Custom domain, tailored workflows, and dedicated visual design',
+          regularPriceNote: 'Engineered by AlanSM Solutions',
+          staffLimit: '7+ pros or bespoke platform',
+          desc: 'For larger clinics, multi-location brands, or custom websites & CRM integrations.',
           cta: 'Request custom quote',
-          microcopy: 'Free discovery chat · reply within 24h',
           features: [
-            'Bespoke design crafted around your brand',
-            'Custom domain and technical Google SEO setup',
-            'Private client portals or custom booking flows',
-            'CRM & automation integrations (Salesforce, webhooks, email)',
-            'End-to-end engineering, launch & training',
-            'Direct communication with your engineer',
+            'Unlimited professionals & locations',
+            'Bespoke website design & custom domain',
+            'Advanced technical Google SEO',
+            'CRM & API integrations (Salesforce, webhooks)',
+            'Tailored business workflow automation',
+            'Direct engineering partnership',
           ],
-          roiNote: 'Built for clinics, premium studios, and companies that need custom architecture.',
-          guarantee: 'Clear scope, transparent timeline, and zero hidden costs.',
         },
-      },
+      ],
+      roiBannerStrong: 'One month of Solo costs less than a single appointment.',
+      roiBannerText: 'Saving just 1 client per month who would have dropped off waiting for a reply pays for the entire platform.',
+      paymentNote: '7 days free, no credit card required · Cancel anytime · 0% booking commission.',
     },
     portfolio: {
       eyebrow: 'SELECTED WORK',
@@ -1456,23 +1864,19 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
         },
         {
           q: 'Is booking commission really 0%?',
-          a: 'Yes — 0% forever. We never take a cut of your appointments or new clients. You only pay the flat monthly plan if you decide to continue.',
+          a: 'Yes — 0% forever. We never take a cut of your appointments or new clients. You only pay the flat monthly rate (Solo $9/mo or Studio $19/mo).',
         },
         {
           q: 'Do my clients have to download an app or create an account?',
           a: 'No. They tap your link from Instagram, WhatsApp, or Google Maps, pick a service and time slot, and confirm right in their mobile browser.',
         },
         {
-          q: 'Can I add multiple team members with different working hours?',
-          a: 'Yes. Add your team, configure individual weekly schedules, lunch breaks, and vacation blocks independently.',
-        },
-        {
-          q: 'Does it work smoothly on mobile phones?',
-          a: 'Yes — both the public booking page and the owner dashboard are mobile-friendly and fast on any screen.',
+          q: 'Can I start on Solo and upgrade to Studio when I hire staff?',
+          a: 'Yes — upgrade anytime while keeping all your clients, bookings, and the exact same booking page URL.',
         },
         {
           q: 'Do you also build custom websites and tailored systems?',
-          a: 'Yes! Alongside AlanSM Booking, AlanSM Solutions builds bespoke websites, client portals, and CRM automations. Click "Request custom quote" to discuss your project.',
+          a: 'Yes! Under our Custom plan, AlanSM Solutions builds bespoke websites, client portals, and CRM automations.',
         },
       ],
     },

@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowUpRight, Check, Bell, CalendarCheck2, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, Check, Bell, CalendarCheck2, Sparkles, Smartphone, LayoutDashboard } from 'lucide-react';
 import { Language } from '../../types';
 import { cleanLandingData } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
@@ -11,191 +11,256 @@ interface CleanHeroProps {
 export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang }) => {
   const t = cleanLandingData[currentLang]?.hero || cleanLandingData.pl.hero;
   const { trialUrl } = getAlanSMBookingUrls(currentLang);
+  const [presetIdx, setPresetIdx] = useState(0);
+  const [activeWorkflow, setActiveWorkflow] = useState<'booking' | 'calendar' | 'dashboard'>('booking');
+
+  const preset = t.presets[presetIdx] || t.presets[0];
 
   return (
-    <section className="bg-white pt-10 pb-16 md:pt-14 md:pb-24 overflow-hidden">
+    <section
+      className="relative pt-10 pb-16 md:pt-16 md:pb-24 overflow-hidden border-b border-slate-800/70"
+      style={{
+        background:
+          'radial-gradient(70% 60% at 80% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(15, 23, 42, 0.7) 52%, #090d16 100%)',
+      }}
+    >
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Copy Column */}
           <div className="lg:col-span-6 space-y-6">
-            {/* Soft-bordered Proof / Founder Offer Pill */}
-            <div className="inline-flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-full bg-[#F5F8FF] border border-blue-200/80">
+            {/* Soft Dark-Glass Proof / Offer Pill */}
+            <div className="inline-flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/25">
               <div className="flex -space-x-2">
-                <span className="w-7 h-7 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">
+                <span className="w-7 h-7 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#090d16]">
                   JF
                 </span>
-                <span className="w-7 h-7 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">
+                <span className="w-7 h-7 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#090d16]">
                   DT
                 </span>
-                <span className="w-7 h-7 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">
+                <span className="w-7 h-7 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#090d16]">
                   SM
                 </span>
               </div>
-              <p className="text-xs sm:text-[13px] text-slate-700 leading-tight">
-                <strong className="font-bold text-[#0B132B]">{t.proofPillStrong}</strong>{' '}
-                <span className="text-slate-500 hidden sm:inline">· {t.proofPillText}</span>
+              <p className="text-xs sm:text-[13px] text-slate-300 leading-tight">
+                <strong className="font-bold text-white">{t.proofPillStrong}</strong>{' '}
+                <span className="text-blue-300 hidden sm:inline">· {t.proofPillText}</span>
               </p>
             </div>
 
-            {/* Eyebrow Subtitle */}
-            <p className="text-sm sm:text-[15px] font-semibold text-blue-700 tracking-tight">
+            {/* Eyebrow */}
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-sky-400">
               {t.eyebrow}
             </p>
 
             {/* Tight Two-Tone Display H1 */}
-            <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold tracking-[-0.03em] leading-[1.07] text-[#0B132B]">
+            <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold tracking-[-0.03em] leading-[1.07] text-white">
               {t.titleMain}{' '}
-              <span className="text-blue-600">{t.titleAccent}</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-sky-300">
+                {t.titleAccent}
+              </span>
             </h1>
 
-            {/* Concise Body Copy */}
-            <p className="text-base sm:text-[17px] leading-relaxed text-slate-600 max-w-xl">
+            {/* Subtitle */}
+            <p className="text-base sm:text-[17px] leading-relaxed text-slate-300 max-w-xl">
               {t.subtitle}
             </p>
 
-            {/* Primary Pill CTA + Microcopy */}
+            {/* Primary Pill CTA + Pricing Link + Microcopy */}
             <div className="pt-2 space-y-3.5">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a
                   href={trialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-8 h-[56px] rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[15px] font-bold shadow-lg shadow-blue-600/25 transition-all hover:scale-[1.01]"
+                  className="inline-flex items-center justify-center gap-2 px-8 h-[56px] rounded-full bg-blue-600 hover:bg-blue-500 text-white text-[15px] font-bold shadow-xl shadow-blue-600/30 transition-all hover:scale-[1.01]"
                 >
                   <span>{t.ctaPrimary}</span>
                   <ArrowUpRight className="w-5 h-5" />
                 </a>
 
                 <a
-                  href="#how-it-works"
-                  className="inline-flex items-center justify-center px-6 h-[56px] rounded-full border border-slate-200 hover:border-slate-300 bg-white text-slate-700 hover:text-[#0B132B] text-[14px] font-semibold transition-colors"
+                  href="#pricing"
+                  className="inline-flex items-center justify-center px-6 h-[56px] rounded-full border border-slate-700 hover:border-blue-400/50 bg-slate-900/70 text-slate-200 hover:text-white text-[14px] font-semibold transition-colors"
                 >
                   {t.ctaSecondary}
                 </a>
               </div>
 
-              <p className="text-xs sm:text-[13px] text-slate-500">
+              <p className="text-xs sm:text-[13px] text-slate-400">
                 {t.microcopy}
               </p>
             </div>
           </div>
 
-          {/* Right Rich Navy Gradient Visual Frame (Pratti-inspired overlapping dual-device composition) */}
+          {/* Right Gendo-Inspired Interactive Preview Widget on Deep-Navy Glass Card */}
           <div className="lg:col-span-6">
-            <div
-              className="relative rounded-[28px] p-6 sm:p-8 overflow-hidden shadow-2xl shadow-slate-900/15"
-              style={{
-                background:
-                  'radial-gradient(95% 75% at 85% 0%, #2563EB 0%, #172554 48%, #0B132B 100%)',
-              }}
-            >
-              {/* Subtle top labels */}
-              <div className="grid grid-cols-12 gap-4 items-end relative">
-                {/* Left Phone: Client Public Booking Page */}
-                <div className="col-span-6 sm:col-span-5 pt-6">
-                  <span className="block text-[11px] font-semibold text-blue-200/90 mb-2 pl-1">
-                    {t.mockupClientLabel}
+            <div className="relative rounded-[28px] p-5 sm:p-6 bg-[#0e172c] border border-blue-500/25 shadow-2xl shadow-blue-950/60">
+              {/* Top Bar: Gendo-style "View as:" Niche Switcher + Workflow Tabs */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800/90">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-[11px] font-semibold text-slate-400 mr-1">
+                    {t.viewAsLabel}
                   </span>
-                  <div className="bg-white rounded-[22px] p-3.5 shadow-xl border border-white/80 text-left">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-5 h-5 rounded-md bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                          A
+                  {t.presets.map((p, idx) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        setPresetIdx(idx);
+                        setActiveWorkflow('booking');
+                      }}
+                      className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all ${
+                        presetIdx === idx
+                          ? 'bg-blue-600 text-white shadow-sm'
+                          : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+                  <Check className="w-3 h-3 stroke-[3]" />
+                  {t.mockupPaymentBadge}
+                </span>
+              </div>
+
+              {/* Workflow Switcher Pills (Gendo-style quick preview tabs) */}
+              <div className="grid grid-cols-3 gap-2 mb-5">
+                {t.workflowTabs.map((tab) => {
+                  const isActive = activeWorkflow === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveWorkflow(tab.id)}
+                      className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-[11px] sm:text-xs font-semibold transition-all border ${
+                        isActive
+                          ? 'bg-blue-600/20 border-blue-400/50 text-white shadow-sm'
+                          : 'bg-slate-900/70 border-slate-800 text-slate-400 hover:text-slate-200'
+                      }`}
+                    >
+                      {tab.id === 'booking' && <Smartphone className="w-3.5 h-3.5 text-sky-400 shrink-0" />}
+                      {tab.id === 'calendar' && <CalendarCheck2 className="w-3.5 h-3.5 text-sky-400 shrink-0" />}
+                      {tab.id === 'dashboard' && <LayoutDashboard className="w-3.5 h-3.5 text-sky-400 shrink-0" />}
+                      <span className="truncate">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Dynamic Preview Canvas */}
+              {activeWorkflow === 'booking' && (
+                <div className="grid sm:grid-cols-12 gap-4 items-center">
+                  {/* Interactive Client Phone Card */}
+                  <div className="sm:col-span-6 bg-white rounded-[22px] p-4 shadow-xl text-left">
+                    <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-slate-100">
+                      <div className="flex items-center gap-2">
+                        <span className="w-6 h-6 rounded-lg bg-blue-600 text-white text-[11px] font-extrabold flex items-center justify-center">
+                          {preset.studioName.charAt(0)}
                         </span>
-                        <span className="text-[11px] font-bold text-[#0B132B]">Studio Modelo</span>
+                        <span className="text-xs font-extrabold text-[#0B132B] truncate">
+                          {preset.studioName}
+                        </span>
                       </div>
                       <span className="w-2 h-2 rounded-full bg-emerald-500" />
                     </div>
 
-                    <p className="text-[12px] font-extrabold text-[#0B132B] mb-2">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
                       {t.mockupServiceTitle}
                     </p>
 
                     <div className="space-y-2">
-                      <div className="p-2.5 rounded-xl bg-blue-50/80 border border-blue-200/80">
-                        <div className="text-[11px] font-bold text-[#0B132B] leading-snug">
-                          {t.mockupServiceRow1}
+                      <div className="p-2.5 rounded-xl bg-blue-50 border border-blue-200">
+                        <div className="text-xs font-extrabold text-[#0B132B]">
+                          {preset.service1}
                         </div>
-                        <div className="text-[10px] text-blue-700 font-semibold mt-0.5">
-                          {t.mockupPrice1}
+                        <div className="text-[11px] text-blue-700 font-semibold mt-0.5">
+                          {preset.price1}
                         </div>
                       </div>
 
-                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <div className="text-[11px] font-semibold text-slate-800 leading-snug">
-                          {t.mockupServiceRow2}
+                      <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div className="text-xs font-semibold text-slate-800">
+                          {preset.service2}
                         </div>
-                        <div className="text-[10px] text-slate-500 mt-0.5">
-                          {t.mockupPrice2}
+                        <div className="text-[11px] text-slate-500 mt-0.5">
+                          {preset.price2}
                         </div>
                       </div>
                     </div>
 
                     <div className="mt-3 flex gap-1.5">
-                      <span className="px-2 py-1 rounded-lg bg-[#0B132B] text-white text-[10px] font-bold">
+                      <span className="px-2.5 py-1 rounded-lg bg-[#0B132B] text-white text-[10px] font-bold">
                         09:00
                       </span>
-                      <span className="px-2 py-1 rounded-lg bg-blue-600 text-white text-[10px] font-bold">
+                      <span className="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[10px] font-bold">
                         10:30
                       </span>
-                      <span className="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-semibold">
-                        14:00
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-semibold">
+                        14:30
                       </span>
                     </div>
                   </div>
-                </div>
 
-                {/* Right Frame: Live Owner Weekly Calendar Screenshot */}
-                <div className="col-span-6 sm:col-span-7">
-                  <span className="block text-[11px] font-semibold text-blue-200/90 mb-2 pl-1">
-                    {t.mockupOwnerLabel}
-                  </span>
-                  <div className="bg-white rounded-[22px] overflow-hidden shadow-2xl border-2 border-white/90">
-                    <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <CalendarCheck2 className="w-3.5 h-3.5 text-blue-600" />
-                        <span className="text-[11px] font-bold text-[#0B132B]">AlanSM Booking</span>
+                  {/* Live Notification + Mini Calendar Card */}
+                  <div className="sm:col-span-6 space-y-3">
+                    <div className="rounded-2xl bg-[#131f3a] border border-blue-400/25 p-3.5 flex items-start gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+                        <Bell className="w-4 h-4" />
                       </div>
-                      <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
-                        Live
-                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-extrabold text-white">
+                          {t.mockupPushTitle}
+                        </div>
+                        <div className="text-[11px] text-sky-300 font-semibold mt-0.5 truncate">
+                          {preset.bookingClient}
+                        </div>
+                        <div className="text-[11px] text-slate-400 truncate">
+                          {preset.bookingDetail}
+                        </div>
+                      </div>
                     </div>
-                    <img
-                      src="/images/alansm-booking-weekly-schedule.png?v=2"
-                      alt="AlanSM Booking weekly calendar interface"
-                      loading="eager"
-                      className="w-full h-56 sm:h-64 object-cover object-left-top"
-                    />
+
+                    <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white">
+                      <img
+                        src="/images/alansm-booking-weekly-schedule.png?v=2"
+                        alt="AlanSM Booking weekly calendar preview"
+                        loading="eager"
+                        className="w-full h-36 object-cover object-left-top"
+                      />
+                    </div>
+
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>{t.mockupConfirmBadge}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
-              {/* Floating Emerald Payment / 0% Badge */}
-              <div className="mt-4 sm:mt-0 sm:absolute sm:top-16 sm:right-6 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-900/25">
-                <Check className="w-3.5 h-3.5 stroke-[3]" />
-                <span>{t.mockupPaymentBadge}</span>
-              </div>
-
-              {/* Floating Notification Card */}
-              <div className="mt-3 sm:mt-0 sm:absolute sm:bottom-6 sm:left-6 bg-white/98 backdrop-blur-md rounded-2xl p-3 shadow-xl border border-slate-100 max-w-[260px] flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
-                  <Bell className="w-4 h-4" />
+              {activeWorkflow === 'calendar' && (
+                <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white shadow-xl">
+                  <img
+                    src="/images/alansm-booking-weekly-schedule.png?v=2"
+                    alt="AlanSM Booking weekly calendar"
+                    loading="eager"
+                    className="w-full h-auto block"
+                  />
                 </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] font-extrabold text-[#0B132B] leading-tight">
-                    {t.mockupPushTitle}
-                  </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5 truncate">
-                    {t.mockupPushBody}
-                  </div>
-                </div>
-              </div>
+              )}
 
-              {/* Floating Confirmed Pill */}
-              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-emerald-700 text-[11px] font-bold shadow-lg absolute bottom-6 right-6 border border-emerald-100">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
-                <span>{t.mockupConfirmBadge}</span>
-              </div>
+              {activeWorkflow === 'dashboard' && (
+                <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white shadow-xl">
+                  <img
+                    src="/images/alansm-booking-dashboard.png?v=2"
+                    alt="AlanSM Booking dashboard"
+                    loading="eager"
+                    className="w-full h-auto block"
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>

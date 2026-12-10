@@ -28,6 +28,7 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
 
   const navLinks = [
     { href: '#features', label: t.features },
+    { href: '#segments', label: t.segments },
     { href: '#how-it-works', label: t.howItWorks },
     { href: '#pricing', label: t.pricing },
     { href: '#portfolio', label: t.portfolio },
@@ -43,31 +44,33 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between gap-6">
-        {/* Brand + Left Nav (matching Pratti's ultra-clean single row) */}
-        <div className="flex items-center gap-9">
+    <header className="sticky top-0 z-50 bg-[#090d16]/90 backdrop-blur-xl border-b border-slate-800/80">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between gap-4">
+        {/* Brand + Clean Left Nav */}
+        <div className="flex items-center gap-7">
           <a
             href={`/${currentLang}/`}
             onClick={handleBrandClick}
             className="flex items-center gap-2.5 shrink-0 group"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-sm shadow-blue-600/20">
-              <span className="text-white font-extrabold text-base tracking-tight">A</span>
-            </div>
+            <img
+              src="/images/logo-transparent.png"
+              alt="AlanSM Solutions"
+              className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 p-1 object-contain"
+            />
             <div className="flex items-baseline gap-1">
-              <span className="font-extrabold text-lg tracking-tight text-[#0B132B]">AlanSM</span>
-              <span className="font-medium text-lg tracking-tight text-slate-500">Booking</span>
+              <span className="font-extrabold text-lg tracking-tight text-white">AlanSM</span>
+              <span className="font-medium text-lg tracking-tight text-blue-400">Booking</span>
             </div>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-5">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={onResetHome}
-                className="text-[14px] font-medium text-slate-600 hover:text-[#0B132B] transition-colors"
+                className="text-[13.5px] font-medium text-slate-300 hover:text-white transition-colors"
               >
                 {link.label}
               </a>
@@ -75,9 +78,9 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
           </nav>
         </div>
 
-        {/* Right Actions: Language Pills + Sign in + Primary Pill CTA */}
-        <div className="hidden lg:flex items-center gap-4">
-          <div className="flex items-center gap-0.5 p-1 rounded-full bg-slate-100/90 border border-slate-200/70">
+        {/* Right Actions: Language Switcher + Sign in + Cobalt Pill CTA */}
+        <div className="hidden lg:flex items-center gap-3.5">
+          <div className="flex items-center gap-0.5 p-1 rounded-full bg-slate-900 border border-slate-800">
             {LANGS.map((l) => (
               <button
                 key={l.code}
@@ -85,8 +88,8 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
                 onClick={() => onLanguageChange(l.code)}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all ${
                   currentLang === l.code
-                    ? 'bg-white text-[#0B132B] shadow-xs'
-                    : 'text-slate-500 hover:text-slate-800'
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {l.label}
@@ -98,7 +101,7 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
             href={signinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[14px] font-semibold text-slate-700 hover:text-blue-600 transition-colors px-2 py-2"
+            className="text-[13.5px] font-semibold text-slate-300 hover:text-white transition-colors px-2 py-2"
           >
             {t.signIn}
           </a>
@@ -107,25 +110,23 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
             href={trialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[14px] font-semibold shadow-sm shadow-blue-600/20 transition-all hover:scale-[1.01]"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-[13.5px] font-semibold shadow-lg shadow-blue-600/25 transition-all hover:scale-[1.01]"
           >
             <span>{t.cta}</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Controls */}
         <div className="flex lg:hidden items-center gap-2.5">
-          <div className="flex items-center gap-0.5 p-0.5 rounded-full bg-slate-100 border border-slate-200/70">
+          <div className="flex items-center gap-0.5 p-0.5 rounded-full bg-slate-900 border border-slate-800">
             {LANGS.map((l) => (
               <button
                 key={l.code}
                 type="button"
                 onClick={() => onLanguageChange(l.code)}
                 className={`px-2 py-1 rounded-full text-[10px] font-bold transition-all ${
-                  currentLang === l.code
-                    ? 'bg-white text-[#0B132B] shadow-xs'
-                    : 'text-slate-500'
+                  currentLang === l.code ? 'bg-blue-600 text-white' : 'text-slate-400'
                 }`}
               >
                 {l.label}
@@ -137,7 +138,7 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
-            className="p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
+            className="p-2 rounded-xl text-slate-300 hover:bg-slate-800/80 transition-colors"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -146,7 +147,7 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-slate-100 px-5 py-5 space-y-4 shadow-lg">
+        <div className="lg:hidden bg-[#0c1324] border-t border-slate-800 px-5 py-5 space-y-4 shadow-2xl">
           <div className="flex flex-col space-y-3">
             {navLinks.map((link) => (
               <a
@@ -156,18 +157,18 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
                   setMobileOpen(false);
                   if (onResetHome) onResetHome();
                 }}
-                className="text-sm font-medium text-slate-700 hover:text-blue-600 py-1"
+                className="text-sm font-medium text-slate-200 hover:text-blue-400 py-1"
               >
                 {link.label}
               </a>
             ))}
           </div>
-          <div className="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+          <div className="pt-3 border-t border-slate-800 flex flex-col gap-2.5">
             <a
               href={signinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full text-center py-2.5 rounded-full border border-slate-200 text-sm font-semibold text-slate-700"
+              className="w-full text-center py-2.5 rounded-full border border-slate-700 text-sm font-semibold text-slate-200"
             >
               {t.signIn}
             </a>

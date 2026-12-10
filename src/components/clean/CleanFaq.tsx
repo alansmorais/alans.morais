@@ -12,15 +12,15 @@ export const CleanFaq: React.FC<CleanFaqProps> = ({ currentLang }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="bg-white py-16 md:py-24">
+    <section id="faq" className="bg-[#0c1324] py-16 md:py-24 border-b border-slate-800/70">
       <div className="max-w-4xl mx-auto px-5 sm:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B132B]">
-            {t.titleMain} <span className="text-blue-600">{t.titleAccent}</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            {t.titleMain} <span className="text-blue-400">{t.titleAccent}</span>
           </h2>
         </div>
 
-        <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
+        <div className="divide-y divide-slate-800 border-t border-b border-slate-800">
           {t.items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -31,16 +31,16 @@ export const CleanFaq: React.FC<CleanFaqProps> = ({ currentLang }) => {
                   aria-expanded={isOpen}
                   className="w-full flex items-center justify-between gap-4 text-left group"
                 >
-                  <span className="text-base sm:text-[17px] font-bold text-[#0B132B] group-hover:text-blue-600 transition-colors">
+                  <span className="text-base sm:text-[17px] font-bold text-white group-hover:text-sky-300 transition-colors">
                     {item.q}
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-blue-50 text-slate-600 group-hover:text-blue-600 flex items-center justify-center shrink-0 transition-colors">
+                  <span className="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 group-hover:border-blue-500/50 text-slate-300 group-hover:text-sky-300 flex items-center justify-center shrink-0 transition-colors">
                     {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <p className="mt-3 pr-10 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                  <p className="mt-3 pr-10 text-sm sm:text-[15px] text-slate-300 leading-relaxed">
                     {item.a}
                   </p>
                 )}
