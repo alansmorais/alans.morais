@@ -111,27 +111,31 @@ const getInitialSolution = (): SolutionId | null => {
 
 const SEO_CONFIG: Record<
   Language,
-  { title: string; desc: string; locale: string }
+  { title: string; desc: string; locale: string; canonical: string }
 > = {
   pl: {
     title: 'Bookei | System Rezerwacji Online dla Firm — 0% Prowizji, 7 Dni Za Darmo',
-    desc: 'Własna strona rezerwacji online, kalendarz tygodniowy i panel firmy bez prowizji (0%). Testuj 7 dni za darmo — oferta startowa 20 zł/mies. przez BLIK.',
+    desc: 'Bookei od AlanSM Solutions: własna strona rezerwacji online, grafik tygodniowy i panel firmy z 0% prowizji. Testuj 7 dni za darmo bez karty — Solo od 20 zł/mies. przez BLIK, Studio (3–5 specjalistów) 99 zł/mies.',
     locale: 'pl_PL',
+    canonical: 'https://alansmsolutions.com/pl/',
   },
   br: {
     title: 'Bookei | Sistema de Agendamento Online — 0% Comissão, 7 Dias Grátis',
-    desc: 'Sua própria página de agendamento online, agenda semanal e painel administrativo sem comissão (0%). Teste 7 dias grátis — oferta fundadora R$ 20/mês via Pix.',
+    desc: 'Bookei da AlanSM Solutions: página própria de agendamento online, agenda semanal e painel completo sem comissão (0%). Teste 7 dias grátis sem cartão — Solo a partir de R$ 20/mês via Pix, Studio (3 a 5 profissionais) R$ 150/mês.',
     locale: 'pt_BR',
+    canonical: 'https://alansmsolutions.com/br/',
   },
   es: {
     title: 'Bookei | Sistema de Reservas Online — 0% Comisión, 7 Días Gratis',
-    desc: 'Tu propia página de reservas online, agenda semanal y panel de gestión sin comisiones (0%). Prueba 7 días gratis.',
+    desc: 'Bookei de AlanSM Solutions: tu propia página de reservas online, agenda semanal y gestión de equipo con 0% de comisión. Prueba 7 días gratis sin tarjeta — Solo €9/mes, Studio (3 a 5 profesionales) €25/mes.',
     locale: 'es_ES',
+    canonical: 'https://alansmsolutions.com/es/',
   },
   en: {
     title: 'Bookei | Online Booking System for Businesses — 0% Commission, 7 Days Free',
-    desc: 'Your own branded online booking page, weekly team calendar, and admin dashboard with 0% commission. Start your 7-day free trial in 5 minutes.',
+    desc: 'Bookei by AlanSM Solutions: branded online booking page, weekly team calendar, and client dashboard with 0% booking commission. Start your 7-day free trial — Solo $9/mo, Studio (3–5 pros) $27/mo.',
     locale: 'en_US',
+    canonical: 'https://alansmsolutions.com/en/',
   },
 };
 
@@ -208,8 +212,17 @@ export default function App() {
     document.title = seo.title;
     document.documentElement.lang = currentLang === 'br' ? 'pt-BR' : currentLang;
 
+    const metaTitle = document.querySelector('meta[name="title"]');
+    if (metaTitle) metaTitle.setAttribute('content', seo.title);
+
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', seo.desc);
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', seo.canonical);
+
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', seo.canonical);
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', seo.title);
@@ -219,6 +232,12 @@ export default function App() {
 
     const ogLocale = document.querySelector('meta[property="og:locale"]');
     if (ogLocale) ogLocale.setAttribute('content', seo.locale);
+
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute('content', seo.title);
+
+    const twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute('content', seo.desc);
   }, [currentLang]);
 
   useEffect(() => {
