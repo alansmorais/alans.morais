@@ -11,10 +11,11 @@ interface SolutionsBentoProps {
   onSelectSolution?: (solutionId: Exclude<SolutionId, 'referral'>) => void;
 }
 
-export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, theme, onSelectSolution }) => {
+export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, theme }) => {
   const t = translations[currentLang]?.solutions || translations.pl.solutions;
   const bookingProduct = translations[currentLang]?.alansmBooking || translations.pl.alansmBooking;
   const { trialUrl: bookingTrialUrl, signinUrl: bookingSigninUrl } = getAlanSMBookingUrls(currentLang);
+  const bookeiSiteUrl = `https://bookei.alansmsolutions.com/${currentLang}/`;
   const isDark = theme === 'dark';
   const [previewView, setPreviewView] = useState<'dashboard' | 'schedule'>('dashboard');
 
@@ -51,9 +52,16 @@ export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, the
                 <span>{bookingProduct.badge}</span>
               </div>
 
-              <h4 className={`text-xl sm:text-2xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                {bookingProduct.name}
-              </h4>
+              <div className="flex items-center gap-3">
+                <img
+                  src="/images/bookei-logo.png"
+                  alt="Bookei"
+                  className="w-9 h-9 rounded-xl shadow-md shadow-blue-600/25 object-contain shrink-0"
+                />
+                <h4 className={`text-xl sm:text-2xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                  Bookei <span className="text-xs font-semibold text-blue-400 ml-1">by AlanSM</span>
+                </h4>
+              </div>
               <p className="text-xs sm:text-sm font-semibold text-blue-500 mt-0.5 mb-2.5">
                 {bookingProduct.subtitle}
               </p>
@@ -88,20 +96,19 @@ export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, the
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </a>
 
-                {onSelectSolution && (
-                  <button
-                    type="button"
-                    onClick={() => onSelectSolution('alansm-booking')}
-                    className={`inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-xs font-bold border transition-colors ${
-                      isDark
-                        ? 'border-slate-700 bg-slate-900/80 text-slate-200 hover:bg-slate-800 hover:text-white'
-                        : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
-                    }`}
-                  >
-                    <span>{bookingProduct.detailsBtn}</span>
-                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                  </button>
-                )}
+                <a
+                  href={bookeiSiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-xs font-bold border transition-colors ${
+                    isDark
+                      ? 'border-slate-700 bg-slate-900/80 text-slate-200 hover:bg-slate-800 hover:text-white'
+                      : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
+                  }`}
+                >
+                  <span>{bookingProduct.detailsBtn}</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </a>
               </div>
 
               <div className="flex items-center gap-1.5 text-xs">
@@ -141,7 +148,7 @@ export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, the
                   <span className="w-2 h-2 rounded-full bg-red-500/80" />
                   <span className="w-2 h-2 rounded-full bg-amber-500/80" />
                   <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
-                  <span className="ml-1.5 font-mono font-semibold">AlanSM Booking</span>
+                  <span className="ml-1.5 font-mono font-semibold">Bookei</span>
                 </div>
 
                 <div className="flex items-center gap-1">
