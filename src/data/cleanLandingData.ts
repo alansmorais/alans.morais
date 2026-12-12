@@ -626,7 +626,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       rights: 'Wszelkie prawa zastrzeżone.',
       terms: 'Regulamin',
       privacy: 'Polityka prywatności',
-      location: 'Kraków, Polska · São Sebastião, Brazylia',
+      location: 'Kraków & Gaj (Mogilany), Polska · Alameda Santana, Pontal da Cruz — São Sebastião, SP',
     },
   },
 
@@ -1076,7 +1076,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       rights: 'Todos os direitos reservados.',
       terms: 'Termos de Uso',
       privacy: 'Privacidade',
-      location: 'São Sebastião, Brasil · Cracóvia, Polônia',
+      location: 'Alameda Santana, Pontal da Cruz — São Sebastião, SP · Kraków & Gaj (Mogilany), Polônia',
     },
   },
 
@@ -1522,7 +1522,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       rights: 'Todos los derechos reservados.',
       terms: 'Términos',
       privacy: 'Privacidad',
-      location: 'Cracovia, Polonia · São Sebastião, Brasil',
+      location: 'Kraków & Gaj (Mogilany), Polonia · Alameda Santana, Pontal da Cruz — São Sebastião, SP',
     },
   },
 
@@ -1968,7 +1968,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
       rights: 'All rights reserved.',
       terms: 'Terms',
       privacy: 'Privacy',
-      location: 'Kraków, Poland · São Sebastião, Brazil',
+      location: 'Kraków & Gaj (Mogilany), Poland · Alameda Santana, Pontal da Cruz — São Sebastião, SP',
     },
   },
 };
