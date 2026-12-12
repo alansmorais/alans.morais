@@ -87,9 +87,11 @@ export const CleanFeaturesTabs: React.FC<CleanFeaturesTabsProps> = ({ currentLan
       <div className="bg-white rounded-2xl p-5 shadow-2xl border border-slate-700 max-w-sm mx-auto space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-sm">
-              A
-            </div>
+            <img
+              src="/images/bookei-logo.png"
+              alt="Bookei"
+              className="w-9 h-9 rounded-xl object-contain shrink-0"
+            />
             <div>
               <div className="text-xs font-extrabold text-[#0B132B]">Bookei Studio</div>
               <div className="text-[10px] text-slate-500 flex items-center gap-1">

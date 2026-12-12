@@ -54,9 +54,9 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
             className="flex items-center gap-2.5 shrink-0 group"
           >
             <img
-              src="/images/logo-transparent.png"
+              src="/images/bookei-logo.png"
               alt="Bookei by AlanSM Solutions"
-              className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 p-1 object-contain"
+              className="w-9 h-9 rounded-xl shadow-md shadow-blue-600/30 object-contain"
             />
             <div className="flex items-baseline gap-1.5">
               <span className="font-extrabold text-xl tracking-tight text-white">Bookei</span>
