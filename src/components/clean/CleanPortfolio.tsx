@@ -34,7 +34,8 @@ export const CleanPortfolio: React.FC<CleanPortfolioProps> = ({ currentLang }) =
             <img
               src={project.image}
               alt={project.name}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
