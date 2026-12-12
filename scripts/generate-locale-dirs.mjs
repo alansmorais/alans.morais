@@ -9,7 +9,7 @@ const ORGANIZATION_SCHEMA = {
   '@id': 'https://alansmsolutions.com/#organization',
   name: 'AlanSM Solutions',
   url: 'https://alansmsolutions.com/',
-  logo: 'https://alansmsolutions.com/images/bookei-logo.png',
+  logo: 'https://bookei.alansmsolutions.com/images/bookei-logo.png',
   email: 'kontakt@alansmsolutions.com',
   founder: {
     '@type': 'Person',
@@ -46,7 +46,7 @@ const LOCALES = {
     htmlLang: 'pl',
     ogLocale: 'pl_PL',
     altLocales: ['pt_BR', 'es_ES', 'en_US'],
-    canonical: 'https://alansmsolutions.com/pl/',
+    canonical: 'https://bookei.alansmsolutions.com/pl/',
     appUrl: 'https://alansmsolutions.com/rezerwacje/',
     title: 'Bookei | System Rezerwacji Online dla Firm — 0% Prowizji, 7 Dni Za Darmo',
     desc: 'Bookei od AlanSM Solutions: własna strona rezerwacji online, grafik tygodniowy i panel firmy z 0% prowizji. Testuj 7 dni za darmo bez karty — Solo od 20 zł/mies. przez BLIK, Studio (3–5 specjalistów) 99 zł/mies.',
@@ -77,7 +77,7 @@ const LOCALES = {
     htmlLang: 'pt-BR',
     ogLocale: 'pt_BR',
     altLocales: ['pl_PL', 'es_ES', 'en_US'],
-    canonical: 'https://alansmsolutions.com/br/',
+    canonical: 'https://bookei.alansmsolutions.com/br/',
     appUrl: 'https://alansmsolutions.com/bookei/',
     title: 'Bookei | Sistema de Agendamento Online — 0% Comissão, 7 Dias Grátis',
     desc: 'Bookei da AlanSM Solutions: página própria de agendamento online, agenda semanal e painel completo sem comissão (0%). Teste 7 dias grátis sem cartão — Solo a partir de R$ 20/mês via Pix, Studio (3 a 5 profissionais) R$ 150/mês.',
@@ -108,7 +108,7 @@ const LOCALES = {
     htmlLang: 'es',
     ogLocale: 'es_ES',
     altLocales: ['pt_BR', 'pl_PL', 'en_US'],
-    canonical: 'https://alansmsolutions.com/es/',
+    canonical: 'https://bookei.alansmsolutions.com/es/',
     appUrl: 'https://alansmsolutions.com/bookei/',
     title: 'Bookei | Sistema de Reservas Online — 0% Comisión, 7 Días Gratis',
     desc: 'Bookei de AlanSM Solutions: tu propia página de reservas online, agenda semanal y gestión de equipo con 0% de comisión. Prueba 7 días gratis sin tarjeta — Solo €9/mes, Studio (3 a 5 profesionales) €25/mes.',
@@ -139,7 +139,7 @@ const LOCALES = {
     htmlLang: 'en',
     ogLocale: 'en_US',
     altLocales: ['pl_PL', 'pt_BR', 'es_ES'],
-    canonical: 'https://alansmsolutions.com/en/',
+    canonical: 'https://bookei.alansmsolutions.com/en/',
     appUrl: 'https://alansmsolutions.com/bookei/',
     title: 'Bookei | Online Booking System for Businesses — 0% Commission, 7 Days Free',
     desc: 'Bookei by AlanSM Solutions: branded online booking page, weekly team calendar, and client dashboard with 0% booking commission. Start your 7-day free trial — Solo $9/mo, Studio (3–5 pros) $27/mo.',
@@ -176,9 +176,9 @@ function buildJsonLd(meta, canonicalUrl) {
         ORGANIZATION_SCHEMA,
         {
           '@type': 'WebSite',
-          '@id': 'https://alansmsolutions.com/#website',
+          '@id': 'https://bookei.alansmsolutions.com/#website',
           name: 'Bookei by AlanSM Solutions',
-          url: 'https://alansmsolutions.com/',
+          url: 'https://bookei.alansmsolutions.com/',
           publisher: { '@id': 'https://alansmsolutions.com/#organization' },
           inLanguage: ['pl', 'pt-BR', 'es', 'en'],
         },
@@ -190,7 +190,7 @@ function buildJsonLd(meta, canonicalUrl) {
           operatingSystem: 'Web',
           inLanguage: meta.htmlLang,
           url: canonicalUrl,
-          image: 'https://alansmsolutions.com/images/alansm-booking-weekly-schedule.png',
+          image: 'https://bookei.alansmsolutions.com/images/alansm-booking-weekly-schedule.png',
           description: meta.desc,
           provider: { '@id': 'https://alansmsolutions.com/#organization' },
           offers: [
@@ -240,10 +240,10 @@ function buildNoscript(meta) {
         <p>${meta.noscriptSummary}</p>
         <p><a href="${meta.appUrl}" style="color:#60a5fa;font-weight:bold">${meta.ctaLabel}</a></p>
         <nav aria-label="Languages">
-          <a href="https://alansmsolutions.com/pl/" style="color:#93c5fd;margin-right:12px">Polski (/pl)</a>
-          <a href="https://alansmsolutions.com/br/" style="color:#93c5fd;margin-right:12px">Português (/br)</a>
-          <a href="https://alansmsolutions.com/es/" style="color:#93c5fd;margin-right:12px">Español (/es)</a>
-          <a href="https://alansmsolutions.com/en/" style="color:#93c5fd">English (/en)</a>
+          <a href="https://bookei.alansmsolutions.com/pl/" style="color:#93c5fd;margin-right:12px">Polski (/pl)</a>
+          <a href="https://bookei.alansmsolutions.com/br/" style="color:#93c5fd;margin-right:12px">Português (/br)</a>
+          <a href="https://bookei.alansmsolutions.com/es/" style="color:#93c5fd;margin-right:12px">Español (/es)</a>
+          <a href="https://bookei.alansmsolutions.com/en/" style="color:#93c5fd">English (/en)</a>
         </nav>
       </main>
     </noscript>`;
@@ -289,9 +289,9 @@ function applyLocaleMeta(baseHtml, meta, canonicalUrl) {
 const baseHtml = fs.readFileSync(ROOT_HTML_PATH, 'utf8');
 
 // Populate root dist/index.html with complete English x-default structured data & noscript fallback
-const rootHtml = applyLocaleMeta(baseHtml, LOCALES.en, 'https://alansmsolutions.com/');
+const rootHtml = applyLocaleMeta(baseHtml, LOCALES.en, 'https://bookei.alansmsolutions.com/');
 fs.writeFileSync(ROOT_HTML_PATH, rootHtml, 'utf8');
-console.log('Updated root index.html -> https://alansmsolutions.com/');
+console.log('Updated root index.html -> https://bookei.alansmsolutions.com/');
 
 for (const [folder, meta] of Object.entries(LOCALES)) {
   const html = applyLocaleMeta(baseHtml, meta, meta.canonical);

@@ -117,25 +117,25 @@ const SEO_CONFIG: Record<
     title: 'Bookei | System Rezerwacji Online dla Firm — 0% Prowizji, 7 Dni Za Darmo',
     desc: 'Bookei od AlanSM Solutions: własna strona rezerwacji online, grafik tygodniowy i panel firmy z 0% prowizji. Testuj 7 dni za darmo bez karty — Solo od 20 zł/mies. przez BLIK, Studio (3–5 specjalistów) 99 zł/mies.',
     locale: 'pl_PL',
-    canonical: 'https://alansmsolutions.com/pl/',
+    canonical: 'https://bookei.alansmsolutions.com/pl/',
   },
   br: {
     title: 'Bookei | Sistema de Agendamento Online — 0% Comissão, 7 Dias Grátis',
     desc: 'Bookei da AlanSM Solutions: página própria de agendamento online, agenda semanal e painel completo sem comissão (0%). Teste 7 dias grátis sem cartão — Solo a partir de R$ 20/mês via Pix, Studio (3 a 5 profissionais) R$ 150/mês.',
     locale: 'pt_BR',
-    canonical: 'https://alansmsolutions.com/br/',
+    canonical: 'https://bookei.alansmsolutions.com/br/',
   },
   es: {
     title: 'Bookei | Sistema de Reservas Online — 0% Comisión, 7 Días Gratis',
     desc: 'Bookei de AlanSM Solutions: tu propia página de reservas online, agenda semanal y gestión de equipo con 0% de comisión. Prueba 7 días gratis sin tarjeta — Solo €9/mes, Studio (3 a 5 profesionales) €25/mes.',
     locale: 'es_ES',
-    canonical: 'https://alansmsolutions.com/es/',
+    canonical: 'https://bookei.alansmsolutions.com/es/',
   },
   en: {
     title: 'Bookei | Online Booking System for Businesses — 0% Commission, 7 Days Free',
     desc: 'Bookei by AlanSM Solutions: branded online booking page, weekly team calendar, and client dashboard with 0% booking commission. Start your 7-day free trial — Solo $9/mo, Studio (3–5 pros) $27/mo.',
     locale: 'en_US',
-    canonical: 'https://alansmsolutions.com/en/',
+    canonical: 'https://bookei.alansmsolutions.com/en/',
   },
 };
 
