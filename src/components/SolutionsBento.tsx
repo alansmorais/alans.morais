@@ -15,7 +15,7 @@ export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, the
   const t = translations[currentLang]?.solutions || translations.pl.solutions;
   const bookingProduct = translations[currentLang]?.alansmBooking || translations.pl.alansmBooking;
   const { trialUrl: bookingTrialUrl, signinUrl: bookingSigninUrl } = getAlanSMBookingUrls(currentLang);
-  const bookeiSiteUrl = `https://bookei.alansmsolutions.com/${currentLang}/`;
+  const bookeiSiteUrl = `https://bookei.app.br/${currentLang}/`;
   const isDark = theme === 'dark';
   const [previewView, setPreviewView] = useState<'dashboard' | 'schedule'>('dashboard');
 
