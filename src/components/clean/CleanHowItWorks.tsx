@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight, Check, Globe, Sparkles } from 'lucide-react';
 import { BookeiLanguage, cleanLandingData } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
+import { getBookeiScreenshots } from '../../utils/bookeiScreenshots';
 
 interface CleanHowItWorksProps {
   currentLang: BookeiLanguage;
@@ -10,6 +11,7 @@ interface CleanHowItWorksProps {
 export const CleanHowItWorks: React.FC<CleanHowItWorksProps> = ({ currentLang }) => {
   const t = cleanLandingData[currentLang]?.howItWorks || cleanLandingData.pl.howItWorks;
   const { trialUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
+  const screenshots = getBookeiScreenshots(currentLang);
 
   return (
     <section id="how-it-works" className="bg-[#090d16] py-16 md:py-24 border-b border-slate-800/70">
@@ -113,7 +115,7 @@ export const CleanHowItWorks: React.FC<CleanHowItWorksProps> = ({ currentLang })
                       <div className="relative">
                         <div className="rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-white">
                           <img
-                            src="/images/alansm-booking-weekly-schedule.png?v=3"
+                            src={screenshots.schedule}
                             alt="Bookei weekly calendar"
                             loading="lazy"
                             className="w-full h-auto block"
@@ -130,7 +132,7 @@ export const CleanHowItWorks: React.FC<CleanHowItWorksProps> = ({ currentLang })
                       <div className="relative">
                         <div className="rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-white">
                           <img
-                            src="/images/alansm-booking-dashboard.png?v=3"
+                            src={screenshots.dashboard}
                             alt="Bookei management dashboard"
                             loading="lazy"
                             className="w-full h-auto block"

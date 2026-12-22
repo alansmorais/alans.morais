@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Language, Theme } from '../types';
 import { translations } from '../translations';
+import { getBookeiScreenshots } from '../utils/bookeiScreenshots';
 
 export const ALANSM_BOOKING_TRIAL_URL = 'https://alansmsolutions.com/bookei/?register=1';
 export const ALANSM_BOOKING_SIGNIN_URL = 'https://alansmsolutions.com/bookei/';
@@ -47,6 +48,7 @@ export const AlanSMBookingDetailView: React.FC<AlanSMBookingDetailViewProps> = (
   const t = translations[currentLang]?.alansmBooking || translations.pl.alansmBooking;
   const d = t.detail;
   const { trialUrl, signinUrl } = getAlanSMBookingUrls(currentLang);
+  const screenshots = getBookeiScreenshots(currentLang);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -181,7 +183,7 @@ export const AlanSMBookingDetailView: React.FC<AlanSMBookingDetailViewProps> = (
             </div>
             <div className="bg-white">
               <img
-                src="/images/alansm-booking-dashboard.png?v=3"
+                src={screenshots.dashboard}
                 alt={t.previewAltDashboard}
                 loading="eager"
                 className="w-full h-auto block object-contain"
@@ -224,7 +226,7 @@ export const AlanSMBookingDetailView: React.FC<AlanSMBookingDetailViewProps> = (
             </div>
             <div className="bg-white">
               <img
-                src="/images/alansm-booking-weekly-schedule.png?v=3"
+                src={screenshots.schedule}
                 alt={t.previewAltSchedule}
                 loading="lazy"
                 className="w-full h-auto block object-contain"

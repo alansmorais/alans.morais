@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Check, Calendar, Clock, Users, Globe, CreditCard, Sparkles } from 'lucide-react';
 import { BookeiLanguage, cleanLandingData, CleanFeatureTab } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
+import { getBookeiScreenshots } from '../../utils/bookeiScreenshots';
 
 interface CleanFeaturesTabsProps {
   currentLang: BookeiLanguage;
@@ -11,6 +12,7 @@ export const CleanFeaturesTabs: React.FC<CleanFeaturesTabsProps> = ({ currentLan
   const t = cleanLandingData[currentLang]?.features || cleanLandingData.pl.features;
   const [activeId, setActiveId] = useState<CleanFeatureTab['id']>('site');
   const { trialUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
+  const screenshots = getBookeiScreenshots(currentLang);
 
   const activeTab = t.tabs.find((item) => item.id === activeId) || t.tabs[0];
 
@@ -18,7 +20,7 @@ export const CleanFeaturesTabs: React.FC<CleanFeaturesTabsProps> = ({ currentLan
     if (id === 'schedule') {
       return (
         <img
-          src="/images/alansm-booking-weekly-schedule.png?v=3"
+          src={screenshots.schedule}
           alt="Bookei weekly calendar"
           loading="lazy"
           className="w-full h-auto rounded-2xl shadow-2xl border border-slate-700 bg-white"
@@ -28,7 +30,7 @@ export const CleanFeaturesTabs: React.FC<CleanFeaturesTabsProps> = ({ currentLan
     if (id === 'services' || id === 'hours' || id === 'clients') {
       return (
         <img
-          src="/images/alansm-booking-dashboard.png?v=3"
+          src={screenshots.dashboard}
           alt="Bookei dashboard"
           loading="lazy"
           className="w-full h-auto rounded-2xl shadow-2xl border border-slate-700 bg-white"

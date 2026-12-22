@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Check, Bell, CalendarCheck2, Sparkles, Smartphone, LayoutDashboard } from 'lucide-react';
 import { BookeiLanguage, cleanLandingData } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
+import { getBookeiScreenshots } from '../../utils/bookeiScreenshots';
 
 interface CleanHeroProps {
   currentLang: BookeiLanguage;
@@ -17,6 +18,7 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang, heroOverride 
   const baseHero = cleanLandingData[currentLang]?.hero || cleanLandingData.pl.hero;
   const t = heroOverride ? { ...baseHero, ...heroOverride } : baseHero;
   const { trialUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
+  const screenshots = getBookeiScreenshots(currentLang);
   const [presetIdx, setPresetIdx] = useState(0);
   const [activeWorkflow, setActiveWorkflow] = useState<'booking' | 'calendar' | 'dashboard'>('booking');
 
@@ -231,7 +233,7 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang, heroOverride 
 
                     <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white">
                       <img
-                        src="/images/alansm-booking-weekly-schedule.png?v=3"
+                        src={screenshots.schedule}
                         alt="Bookei weekly calendar preview"
                         loading="eager"
                         className="w-full h-36 object-cover object-left-top"
@@ -249,7 +251,7 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang, heroOverride 
               {activeWorkflow === 'calendar' && (
                 <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white shadow-xl">
                   <img
-                    src="/images/alansm-booking-weekly-schedule.png?v=3"
+                    src={screenshots.schedule}
                     alt="Bookei weekly calendar"
                     loading="eager"
                     className="w-full h-auto block"
@@ -260,7 +262,7 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang, heroOverride 
               {activeWorkflow === 'dashboard' && (
                 <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white shadow-xl">
                   <img
-                    src="/images/alansm-booking-dashboard.png?v=3"
+                    src={screenshots.dashboard}
                     alt="Bookei dashboard"
                     loading="eager"
                     className="w-full h-auto block"
