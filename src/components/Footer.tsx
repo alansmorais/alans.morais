@@ -1,5 +1,5 @@
 import React from 'react';
-import { Instagram, Facebook, Linkedin, Mail, MapPin } from 'lucide-react';
+import { Instagram, Facebook, Linkedin, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { Language, Theme } from '../types';
 import { translations } from '../translations';
 
@@ -113,6 +113,14 @@ export const Footer: React.FC<FooterProps> = ({
           <p className="flex items-center gap-1.5 text-[11px]">
             <Mail className="w-3.5 h-3.5 text-blue-500 shrink-0" /> {navT.email}
           </p>
+          <a
+            href="https://wa.me/5512982084602"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-[11px] text-emerald-500 hover:text-emerald-400 transition-colors"
+          >
+            <MessageCircle className="w-3.5 h-3.5 shrink-0" /> WhatsApp: +55 12 98208-4602
+          </a>
           <div className="pt-1">
             <span className="inline-block px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 text-[10px] font-semibold border border-emerald-500/20">
               {t.available}

@@ -27,8 +27,8 @@ export const BrazilLandingPage: React.FC<BrazilLandingPageProps> = ({
 }) => {
   const isDark = theme === 'dark';
 
-  // Configured WhatsApp number from env or documented configuration
-  const envWhatsapp = (import.meta as any).env?.VITE_WHATSAPP_NUMBER || '';
+  // Configured WhatsApp number from env or official AlanSM Solutions WhatsApp
+  const envWhatsapp = (import.meta as any).env?.VITE_WHATSAPP_NUMBER || '5512982084602';
   const hasValidWhatsapp = Boolean(envWhatsapp && /^[0-9]{10,15}$/.test(envWhatsapp.replace(/\D/g, '')));
   const cleanWhatsappNumber = envWhatsapp.replace(/\D/g, '');
 

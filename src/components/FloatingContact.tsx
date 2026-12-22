@@ -19,8 +19,8 @@ export const FloatingContact: React.FC<FloatingContactProps> = ({
   const [showPulse, setShowPulse] = useState(true);
   const isDark = theme === 'dark';
 
-  // WhatsApp configuration - Uses env variable or placeholder
-  const whatsappNumber = (import.meta as any).env.VITE_WHATSAPP_NUMBER || '5512999999999'; 
+  // WhatsApp configuration - Uses env variable or official AlanSM Solutions WhatsApp
+  const whatsappNumber = (import.meta as any).env.VITE_WHATSAPP_NUMBER || '5512982084602'; 
   const whatsappMessage = currentLang === 'pl' ? 'Cześć! Chciałbym zapytać o ofertę AlanSM Solutions.' : 
                           currentLang === 'br' ? 'Olá! Gostaria de saber mais sobre as soluções da AlanSM.' :
                           currentLang === 'es' ? '¡Hola! Me gustaría saber más sobre las soluciones de AlanSM.' :
