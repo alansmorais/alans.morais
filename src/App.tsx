@@ -16,6 +16,7 @@ import { CleanFooter } from './components/clean/CleanFooter';
 import { AlanSMBookingDetailView } from './components/AlanSMBookingDetailView';
 import { ContactModal } from './components/ContactModal';
 import { LegalModals } from './components/LegalModals';
+import { FloatingContact } from './components/FloatingContact';
 
 const GEO_API_URL = 'https://alansm-booking-api-production.alanpkmorais.workers.dev/geo';
 
@@ -373,6 +374,13 @@ export default function App() {
         onClose={() => setLegalModalType(null)}
         currentLang={modalLang}
         theme="dark"
+      />
+
+      <FloatingContact
+        theme="dark"
+        currentLang={currentLang}
+        onOpenContact={handleOpenContact}
+        zohoEnabled={false}
       />
     </div>
   );

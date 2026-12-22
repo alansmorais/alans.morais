@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 import { BookeiLanguage, cleanLandingData } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
 
@@ -78,6 +78,16 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
               >
                 <Mail className="w-4 h-4" />
               </a>
+              <a
+                href="https://wa.me/5512982084602"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                title="WhatsApp: +55 12 98208-4602"
+                className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-emerald-400 flex items-center justify-center transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
@@ -141,6 +151,15 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
               className="block text-xs sm:text-sm text-blue-400 hover:text-sky-300 transition-colors break-all"
             >
               kontakt@alansmsolutions.com
+            </a>
+            <a
+              href="https://wa.me/5512982084602"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-400 hover:text-emerald-300 transition-colors font-medium"
+            >
+              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>+55 12 98208-4602</span>
             </a>
           </div>
         </div>
