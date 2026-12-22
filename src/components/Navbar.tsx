@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     pl: {
       trigger: 'Systemy Live (Dema)',
       items: {
-        'alansm-booking': '★ AlanSM Booking (7 dni za darmo)',
+        'alansm-booking': '★ Bookei (7 dni za darmo)',
         website: '1. Portale i Strony WWW',
         booking: '2. Prywatny System Rezerwacji',
         deliveryhub: '3. Logistyka DeliveryHub',
@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     en: {
       trigger: 'Live Portals (Demos)',
       items: {
-        'alansm-booking': '★ AlanSM Booking (7-Day Free Trial)',
+        'alansm-booking': '★ Bookei (7-Day Free Trial)',
         website: '1. Web Portals & Sites',
         booking: '2. Private Booking System',
         deliveryhub: '3. DeliveryHub Logistics',
@@ -60,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     br: {
       trigger: 'Portais Live (Demos)',
       items: {
-        'alansm-booking': '★ AlanSM Booking (7 dias grátis)',
+        'alansm-booking': '★ Bookei (7 dias grátis)',
         website: '1. Portais e Páginas Web',
         booking: '2. Sistema de Agendamento',
         deliveryhub: '3. Logística DeliveryHub',
@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     es: {
       trigger: 'Portales en Vivo (Demos)',
       items: {
-        'alansm-booking': '★ AlanSM Booking (7 días gratis)',
+        'alansm-booking': '★ Bookei (7 días gratis)',
         website: '1. Portales y Sitios Web',
         booking: '2. Sistema de Reservas',
         deliveryhub: '3. Logística DeliveryHub',
@@ -165,17 +165,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                   ? 'bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700'
                   : 'bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 shadow-2xs'
               }`}
-              title={isDark ? 'Przełącz na jasny motyw' : 'Przełącz na ciemny motyw'}
+              title={
+                isDark
+                  ? currentLang === 'pl' ? 'Przełącz na jasny motyw' : currentLang === 'br' ? 'Alternar para modo claro' : currentLang === 'es' ? 'Cambiar a modo claro' : 'Switch to light mode'
+                  : currentLang === 'pl' ? 'Przełącz na ciemny motyw' : currentLang === 'br' ? 'Alternar para modo escuro' : currentLang === 'es' ? 'Cambiar a modo oscuro' : 'Switch to dark mode'
+              }
             >
               {isDark ? (
                 <>
                   <Sun className="w-3 h-3 text-amber-400" />
-                  <span>Jasny</span>
+                  <span>{currentLang === 'pl' ? 'Jasny' : currentLang === 'br' ? 'Claro' : currentLang === 'es' ? 'Claro' : 'Light'}</span>
                 </>
               ) : (
                 <>
                   <Moon className="w-3 h-3 text-slate-700" />
-                  <span>Ciemny</span>
+                  <span>{currentLang === 'pl' ? 'Ciemny' : currentLang === 'br' ? 'Escuro' : currentLang === 'es' ? 'Oscuro' : 'Dark'}</span>
                 </>
               )}
             </button>

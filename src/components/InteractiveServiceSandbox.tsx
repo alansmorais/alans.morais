@@ -39,8 +39,151 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
     }
   };
 
+  const BOOKING_I18N: Record<Language, {
+    step1: string; step2: string; step3: string;
+    services: { id: string; title: string; desc: string; duration: string; price: string }[];
+    availDays: string;
+    days: { label: string; day: string; full: string }[];
+    availTimes: string;
+    back: string; next: string;
+    namePh: string; phonePh: string;
+    saving: string; submitBtn: string;
+    readyTitle: string; readySub: string;
+    receiptCode: string; clientLabel: string; bookAnother: string;
+    staffHeading: string; cloudSynced: string;
+    colClient: string; colService: string; colDateTime: string; colStatus: string; colAction: string;
+    statusConfirmed: string; statusPending: string; acceptBtn: string;
+    seedAppointments: { id: string; name: string; service: string; date: string; time: string; status: 'Confirmed' | 'Pending' }[];
+  }> = {
+    pl: {
+      step1: '1. Usługa', step2: '2. Termin', step3: '3. Potwierdzenie',
+      services: [
+        { id: 's1', title: 'Konsultacja Strategiczna z Alanem Morais', desc: 'Precyzyjne planowanie architektury IT i optymalizacji kosztów prowizji.', duration: '60 min', price: 'Bezpłatnie' },
+        { id: 's2', title: 'Audyt Wydajności Core Web Vitals', desc: 'Analiza szybkości kodu strony pod kątem pozycjonowania Google.', duration: '45 min', price: 'Bezpłatnie' },
+        { id: 's3', title: 'Skanowanie Procesów CRM i SOUBLOX API', desc: 'Mapowanie integracji systemów Salesforce ze Stripe i webhookami.', duration: '90 min', price: 'Bezpłatnie' }
+      ],
+      availDays: 'Dostępne dni:',
+      days: [
+        { label: 'Pon', day: '14 Wrz', full: '14.09.2026' },
+        { label: 'Wt', day: '15 Wrz', full: '15.09.2026' },
+        { label: 'Śr', day: '16 Wrz', full: '16.09.2026' },
+        { label: 'Czw', day: '17 Wrz', full: '17.09.2026' },
+        { label: 'Pią', day: '18 Wrz', full: '18.09.2026' }
+      ],
+      availTimes: 'Dostępne godziny:',
+      back: 'Cofnij', next: 'Dalej',
+      namePh: 'Twoje imię i nazwisko',
+      phonePh: 'Numer telefonu (do powiadomień WhatsApp)',
+      saving: 'Zapisywanie rezerwacji...', submitBtn: 'Zarezerwuj Termin (0 PLN)',
+      readyTitle: 'Rezerwacja Gotowa!', readySub: 'Status został wysłany na Twój telefon oraz kalendarz.',
+      receiptCode: 'Kwit Systemowy #ASM-BOOK-801', clientLabel: 'Klient:', bookAnother: 'Zarezerwuj kolejną wizytę',
+      staffHeading: 'Dzienny Grafik Zleceń (14 - 18 Września)', cloudSynced: 'Zsynchronizowano',
+      colClient: 'Klient', colService: 'Usługa', colDateTime: 'Data i Godzina', colStatus: 'Status', colAction: 'Akcja',
+      statusConfirmed: 'Potwierdzona', statusPending: 'Oczekuje', acceptBtn: 'Akceptuj',
+      seedAppointments: [
+        { id: '101', name: 'Tomasz Nowak', service: 'Strategia Cyfrowa', date: '14 Wrz', time: '09:30', status: 'Confirmed' },
+        { id: '102', name: 'Anna Kowalska', service: 'Audyt Wydajności', date: '15 Wrz', time: '14:30', status: 'Confirmed' },
+        { id: '103', name: 'Mateusz Wiśniewski', service: 'Integracja CRM & API', date: '16 Wrz', time: '11:00', status: 'Pending' }
+      ]
+    },
+    br: {
+      step1: '1. Serviço', step2: '2. Data e Hora', step3: '3. Confirmação',
+      services: [
+        { id: 's1', title: 'Consultoria Estratégica com Alan Morais', desc: 'Planejamento sob medida de agenda online, site e eliminação de comissões.', duration: '60 min', price: 'Grátis' },
+        { id: 's2', title: 'Auditoria de SEO & Core Web Vitals', desc: 'Análise de velocidade e otimização técnica para aparecer no topo do Google.', duration: '45 min', price: 'Grátis' },
+        { id: 's3', title: 'Mapeamento de CRM, Pix & Automações API', desc: 'Integração entre agendamentos, WhatsApp, pagamentos Pix e CRM Salesforce.', duration: '90 min', price: 'Grátis' }
+      ],
+      availDays: 'Dias disponíveis:',
+      days: [
+        { label: 'Seg', day: '14 Set', full: '14/09/2026' },
+        { label: 'Ter', day: '15 Set', full: '15/09/2026' },
+        { label: 'Qua', day: '16 Set', full: '16/09/2026' },
+        { label: 'Qui', day: '17 Set', full: '17/09/2026' },
+        { label: 'Sex', day: '18 Set', full: '18/09/2026' }
+      ],
+      availTimes: 'Horários disponíveis:',
+      back: 'Voltar', next: 'Continuar',
+      namePh: 'Seu nome completo',
+      phonePh: 'WhatsApp com DDD (para confirmação)',
+      saving: 'Salvando agendamento...', submitBtn: 'Confirmar Agendamento (Grátis)',
+      readyTitle: 'Agendamento Confirmado!', readySub: 'A confirmação foi enviada para o seu WhatsApp e calendário.',
+      receiptCode: 'Comprovante #ASM-BOOK-801', clientLabel: 'Cliente:', bookAnother: 'Fazer outro agendamento',
+      staffHeading: 'Agenda da Equipe (14 a 18 de Setembro)', cloudSynced: 'Sincronizado na Nuvem',
+      colClient: 'Cliente', colService: 'Serviço', colDateTime: 'Data e Hora', colStatus: 'Status', colAction: 'Ação',
+      statusConfirmed: 'Confirmado', statusPending: 'Pendente', acceptBtn: 'Confirmar',
+      seedAppointments: [
+        { id: '101', name: 'Lucas Ferreira', service: 'Consultoria Estratégica', date: '14 Set', time: '09:30', status: 'Confirmed' },
+        { id: '102', name: 'Mariana Alves', service: 'Auditoria SEO & Performance', date: '15 Set', time: '14:30', status: 'Confirmed' },
+        { id: '103', name: 'Rafael Costa', service: 'Integração Pix & CRM', date: '16 Set', time: '11:00', status: 'Pending' }
+      ]
+    },
+    en: {
+      step1: '1. Service', step2: '2. Date & Time', step3: '3. Confirmation',
+      services: [
+        { id: 's1', title: 'Strategic Consultation with Alan Morais', desc: 'Tailored IT architecture planning and 0% commission booking setup.', duration: '60 min', price: 'Free' },
+        { id: 's2', title: 'Core Web Vitals & SEO Audit', desc: 'Speed and technical SEO review to rank higher organically on Google.', duration: '45 min', price: 'Free' },
+        { id: 's3', title: 'CRM & SOUBLOX API Workflow Mapping', desc: 'Connecting Salesforce CRM, automated payments, and real-time webhooks.', duration: '90 min', price: 'Free' }
+      ],
+      availDays: 'Available days:',
+      days: [
+        { label: 'Mon', day: '14 Sep', full: '14 Sep 2026' },
+        { label: 'Tue', day: '15 Sep', full: '15 Sep 2026' },
+        { label: 'Wed', day: '16 Sep', full: '16 Sep 2026' },
+        { label: 'Thu', day: '17 Sep', full: '17 Sep 2026' },
+        { label: 'Fri', day: '18 Sep', full: '18 Sep 2026' }
+      ],
+      availTimes: 'Available times:',
+      back: 'Back', next: 'Next',
+      namePh: 'Your full name',
+      phonePh: 'Phone / WhatsApp number',
+      saving: 'Saving booking...', submitBtn: 'Confirm Booking ($0)',
+      readyTitle: 'Booking Confirmed!', readySub: 'Confirmation details were sent to your phone and calendar.',
+      receiptCode: 'Booking Receipt #ASM-BOOK-801', clientLabel: 'Client:', bookAnother: 'Book another appointment',
+      staffHeading: 'Daily Staff Schedule (14 – 18 Sep)', cloudSynced: 'Cloud Synced',
+      colClient: 'Client', colService: 'Service', colDateTime: 'Date & Time', colStatus: 'Status', colAction: 'Action',
+      statusConfirmed: 'Confirmed', statusPending: 'Pending', acceptBtn: 'Confirm',
+      seedAppointments: [
+        { id: '101', name: 'Daniel Carter', service: 'Digital Strategy', date: '14 Sep', time: '09:30', status: 'Confirmed' },
+        { id: '102', name: 'Ana Silva', service: 'Performance & SEO Audit', date: '15 Sep', time: '14:30', status: 'Confirmed' },
+        { id: '103', name: 'Mark Lindholm', service: 'CRM & API Integration', date: '16 Sep', time: '11:00', status: 'Pending' }
+      ]
+    },
+    es: {
+      step1: '1. Servicio', step2: '2. Fecha y Hora', step3: '3. Confirmación',
+      services: [
+        { id: 's1', title: 'Consultoría Estratégica con Alan Morais', desc: 'Planificación de sistemas de reservas sin comisiones y arquitectura web.', duration: '60 min', price: 'Gratis' },
+        { id: 's2', title: 'Auditoría SEO y Core Web Vitals', desc: 'Análisis de velocidad y posicionamiento orgánico en Google.', duration: '45 min', price: 'Gratis' },
+        { id: 's3', title: 'Mapeo de Procesos CRM y API SOUBLOX', desc: 'Integración de Salesforce, pagos online y automatizaciones con webhooks.', duration: '90 min', price: 'Gratis' }
+      ],
+      availDays: 'Días disponibles:',
+      days: [
+        { label: 'Lun', day: '14 Sep', full: '14/09/2026' },
+        { label: 'Mar', day: '15 Sep', full: '15/09/2026' },
+        { label: 'Mié', day: '16 Sep', full: '16/09/2026' },
+        { label: 'Jue', day: '17 Sep', full: '17/09/2026' },
+        { label: 'Vie', day: '18 Sep', full: '18/09/2026' }
+      ],
+      availTimes: 'Horarios disponibles:',
+      back: 'Volver', next: 'Siguiente',
+      namePh: 'Tu nombre completo',
+      phonePh: 'Teléfono / WhatsApp para confirmación',
+      saving: 'Guardando reserva...', submitBtn: 'Confirmar Reserva (0 €)',
+      readyTitle: '¡Reserva Confirmada!', readySub: 'El comprobante fue enviado a tu teléfono y calendario.',
+      receiptCode: 'Comprobante #ASM-BOOK-801', clientLabel: 'Cliente:', bookAnother: 'Hacer otra reserva',
+      staffHeading: 'Agenda Diaria del Equipo (14 - 18 Sep)', cloudSynced: 'Sincronizado',
+      colClient: 'Cliente', colService: 'Servicio', colDateTime: 'Fecha y Hora', colStatus: 'Estado', colAction: 'Acción',
+      statusConfirmed: 'Confirmada', statusPending: 'Pendiente', acceptBtn: 'Aceptar',
+      seedAppointments: [
+        { id: '101', name: 'Carlos Mendoza', service: 'Consultoría Estratégica', date: '14 Sep', time: '09:30', status: 'Confirmed' },
+        { id: '102', name: 'Lucía Fernández', service: 'Auditoría SEO y Web', date: '15 Sep', time: '14:30', status: 'Confirmed' },
+        { id: '103', name: 'Diego Morales', service: 'Integración CRM & API', date: '16 Sep', time: '11:00', status: 'Pending' }
+      ]
+    }
+  };
+  const bk = BOOKING_I18N[currentLang] || BOOKING_I18N.pl;
+
   // ----------------------------------------------------
-  // 1. STATE FOR BOOKING SOLUTION (Prywatny System Rezerwacji)
+  // 1. STATE FOR BOOKING SOLUTION
   // ----------------------------------------------------
   const [bookingMode, setBookingMode] = useState<'client' | 'staff'>('client');
   const [bookingStep, setBookingStep] = useState<'service' | 'date' | 'form' | 'success'>('service');
@@ -50,11 +193,11 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
   const [bookingName, setBookingName] = useState<string>('');
   const [bookingPhone, setBookingPhone] = useState<string>('');
   const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
-  const [staffAppointments, setStaffAppointments] = useState([
-    { id: '101', name: 'Tomasz Nowak', service: 'Strategia Cyfrowa', date: '14 Sep', time: '09:30', status: 'Confirmed' },
-    { id: '102', name: 'Ana Silva', service: 'Audyt Wydajności', date: '15 Sep', time: '14:30', status: 'Confirmed' },
-    { id: '103', name: 'Mateusz Wiśniewski', service: 'Stripe Integration', date: '16 Sep', time: '11:00', status: 'Pending' }
-  ]);
+  const [staffAppointments, setStaffAppointments] = useState(bk.seedAppointments);
+
+  useEffect(() => {
+    setStaffAppointments(BOOKING_I18N[currentLang]?.seedAppointments || BOOKING_I18N.pl.seedAppointments);
+  }, [currentLang]);
 
   // ----------------------------------------------------
   // 2. STATE FOR DELIVERYHUB SOLUTION (Platforma DeliveryHub)
@@ -401,21 +544,17 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
               <div className="max-w-md mx-auto space-y-4">
                 {/* Step indicators */}
                 <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-850/50 pb-2">
-                  <span className={bookingStep === 'service' ? 'text-blue-500 font-extrabold' : ''}>1. Usługa</span>
+                  <span className={bookingStep === 'service' ? 'text-blue-500 font-extrabold' : ''}>{bk.step1}</span>
                   <ChevronRight className="w-3 h-3 text-slate-600" />
-                  <span className={bookingStep === 'date' ? 'text-blue-500 font-extrabold' : ''}>2. Termin</span>
+                  <span className={bookingStep === 'date' ? 'text-blue-500 font-extrabold' : ''}>{bk.step2}</span>
                   <ChevronRight className="w-3 h-3 text-slate-600" />
-                  <span className={bookingStep === 'form' ? 'text-blue-500 font-extrabold' : ''}>3. Potwierdzenie</span>
+                  <span className={bookingStep === 'form' ? 'text-blue-500 font-extrabold' : ''}>{bk.step3}</span>
                 </div>
 
                 {/* STEP 1 */}
                 {bookingStep === 'service' && (
                   <div className="space-y-3">
-                    {[
-                      { id: 's1', title: 'Konsultacja Strategiczna z Alanem Morais', desc: 'Precyzyjne planowanie architektury IT i optymalizacji kosztów prowizji.', duration: '60 min', price: 'Bezpłatnie' },
-                      { id: 's2', title: 'Audyt Wydajności Core Web Vitals', desc: 'Analiza szybkości kodu strony pod kątem pozycjonowania Google.', duration: '45 min', price: 'Bezpłatnie' },
-                      { id: 's3', title: 'Skanowanie Procesów CRM i SOUBLOX API', desc: 'Mapowanie integracji systemów Salesforce ze Stripe i webhookami.', duration: '90 min', price: 'Bezpłatnie' }
-                    ].map(s => (
+                    {bk.services.map(s => (
                       <button
                         key={s.id}
                         onClick={() => {
@@ -447,15 +586,9 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
                 {bookingStep === 'date' && (
                   <div className="space-y-4">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Dostępne dni:</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">{bk.availDays}</span>
                       <div className="grid grid-cols-5 gap-1.5">
-                        {[
-                          { label: 'Pon', day: '14 Sep', full: '14.09.2026' },
-                          { label: 'Wt', day: '15 Sep', full: '15.09.2026' },
-                          { label: 'Śr', day: '16 Sep', full: '16.09.2026' },
-                          { label: 'Czw', day: '17 Sep', full: '17.09.2026' },
-                          { label: 'Pią', day: '18 Sep', full: '18.09.2026' }
-                        ].map(d => (
+                        {bk.days.map(d => (
                           <button
                             key={d.full}
                             onClick={() => setSelectedDate(d.full)}
@@ -476,7 +609,7 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
 
                     {selectedDate && (
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Dostępne Godziny:</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">{bk.availTimes}</span>
                         <div className="grid grid-cols-4 gap-2">
                           {["09:30", "11:00", "14:30", "16:00"].map(slot => (
                             <button
@@ -504,14 +637,14 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
                           isDark ? 'border-slate-800 text-slate-300 hover:bg-slate-900' : 'border-slate-200 text-slate-700 hover:bg-slate-50'
                         }`}
                       >
-                        Cofnij
+                        {bk.back}
                       </button>
                       <button
                         disabled={!selectedDate || !selectedTime}
                         onClick={() => setBookingStep('form')}
                         className="flex-1 py-2 text-xs font-extrabold bg-blue-600 hover:bg-blue-500 text-white rounded-xl disabled:opacity-40 transition-colors"
                       >
-                        Dalej
+                        {bk.next}
                       </button>
                     </div>
                   </div>
@@ -533,7 +666,7 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
                     <div className="space-y-2.5">
                       <input
                         type="text"
-                        placeholder="Twoje imię i nazwisko"
+                        placeholder={bk.namePh}
                         value={bookingName}
                         onChange={e => setBookingName(e.target.value)}
                         className={`w-full px-3.5 py-2.5 rounded-xl border text-xs focus:ring-1 focus:ring-blue-500 outline-none ${
@@ -542,7 +675,7 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
                       />
                       <input
                         type="text"
-                        placeholder="Numer telefonu (do powiadomień WhatsApp)"
+                        placeholder={bk.phonePh}
                         value={bookingPhone}
                         onChange={e => setBookingPhone(e.target.value)}
                         className={`w-full px-3.5 py-2.5 rounded-xl border text-xs focus:ring-1 focus:ring-blue-500 outline-none ${
@@ -558,10 +691,9 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
                         setTimeout(() => {
                           setIsSubmittingBooking(false);
                           setBookingStep('success');
-                          // Inject to staff agenda dynamically
                           setStaffAppointments(prev => [
                             ...prev,
-                            { id: String(Date.now()).slice(-3), name: bookingName, service: selectedService, date: '14 Sep', time: selectedTime, status: 'Confirmed' }
+                            { id: String(Date.now()).slice(-3), name: bookingName, service: selectedService, date: bk.days[0].day, time: selectedTime, status: 'Confirmed' }
                           ]);
                         }, 1200);
                       }}
@@ -570,10 +702,10 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
                       {isSubmittingBooking ? (
                         <>
                           <span className="w-3.5 h-3.5 border-2 border-white/35 border-t-white rounded-full animate-spin" />
-                          <span>Zapisywanie rezerwacji...</span>
+                          <span>{bk.saving}</span>
                         </>
                       ) : (
-                        "Zarezerwuj Termin (0 PLN)"
+                        bk.submitBtn
                       )}
                     </button>
                   </div>
@@ -588,16 +720,16 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
                       <Check className="w-6 h-6 stroke-[3]" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-extrabold text-slate-200">Rezerwacja Gotowa!</h4>
-                      <p className="text-xs text-slate-400 mt-1">Status został wysłany na Twój telefon oraz kalendarz.</p>
+                      <h4 className={`text-sm font-extrabold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>{bk.readyTitle}</h4>
+                      <p className="text-xs text-slate-400 mt-1">{bk.readySub}</p>
                     </div>
 
                     <div className={`p-4 rounded-xl border text-left text-xs space-y-2.5 max-w-xs mx-auto ${
                       isDark ? 'bg-slate-950 border-slate-850' : 'bg-white border-slate-200'
                     }`}>
-                      <div className="font-extrabold text-[10px] uppercase tracking-wider text-blue-500">Kwit Systemowy #ASM-BOOK-801</div>
-                      <div className="font-bold text-slate-300">{selectedService}</div>
-                      <div className="text-[11px] text-slate-400">Pacjent/Klient: <span className="font-semibold text-slate-300">{bookingName}</span></div>
+                      <div className="font-extrabold text-[10px] uppercase tracking-wider text-blue-500">{bk.receiptCode}</div>
+                      <div className={`font-bold ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>{selectedService}</div>
+                      <div className="text-[11px] text-slate-400">{bk.clientLabel} <span className={`font-semibold ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>{bookingName}</span></div>
                       <div className="pt-2 border-t border-slate-800/60 text-blue-400 font-extrabold flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5" /> {selectedDate} @ {selectedTime}
                       </div>
@@ -614,7 +746,7 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
                       }}
                       className="text-xs font-bold text-blue-500 hover:text-blue-400 block mx-auto pt-1"
                     >
-                      Zarezerwuj kolejną wizytę
+                      {bk.bookAnother}
                     </button>
                   </div>
                 )}
@@ -624,10 +756,10 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="text-xs font-extrabold text-slate-400 uppercase tracking-wider">
-                    Dzienny Grafik Zleceń (14 - 18 Września)
+                    {bk.staffHeading}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 text-[10px] font-bold font-mono">
-                    Cloud Synced
+                    {bk.cloudSynced}
                   </span>
                 </div>
 
@@ -635,24 +767,24 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
                   <table className="w-full text-left text-xs">
                     <thead className={`text-[10px] uppercase tracking-wider font-bold ${isDark ? 'bg-slate-900 text-slate-400' : 'bg-slate-50 text-slate-600'}`}>
                       <tr>
-                        <th className="p-3">Klient</th>
-                        <th className="p-3">Usługa</th>
-                        <th className="p-3">Data & Godzina</th>
-                        <th className="p-3">Status</th>
-                        <th className="p-3 text-right">Akcja</th>
+                        <th className="p-3">{bk.colClient}</th>
+                        <th className="p-3">{bk.colService}</th>
+                        <th className="p-3">{bk.colDateTime}</th>
+                        <th className="p-3">{bk.colStatus}</th>
+                        <th className="p-3 text-right">{bk.colAction}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-850">
                       {staffAppointments.map(app => (
                         <tr key={app.id} className={isDark ? 'hover:bg-slate-900/40' : 'hover:bg-slate-50'}>
-                          <td className="p-3 font-bold text-slate-300">{app.name}</td>
+                          <td className={`p-3 font-bold ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>{app.name}</td>
                           <td className="p-3 text-slate-400">{app.service}</td>
                           <td className="p-3 font-mono text-slate-400">{app.date} | {app.time}</td>
                           <td className="p-3">
                             <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${
                               app.status === 'Confirmed' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-amber-500/10 text-amber-500'
                             }`}>
-                              {app.status}
+                              {app.status === 'Confirmed' ? bk.statusConfirmed : bk.statusPending}
                             </span>
                           </td>
                           <td className="p-3 text-right">
@@ -662,7 +794,7 @@ export const InteractiveServiceSandbox: React.FC<InteractiveServiceSandboxProps>
                               }}
                               className="px-2 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded text-[10px] font-bold transition-all"
                             >
-                              Akceptuj
+                              {bk.acceptBtn}
                             </button>
                           </td>
                         </tr>

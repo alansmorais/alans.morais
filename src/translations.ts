@@ -7,7 +7,7 @@ export const translations = {
       wizard: 'Kreator Projektu',
       work: 'Realizacje',
       contact: 'Skontaktuj się',
-      location: 'Skalica, Kraków (Polska) • São Sebastião, SP (Brazylia) • Zdalnie',
+      location: 'Kraków & Gaj, Mogilany (Polska) • São Sebastião, SP (Brazylia) • Zdalnie',
       email: 'kontakt@alansmsolutions.com',
     },
     legal: {
@@ -300,7 +300,7 @@ export const translations = {
       wizard: 'Project Wizard',
       work: 'Work',
       contact: 'Get in Touch',
-      location: 'Skalica, Kraków (Poland) • São Sebastião, SP (Brazil) • Remote',
+      location: 'Kraków & Gaj, Mogilany (Poland) • São Sebastião, SP (Brazil) • Remote',
       email: 'kontakt@alansmsolutions.com',
     },
     legal: {
@@ -593,7 +593,7 @@ export const translations = {
       wizard: 'Assistente',
       work: 'Projetos',
       contact: 'Fale Conosco',
-      location: 'Skalica, Cracóvia (Polônia) • São Sebastião, SP (Brasil) • Remoto',
+      location: 'Kraków & Gaj, Mogilany (Polônia) • São Sebastião, SP (Brasil) • Remoto',
       email: 'kontakt@alansmsolutions.com',
     },
     legal: {
@@ -862,7 +862,7 @@ export const translations = {
       wizard: 'Asistente',
       work: 'Proyectos',
       contact: 'Contacto',
-      location: 'Skalica, Cracovia (Polonia) • São Sebastião, SP (Brasil) • Remoto',
+      location: 'Kraków & Gaj, Mogilany (Polonia) • São Sebastião, SP (Brasil) • Remoto',
       email: 'kontakt@alansmsolutions.com',
     },
     legal: {
