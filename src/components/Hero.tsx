@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, ShieldCheck, Zap, Sparkles, CheckCircle2, TrendingUp, Cpu, Smartphone } from 'lucide-react';
 import { Language, Theme } from '../types';
 import { translations } from '../translations';
+import { getBookeiScreenshots } from '../utils/bookeiScreenshots';
 
 interface HeroProps {
   currentLang: Language;
@@ -12,6 +13,7 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ currentLang, theme, onOpenContact }) => {
   const t = translations[currentLang]?.hero || translations.pl.hero;
   const isDark = theme === 'dark';
+  const screenshots = getBookeiScreenshots(currentLang);
 
   return (
     <section className="relative overflow-hidden pt-2 pb-6 md:pt-4 md:pb-8 text-center max-w-5xl mx-auto px-4 sm:px-6">
@@ -85,7 +87,7 @@ export const Hero: React.FC<HeroProps> = ({ currentLang, theme, onOpenContact })
           {/* Mockup Body Preview */}
           <div className="relative w-full overflow-hidden bg-white">
             <img 
-              src="/images/alansm-booking-weekly-schedule.png?v=3" 
+              src={screenshots.schedule} 
               alt="Bookei — Administrative Dashboard and Weekly Schedule" 
               width={1680}
               height={1050}

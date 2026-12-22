@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, Sparkles, LogIn } from 'lucide-react';
 import { Language, SolutionId, Theme } from '../types';
 import { translations } from '../translations';
 import { getAlanSMBookingUrls } from './AlanSMBookingDetailView';
+import { getBookeiScreenshots } from '../utils/bookeiScreenshots';
 
 interface SolutionsBentoProps {
   currentLang: Language;
@@ -18,6 +19,7 @@ export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, the
   const bookeiSiteUrl = `https://bookei.app.br/${currentLang}/`;
   const isDark = theme === 'dark';
   const [previewView, setPreviewView] = useState<'dashboard' | 'schedule'>('dashboard');
+  const screenshots = getBookeiScreenshots(currentLang);
 
   return (
     <section id="solutions" className="py-6 md:py-8 max-w-5xl mx-auto px-4 sm:px-6">
@@ -185,8 +187,8 @@ export const SolutionsBento: React.FC<SolutionsBentoProps> = ({ currentLang, the
                 <img
                   src={
                     previewView === 'dashboard'
-                      ? '/images/alansm-booking-dashboard.png?v=3'
-                      : '/images/alansm-booking-weekly-schedule.png?v=3'
+                      ? screenshots.dashboard
+                      : screenshots.schedule
                   }
                   alt={
                     previewView === 'dashboard'
