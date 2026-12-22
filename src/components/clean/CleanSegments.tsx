@@ -1,15 +1,14 @@
 import React from 'react';
-import { Language } from '../../types';
-import { cleanLandingData } from '../../data/cleanLandingData';
+import { BookeiLanguage, cleanLandingData } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
 
 interface CleanSegmentsProps {
-  currentLang: Language;
+  currentLang: BookeiLanguage;
 }
 
 export const CleanSegments: React.FC<CleanSegmentsProps> = ({ currentLang }) => {
   const t = cleanLandingData[currentLang]?.segments || cleanLandingData.pl.segments;
-  const { trialUrl } = getAlanSMBookingUrls(currentLang);
+  const { trialUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
 
   return (
     <section id="segments" className="bg-[#0c1324] py-16 md:py-24 border-b border-slate-800/70">

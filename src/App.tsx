@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Language, SolutionId } from './types';
+import { BookeiLanguage } from './data/cleanLandingData';
 import { CleanNavbar } from './components/clean/CleanNavbar';
 import { CleanHero } from './components/clean/CleanHero';
 import { CleanComparison } from './components/clean/CleanComparison';
@@ -38,18 +39,22 @@ const SPANISH_TIMEZONE_PREFIXES = [
   'America/Tegucigalpa',
 ];
 
-function countryToLang(countryCode: string): Language {
+const SUPPORTED_LANGS: BookeiLanguage[] = ['pl', 'br', 'no', 'es', 'en'];
+
+function countryToLang(countryCode: string): BookeiLanguage {
   const code = String(countryCode || '').trim().toUpperCase();
   if (code === 'PL') return 'pl';
   if (code === 'BR' || code === 'PT') return 'br';
+  if (code === 'NO') return 'no';
   if (SPANISH_COUNTRIES.has(code)) return 'es';
   return 'en';
 }
 
-function detectLocaleFallback(): Language {
+function detectLocaleFallback(): BookeiLanguage {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
     if (tz === 'Europe/Warsaw') return 'pl';
+    if (tz === 'Europe/Oslo') return 'no';
     if (BRAZIL_TIMEZONES.has(tz)) return 'br';
     if (SPANISH_TIMEZONE_PREFIXES.some((p) => tz === p || tz.startsWith(p))) return 'es';
   } catch {}
@@ -62,6 +67,7 @@ function detectLocaleFallback(): Language {
       const l = String(raw || '').toLowerCase();
       if (l.startsWith('pl')) return 'pl';
       if (l.startsWith('pt')) return 'br';
+      if (l.startsWith('nb') || l.startsWith('nn') || l.startsWith('no')) return 'no';
       if (l.startsWith('es')) return 'es';
       if (l.startsWith('en')) return 'en';
     }
@@ -69,36 +75,37 @@ function detectLocaleFallback(): Language {
   return 'en';
 }
 
-function getLangFromPath(pathname: string): Language | null {
+function getLangFromPath(pathname: string): BookeiLanguage | null {
   const path = String(pathname || '').toLowerCase();
   if (path === '/pl' || path.startsWith('/pl/')) return 'pl';
   if (path === '/br' || path.startsWith('/br/') || path === '/pt' || path.startsWith('/pt/')) return 'br';
+  if (path === '/no' || path.startsWith('/no/') || path === '/nb' || path.startsWith('/nb/')) return 'no';
   if (path === '/es' || path.startsWith('/es/')) return 'es';
   if (path === '/en' || path.startsWith('/en/')) return 'en';
   return null;
 }
 
-const getInitialLanguage = (): Language => {
+const getInitialLanguage = (): BookeiLanguage => {
   if (typeof window !== 'undefined') {
     const fromPath = getLangFromPath(window.location.pathname);
     if (fromPath) return fromPath;
 
     const params = new URLSearchParams(window.location.search);
-    const langParam = (params.get('lang') || '').toLowerCase() as Language;
-    if (langParam && ['pl', 'en', 'br', 'es'].includes(langParam)) {
+    const langParam = (params.get('lang') || '').toLowerCase() as BookeiLanguage;
+    if (langParam && SUPPORTED_LANGS.includes(langParam)) {
       return langParam;
     }
 
     try {
-      const saved = (localStorage.getItem('user_lang_manual') || localStorage.getItem('user_lang')) as Language;
-      if (saved && ['pl', 'en', 'br', 'es'].includes(saved)) {
+      const saved = (localStorage.getItem('user_lang_manual') || localStorage.getItem('user_lang')) as BookeiLanguage;
+      if (saved && SUPPORTED_LANGS.includes(saved)) {
         return saved;
       }
     } catch {}
 
     return detectLocaleFallback();
   }
-  return 'pl';
+  return 'br';
 };
 
 const getInitialSolution = (): SolutionId | null => {
@@ -110,43 +117,54 @@ const getInitialSolution = (): SolutionId | null => {
 };
 
 const SEO_CONFIG: Record<
-  Language,
-  { title: string; desc: string; locale: string; canonical: string }
+  BookeiLanguage,
+  { title: string; desc: string; locale: string; htmlLang: string; canonical: string }
 > = {
   pl: {
-    title: 'Bookei | System Rezerwacji Online dla Firm — 0% Prowizji, 7 Dni Za Darmo',
-    desc: 'Bookei od AlanSM Solutions: własna strona rezerwacji online, grafik tygodniowy i panel firmy z 0% prowizji. Testuj 7 dni za darmo bez karty — Solo od 20 zł/mies. przez BLIK, Studio (3–5 specjalistów) 99 zł/mies.',
+    title: 'Bookei | System Rezerwacji Online dla Firm — 0% Prowizji, 7 Dni Za Darmo | Kraków & Polska',
+    desc: 'Bookei: własna strona rezerwacji online, grafik tygodniowy i panel firmy z 0% prowizji. Testuj 7 dni za darmo bez karty — Solo od 20 zł/mies. przez BLIK, Studio (3–5 specjalistów) 99 zł/mies.',
     locale: 'pl_PL',
-    canonical: 'https://bookei.alansmsolutions.com/pl/',
+    htmlLang: 'pl',
+    canonical: 'https://bookei.app.br/pl/',
   },
   br: {
-    title: 'Bookei | Sistema de Agendamento Online — 0% Comissão, 7 Dias Grátis',
-    desc: 'Bookei da AlanSM Solutions: página própria de agendamento online, agenda semanal e painel completo sem comissão (0%). Teste 7 dias grátis sem cartão — Solo a partir de R$ 20/mês via Pix, Studio (3 a 5 profissionais) R$ 150/mês.',
+    title: 'Bookei | Sistema de Agendamento Online — 0% Comissão, 7 Dias Grátis | São Sebastião SP & Brasil',
+    desc: 'Bookei: página própria de agendamento online, agenda semanal e painel completo com 0% de comissão. Teste 7 dias grátis sem cartão — Solo a partir de R$ 20/mês via Pix automático, Studio (3–5 profissionais) R$ 150/mês.',
     locale: 'pt_BR',
-    canonical: 'https://bookei.alansmsolutions.com/br/',
+    htmlLang: 'pt-BR',
+    canonical: 'https://bookei.app.br/br/',
+  },
+  no: {
+    title: 'Bookei | Online Bookingsystem i Oslo & Norge — 0% Provisjon, 7 Dager Gratis',
+    desc: 'Bookei: din egen bookingside, ukeskalender og kunderegister med 0% provisjon. Prøv 7 dager gratis uten bankkort — Solo 99 kr/mnd, Studio (3–5 spesialister) 299 kr/mnd.',
+    locale: 'nb_NO',
+    htmlLang: 'nb-NO',
+    canonical: 'https://bookei.app.br/no/',
   },
   es: {
     title: 'Bookei | Sistema de Reservas Online — 0% Comisión, 7 Días Gratis',
-    desc: 'Bookei de AlanSM Solutions: tu propia página de reservas online, agenda semanal y gestión de equipo con 0% de comisión. Prueba 7 días gratis sin tarjeta — Solo €9/mes, Studio (3 a 5 profesionales) €25/mes.',
+    desc: 'Bookei: tu propia página de reservas online, agenda semanal y gestión de equipo con 0% de comisión. Prueba 7 días gratis sin tarjeta — Solo €9/mes, Studio (3 a 5 profesionales) €25/mes.',
     locale: 'es_ES',
-    canonical: 'https://bookei.alansmsolutions.com/es/',
+    htmlLang: 'es',
+    canonical: 'https://bookei.app.br/es/',
   },
   en: {
-    title: 'Bookei | Online Booking System for Businesses — 0% Commission, 7 Days Free',
+    title: 'Bookei | Online Booking System Worldwide — 0% Commission, 7 Days Free',
     desc: 'Bookei by AlanSM Solutions: branded online booking page, weekly team calendar, and client dashboard with 0% booking commission. Start your 7-day free trial — Solo $9/mo, Studio (3–5 pros) $27/mo.',
     locale: 'en_US',
-    canonical: 'https://bookei.alansmsolutions.com/en/',
+    htmlLang: 'en',
+    canonical: 'https://bookei.app.br/en/',
   },
 };
 
 export default function App() {
-  const [currentLang, setCurrentLang] = useState<Language>(getInitialLanguage);
+  const [currentLang, setCurrentLang] = useState<BookeiLanguage>(getInitialLanguage);
   const [activeSolution, setActiveSolution] = useState<SolutionId | null>(getInitialSolution);
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<{ packageName: string; price: string } | null>(null);
   const [legalModalType, setLegalModalType] = useState<'terms' | 'privacy' | null>(null);
 
-  // Automatic geo-location folder redirect on root (/)
+  // Automatic geo-location folder redirect on root (/) — never redirects crawlers
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const path = window.location.pathname;
@@ -158,8 +176,8 @@ export default function App() {
     const ua = navigator.userAgent || '';
     if (/bot|crawl|spider|slurp|facebookexternalhit|linkedinbot|whatsapp|preview/i.test(ua)) return;
 
-    const explicitLang = (params.get('lang') || '').toLowerCase() as Language;
-    if (explicitLang && ['pl', 'br', 'es', 'en'].includes(explicitLang)) {
+    const explicitLang = (params.get('lang') || '').toLowerCase() as BookeiLanguage;
+    if (explicitLang && SUPPORTED_LANGS.includes(explicitLang)) {
       params.delete('lang');
       const qs = params.toString();
       window.location.replace(`/${explicitLang}/${qs ? `?${qs}` : ''}${window.location.hash}`);
@@ -167,8 +185,8 @@ export default function App() {
     }
 
     try {
-      const manual = localStorage.getItem('user_lang_manual') as Language;
-      if (manual && ['pl', 'br', 'es', 'en'].includes(manual)) {
+      const manual = localStorage.getItem('user_lang_manual') as BookeiLanguage;
+      if (manual && SUPPORTED_LANGS.includes(manual)) {
         window.location.replace(`/${manual}/${window.location.search}${window.location.hash}`);
         return;
       }
@@ -200,17 +218,15 @@ export default function App() {
     };
   }, []);
 
-  // Ensure signature deep dark-blue background
   useEffect(() => {
     document.documentElement.classList.add('dark');
     document.body.style.backgroundColor = '#090d16';
   }, []);
 
-  // Dynamic SEO metadata per language
   useEffect(() => {
-    const seo = SEO_CONFIG[currentLang] || SEO_CONFIG.pl;
+    const seo = SEO_CONFIG[currentLang] || SEO_CONFIG.en;
     document.title = seo.title;
-    document.documentElement.lang = currentLang === 'br' ? 'pt-BR' : currentLang;
+    document.documentElement.lang = seo.htmlLang;
 
     const metaTitle = document.querySelector('meta[name="title"]');
     if (metaTitle) metaTitle.setAttribute('content', seo.title);
@@ -249,7 +265,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const handleLanguageChange = (lang: Language) => {
+  const handleLanguageChange = (lang: BookeiLanguage) => {
     setCurrentLang(lang);
     try {
       localStorage.setItem('user_lang', lang);
@@ -286,6 +302,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const modalLang: Language = currentLang === 'no' ? 'en' : currentLang;
+
   return (
     <div className="min-h-screen bg-[#090d16] text-[#f1f5f9] antialiased">
       <CleanNavbar
@@ -298,7 +316,7 @@ export default function App() {
         {activeSolution === 'alansm-booking' ? (
           <div className="pt-8 pb-16">
             <AlanSMBookingDetailView
-              currentLang={currentLang}
+              currentLang={modalLang}
               theme="dark"
               onBack={() => handleSelectSolution(null)}
             />
@@ -329,14 +347,14 @@ export default function App() {
         isOpen={contactModalOpen}
         onClose={() => setContactModalOpen(false)}
         initialPackage={selectedPackage}
-        currentLang={currentLang}
+        currentLang={modalLang}
         theme="dark"
       />
 
       <LegalModals
         type={legalModalType}
         onClose={() => setLegalModalType(null)}
-        currentLang={currentLang}
+        currentLang={modalLang}
         theme="dark"
       />
     </div>

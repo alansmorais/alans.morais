@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
-import { Language } from '../../types';
-import { cleanLandingData } from '../../data/cleanLandingData';
+import { BookeiLanguage, cleanLandingData } from '../../data/cleanLandingData';
 
 interface CleanFaqProps {
-  currentLang: Language;
+  currentLang: BookeiLanguage;
 }
 
 export const CleanFaq: React.FC<CleanFaqProps> = ({ currentLang }) => {

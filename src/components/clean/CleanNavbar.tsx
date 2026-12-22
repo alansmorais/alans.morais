@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { Language } from '../../types';
-import { cleanLandingData } from '../../data/cleanLandingData';
+import { BookeiLanguage, cleanLandingData } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
 
 interface CleanNavbarProps {
-  currentLang: Language;
-  onLanguageChange: (lang: Language) => void;
+  currentLang: BookeiLanguage;
+  onLanguageChange: (lang: BookeiLanguage) => void;
   onResetHome?: () => void;
 }
 
-const LANGS: { code: Language; label: string }[] = [
-  { code: 'pl', label: 'PL' },
+const LANGS: { code: BookeiLanguage; label: string }[] = [
   { code: 'br', label: 'BR' },
+  { code: 'pl', label: 'PL' },
+  { code: 'no', label: 'NO' },
   { code: 'es', label: 'ES' },
   { code: 'en', label: 'EN' },
 ];
@@ -24,7 +24,7 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const t = cleanLandingData[currentLang]?.nav || cleanLandingData.pl.nav;
-  const { trialUrl, signinUrl } = getAlanSMBookingUrls(currentLang);
+  const { trialUrl, signinUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
 
   const navLinks = [
     { href: '#features', label: t.features },

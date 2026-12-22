@@ -1,12 +1,11 @@
 import React from 'react';
 import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, ShieldCheck } from 'lucide-react';
-import { Language } from '../../types';
-import { cleanLandingData } from '../../data/cleanLandingData';
+import { BookeiLanguage, cleanLandingData } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
 
 interface CleanFooterProps {
-  currentLang: Language;
-  onLanguageChange: (lang: Language) => void;
+  currentLang: BookeiLanguage;
+  onLanguageChange: (lang: BookeiLanguage) => void;
   onOpenLegal: (type: 'terms' | 'privacy') => void;
   onOpenContact: (pkg?: string, price?: string) => void;
   onOpenProductDetails: () => void;
@@ -21,7 +20,7 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
 }) => {
   const t = cleanLandingData[currentLang]?.footer || cleanLandingData.pl.footer;
   const nav = cleanLandingData[currentLang]?.nav || cleanLandingData.pl.nav;
-  const { trialUrl, signinUrl } = getAlanSMBookingUrls(currentLang);
+  const { trialUrl, signinUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
 
   return (
     <footer className="bg-[#060911] text-slate-300 pt-16 pb-10">
@@ -116,15 +115,21 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
             </ul>
           </div>
 
-          {/* Languages */}
+          {/* Languages & Local City Hubs (SEO Internal Links) */}
           <div className="md:col-span-2 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">{t.languagesTitle}</h4>
             <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
-              <li><button type="button" onClick={() => onLanguageChange('pl')} className="hover:text-white transition-colors">Polski (/pl)</button></li>
               <li><button type="button" onClick={() => onLanguageChange('br')} className="hover:text-white transition-colors">Português (/br)</button></li>
+              <li><button type="button" onClick={() => onLanguageChange('pl')} className="hover:text-white transition-colors">Polski (/pl)</button></li>
+              <li><button type="button" onClick={() => onLanguageChange('no')} className="hover:text-white transition-colors">Norsk (/no)</button></li>
               <li><button type="button" onClick={() => onLanguageChange('es')} className="hover:text-white transition-colors">Español (/es)</button></li>
               <li><button type="button" onClick={() => onLanguageChange('en')} className="hover:text-white transition-colors">English (/en)</button></li>
             </ul>
+            <div className="pt-2 border-t border-slate-800/80 space-y-1.5 text-xs text-slate-400">
+              <a href="/sao-sebastiao/" className="block hover:text-sky-300 transition-colors">São Sebastião - SP</a>
+              <a href="/krakow/" className="block hover:text-sky-300 transition-colors">Kraków &amp; Mogilany</a>
+              <a href="/oslo/" className="block hover:text-sky-300 transition-colors">Oslo, Norway</a>
+            </div>
           </div>
 
           {/* Contact */}

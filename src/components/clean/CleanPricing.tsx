@@ -1,17 +1,16 @@
 import React from 'react';
 import { ArrowUpRight, Check, Sparkles, ShieldCheck } from 'lucide-react';
-import { Language } from '../../types';
-import { cleanLandingData } from '../../data/cleanLandingData';
+import { BookeiLanguage, cleanLandingData } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
 
 interface CleanPricingProps {
-  currentLang: Language;
+  currentLang: BookeiLanguage;
   onOpenContact: (pkg?: string, price?: string) => void;
 }
 
 export const CleanPricing: React.FC<CleanPricingProps> = ({ currentLang, onOpenContact }) => {
   const t = cleanLandingData[currentLang]?.pricing || cleanLandingData.pl.pricing;
-  const { trialUrl } = getAlanSMBookingUrls(currentLang);
+  const { trialUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
 
   return (
     <section id="pricing" className="bg-[#0c1324] py-16 md:py-24 border-b border-slate-800/70">

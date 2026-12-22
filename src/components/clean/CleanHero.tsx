@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, Bell, CalendarCheck2, Sparkles, Smartphone, LayoutDashboard } from 'lucide-react';
-import { Language } from '../../types';
-import { cleanLandingData } from '../../data/cleanLandingData';
+import { BookeiLanguage, cleanLandingData } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
 
 interface CleanHeroProps {
-  currentLang: Language;
+  currentLang: BookeiLanguage;
 }
 
 export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang }) => {
   const t = cleanLandingData[currentLang]?.hero || cleanLandingData.pl.hero;
-  const { trialUrl } = getAlanSMBookingUrls(currentLang);
+  const { trialUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
   const [presetIdx, setPresetIdx] = useState(0);
   const [activeWorkflow, setActiveWorkflow] = useState<'booking' | 'calendar' | 'dashboard'>('booking');
 

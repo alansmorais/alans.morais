@@ -1,17 +1,16 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, Calendar, Clock, Users, Globe, CreditCard, Sparkles } from 'lucide-react';
-import { Language } from '../../types';
-import { cleanLandingData, CleanFeatureTab } from '../../data/cleanLandingData';
+import { BookeiLanguage, cleanLandingData, CleanFeatureTab } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
 
 interface CleanFeaturesTabsProps {
-  currentLang: Language;
+  currentLang: BookeiLanguage;
 }
 
 export const CleanFeaturesTabs: React.FC<CleanFeaturesTabsProps> = ({ currentLang }) => {
   const t = cleanLandingData[currentLang]?.features || cleanLandingData.pl.features;
   const [activeId, setActiveId] = useState<CleanFeatureTab['id']>('site');
-  const { trialUrl } = getAlanSMBookingUrls(currentLang);
+  const { trialUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
 
   const activeTab = t.tabs.find((item) => item.id === activeId) || t.tabs[0];
 
@@ -41,41 +40,44 @@ export const CleanFeaturesTabs: React.FC<CleanFeaturesTabsProps> = ({ currentLan
       const isPl = currentLang === 'pl';
       const isBr = currentLang === 'br';
       const isEs = currentLang === 'es';
+      const isNo = currentLang === 'no';
       return (
         <div className="bg-[#0b1326] rounded-2xl p-6 shadow-2xl border border-blue-500/30 max-w-sm mx-auto space-y-4">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold border border-emerald-400/25">
               <Sparkles className="w-3.5 h-3.5" />
-              {isPl ? '7 dni za darmo' : isBr ? '7 dias grátis' : isEs ? '7 días gratis' : '7 days free'}
+              {isPl ? '7 dni za darmo' : isBr ? '7 dias grátis' : isEs ? '7 días gratis' : isNo ? '7 dager gratis' : '7 days free'}
             </span>
             <CreditCard className="w-5 h-5 text-blue-400" />
           </div>
           <div>
             <div className="text-3xl font-extrabold text-white">
-              {isPl ? '20 zł' : isBr ? 'R$ 20' : isEs ? '€9' : '$9'}
+              {isPl ? '20 zł' : isBr ? 'R$ 20' : isEs ? '€9' : isNo ? '99 kr' : '$9'}
               <span className="text-sm font-medium text-slate-400">
-                {isPl ? '/mies.' : isBr ? '/mês' : isEs ? '/mes' : '/mo'}
+                {isPl ? '/mies.' : isBr ? '/mês' : isEs ? '/mes' : isNo ? '/mnd' : '/mo'}
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-1">
               {isPl
                 ? 'BLIK na telefon · 786 847 620'
                 : isBr
-                  ? 'Chave Pix · 34776327880'
+                  ? 'Pix Automático · Asaas'
                   : isEs
                     ? 'Tarifa fija · 0% comisión'
-                    : 'Flat monthly rate · 0% commission'}
+                    : isNo
+                      ? 'Fast månedspris · 0% provisjon'
+                      : 'Flat monthly rate · 0% commission'}
             </p>
           </div>
           <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300 space-y-1.5">
             <div className="flex items-center justify-between font-semibold">
-              <span>{isPl ? 'Prowizja od wizyt' : isBr ? 'Comissão por cliente' : isEs ? 'Comisión' : 'Commission fee'}</span>
+              <span>{isPl ? 'Prowizja od wizyt' : isBr ? 'Comissão por cliente' : isEs ? 'Comisión' : isNo ? 'Provisjon' : 'Commission fee'}</span>
               <span className="text-emerald-400 font-extrabold">0%</span>
             </div>
             <div className="flex items-center justify-between">
-              <span>{isPl ? 'Karta kredytowa' : isBr ? 'Cartão de crédito' : isEs ? 'Tarjeta de crédito' : 'Credit card'}</span>
+              <span>{isPl ? 'Karta kredytowa' : isBr ? 'Cartão de crédito' : isEs ? 'Tarjeta de crédito' : isNo ? 'Bankkort' : 'Credit card'}</span>
               <span className="font-semibold text-slate-400">
-                {isPl ? 'Nie wymagana' : isBr ? 'Não obrigatório' : isEs ? 'No requerida' : 'Not required'}
+                {isPl ? 'Nie wymagana' : isBr ? 'Não obrigatório' : isEs ? 'No requerida' : isNo ? 'Ikke påkrevd' : 'Not required'}
               </span>
             </div>
           </div>

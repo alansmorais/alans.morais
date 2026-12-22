@@ -1,16 +1,15 @@
 import React from 'react';
 import { ArrowUpRight, Check, Globe, Sparkles } from 'lucide-react';
-import { Language } from '../../types';
-import { cleanLandingData } from '../../data/cleanLandingData';
+import { BookeiLanguage, cleanLandingData } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
 
 interface CleanHowItWorksProps {
-  currentLang: Language;
+  currentLang: BookeiLanguage;
 }
 
 export const CleanHowItWorks: React.FC<CleanHowItWorksProps> = ({ currentLang }) => {
   const t = cleanLandingData[currentLang]?.howItWorks || cleanLandingData.pl.howItWorks;
-  const { trialUrl } = getAlanSMBookingUrls(currentLang);
+  const { trialUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
 
   return (
     <section id="how-it-works" className="bg-[#090d16] py-16 md:py-24 border-b border-slate-800/70">

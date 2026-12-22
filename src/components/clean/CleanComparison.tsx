@@ -1,16 +1,15 @@
 import React from 'react';
 import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
-import { Language } from '../../types';
-import { cleanLandingData } from '../../data/cleanLandingData';
+import { BookeiLanguage, cleanLandingData } from '../../data/cleanLandingData';
 import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
 
 interface CleanComparisonProps {
-  currentLang: Language;
+  currentLang: BookeiLanguage;
 }
 
 export const CleanComparison: React.FC<CleanComparisonProps> = ({ currentLang }) => {
   const t = cleanLandingData[currentLang]?.comparison || cleanLandingData.pl.comparison;
-  const { trialUrl } = getAlanSMBookingUrls(currentLang);
+  const { trialUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
 
   return (
     <section className="py-16 md:py-24 bg-[#0c1324] border-b border-slate-800/70 text-white">

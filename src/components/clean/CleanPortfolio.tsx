@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { Language } from '../../types';
-import { cleanLandingData, CleanPortfolioItem } from '../../data/cleanLandingData';
+import { BookeiLanguage, cleanLandingData, CleanPortfolioItem } from '../../data/cleanLandingData';
 
 interface CleanPortfolioProps {
-  currentLang: Language;
+  currentLang: BookeiLanguage;
 }
 
 export const CleanPortfolio: React.FC<CleanPortfolioProps> = ({ currentLang }) => {
