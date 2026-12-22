@@ -113,7 +113,7 @@ export const CleanHowItWorks: React.FC<CleanHowItWorksProps> = ({ currentLang })
                       <div className="relative">
                         <div className="rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-white">
                           <img
-                            src="/images/alansm-booking-weekly-schedule.png?v=2"
+                            src="/images/alansm-booking-weekly-schedule.png?v=3"
                             alt="Bookei weekly calendar"
                             loading="lazy"
                             className="w-full h-auto block"
@@ -130,7 +130,7 @@ export const CleanHowItWorks: React.FC<CleanHowItWorksProps> = ({ currentLang })
                       <div className="relative">
                         <div className="rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-white">
                           <img
-                            src="/images/alansm-booking-dashboard.png?v=2"
+                            src="/images/alansm-booking-dashboard.png?v=3"
                             alt="Bookei management dashboard"
                             loading="lazy"
                             className="w-full h-auto block"

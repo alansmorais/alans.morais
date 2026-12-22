@@ -231,7 +231,7 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang, heroOverride 
 
                     <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white">
                       <img
-                        src="/images/alansm-booking-weekly-schedule.png?v=2"
+                        src="/images/alansm-booking-weekly-schedule.png?v=3"
                         alt="Bookei weekly calendar preview"
                         loading="eager"
                         className="w-full h-36 object-cover object-left-top"
@@ -249,7 +249,7 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang, heroOverride 
               {activeWorkflow === 'calendar' && (
                 <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white shadow-xl">
                   <img
-                    src="/images/alansm-booking-weekly-schedule.png?v=2"
+                    src="/images/alansm-booking-weekly-schedule.png?v=3"
                     alt="Bookei weekly calendar"
                     loading="eager"
                     className="w-full h-auto block"
@@ -260,7 +260,7 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang, heroOverride 
               {activeWorkflow === 'dashboard' && (
                 <div className="rounded-2xl overflow-hidden border border-slate-700/80 bg-white shadow-xl">
                   <img
-                    src="/images/alansm-booking-dashboard.png?v=2"
+                    src="/images/alansm-booking-dashboard.png?v=3"
                     alt="Bookei dashboard"
                     loading="eager"
                     className="w-full h-auto block"
