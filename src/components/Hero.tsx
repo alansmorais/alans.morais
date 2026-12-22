@@ -61,7 +61,7 @@ export const Hero: React.FC<HeroProps> = ({ currentLang, theme, onOpenContact })
       </div>
 
       {/* Visual App Interface Mockup Preview */}
-      <div className="relative mx-auto max-w-3xl mb-6">
+      <div className="relative mx-auto max-w-4xl mb-6">
         <div className={`relative rounded-2xl overflow-hidden border shadow-2xl transition-all ${
           isDark 
             ? 'bg-slate-950 border-slate-800/80 shadow-blue-950/40' 
@@ -75,7 +75,7 @@ export const Hero: React.FC<HeroProps> = ({ currentLang, theme, onOpenContact })
               <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block"></span>
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block"></span>
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block"></span>
-              <span className="ml-2 font-mono text-[10px] hidden sm:inline">alansmsolutions.com/dashboard</span>
+              <span className="ml-2 font-mono text-[10px] hidden sm:inline">bookei.app.br/dashboard</span>
             </div>
             <div className="flex items-center gap-2 text-[10px] font-semibold text-emerald-500">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> {t.features.commission}
@@ -83,15 +83,18 @@ export const Hero: React.FC<HeroProps> = ({ currentLang, theme, onOpenContact })
           </div>
 
           {/* Mockup Body Preview */}
-          <div className="relative h-56 sm:h-72 md:h-96 w-full overflow-hidden bg-white">
+          <div className="relative w-full overflow-hidden bg-white">
             <img 
-              src="/images/alansm-booking-weekly-schedule.png?v=2" 
-              alt="AlanSM Booking — Administrative Dashboard and Weekly Schedule" 
+              src="/images/alansm-booking-weekly-schedule.png?v=3" 
+              alt="Bookei — Administrative Dashboard and Weekly Schedule" 
+              width={1680}
+              height={1050}
               loading="eager"
-              className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.01]"
+              decoding="async"
+              className="w-full h-auto block"
             />
-            <div className={`absolute inset-0 bg-gradient-to-t ${
-              isDark ? 'from-[#090d16] via-[#090d16]/25 to-transparent' : 'from-white via-white/15 to-transparent'
+            <div className={`pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t ${
+              isDark ? 'from-[#090d16] via-[#090d16]/75 to-transparent' : 'from-white via-white/75 to-transparent'
             }`} />
 
             {/* Floating Live Metric Cards on the Image */}
