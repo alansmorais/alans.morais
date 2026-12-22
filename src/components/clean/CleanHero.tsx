@@ -5,10 +5,17 @@ import { getAlanSMBookingUrls } from '../AlanSMBookingDetailView';
 
 interface CleanHeroProps {
   currentLang: BookeiLanguage;
+  heroOverride?: {
+    eyebrow: string;
+    titleMain: string;
+    titleAccent: string;
+    subtitle: string;
+  };
 }
 
-export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang }) => {
-  const t = cleanLandingData[currentLang]?.hero || cleanLandingData.pl.hero;
+export const CleanHero: React.FC<CleanHeroProps> = ({ currentLang, heroOverride }) => {
+  const baseHero = cleanLandingData[currentLang]?.hero || cleanLandingData.pl.hero;
+  const t = heroOverride ? { ...baseHero, ...heroOverride } : baseHero;
   const { trialUrl } = getAlanSMBookingUrls(currentLang === 'no' ? 'en' : currentLang);
   const [presetIdx, setPresetIdx] = useState(0);
   const [activeWorkflow, setActiveWorkflow] = useState<'booking' | 'calendar' | 'dashboard'>('booking');

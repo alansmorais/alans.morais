@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Language, SolutionId } from './types';
 import { BookeiLanguage } from './data/cleanLandingData';
+import { CITY_SEO_DATA, CitySeoKey, getCityFromPath } from './data/citySeoData';
 import { CleanNavbar } from './components/clean/CleanNavbar';
 import { CleanHero } from './components/clean/CleanHero';
 import { CleanComparison } from './components/clean/CleanComparison';
@@ -10,6 +11,7 @@ import { CleanFeaturesTabs } from './components/clean/CleanFeaturesTabs';
 import { CleanPricing } from './components/clean/CleanPricing';
 import { CleanPortfolio } from './components/clean/CleanPortfolio';
 import { CleanFaq } from './components/clean/CleanFaq';
+import { CleanLocalCoverage } from './components/clean/CleanLocalCoverage';
 import { CleanFooter } from './components/clean/CleanFooter';
 import { AlanSMBookingDetailView } from './components/AlanSMBookingDetailView';
 import { ContactModal } from './components/ContactModal';
@@ -85,8 +87,18 @@ function getLangFromPath(pathname: string): BookeiLanguage | null {
   return null;
 }
 
+const getInitialCity = (): CitySeoKey | null => {
+  if (typeof window !== 'undefined') {
+    return getCityFromPath(window.location.pathname);
+  }
+  return null;
+};
+
 const getInitialLanguage = (): BookeiLanguage => {
   if (typeof window !== 'undefined') {
+    const cityKey = getCityFromPath(window.location.pathname);
+    if (cityKey) return CITY_SEO_DATA[cityKey].lang;
+
     const fromPath = getLangFromPath(window.location.pathname);
     if (fromPath) return fromPath;
 
@@ -158,6 +170,7 @@ const SEO_CONFIG: Record<
 };
 
 export default function App() {
+  const [activeCity, setActiveCity] = useState<CitySeoKey | null>(getInitialCity);
   const [currentLang, setCurrentLang] = useState<BookeiLanguage>(getInitialLanguage);
   const [activeSolution, setActiveSolution] = useState<SolutionId | null>(getInitialSolution);
   const [contactModalOpen, setContactModalOpen] = useState(false);
@@ -224,7 +237,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const seo = SEO_CONFIG[currentLang] || SEO_CONFIG.en;
+    const seo = activeCity ? CITY_SEO_DATA[activeCity].seo : (SEO_CONFIG[currentLang] || SEO_CONFIG.en);
     document.title = seo.title;
     document.documentElement.lang = seo.htmlLang;
 
@@ -254,10 +267,11 @@ export default function App() {
 
     const twDesc = document.querySelector('meta[name="twitter:description"]');
     if (twDesc) twDesc.setAttribute('content', seo.desc);
-  }, [currentLang]);
+  }, [currentLang, activeCity]);
 
   useEffect(() => {
     const handlePopState = () => {
+      setActiveCity(getInitialCity());
       setCurrentLang(getInitialLanguage());
       setActiveSolution(getInitialSolution());
     };
@@ -266,6 +280,7 @@ export default function App() {
   }, []);
 
   const handleLanguageChange = (lang: BookeiLanguage) => {
+    setActiveCity(null);
     setCurrentLang(lang);
     try {
       localStorage.setItem('user_lang', lang);
@@ -303,6 +318,7 @@ export default function App() {
   };
 
   const modalLang: Language = currentLang === 'no' ? 'en' : currentLang;
+  const activeCityConfig = activeCity ? CITY_SEO_DATA[activeCity] : null;
 
   return (
     <div className="min-h-screen bg-[#090d16] text-[#f1f5f9] antialiased">
@@ -323,7 +339,7 @@ export default function App() {
           </div>
         ) : (
           <>
-            <CleanHero currentLang={currentLang} />
+            <CleanHero currentLang={currentLang} heroOverride={activeCityConfig?.hero} />
             <CleanComparison currentLang={currentLang} />
             <CleanHowItWorks currentLang={currentLang} />
             <CleanSegments currentLang={currentLang} />
@@ -331,6 +347,7 @@ export default function App() {
             <CleanPricing currentLang={currentLang} onOpenContact={handleOpenContact} />
             <CleanPortfolio currentLang={currentLang} />
             <CleanFaq currentLang={currentLang} />
+            {activeCityConfig && <CleanLocalCoverage city={activeCityConfig} />}
           </>
         )}
       </main>

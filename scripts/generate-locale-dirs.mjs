@@ -694,9 +694,8 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function buildCityPageHtml(city) {
-  const canonicalUrl = `${SITE_URL}/${city.slug}/`;
-  const jsonLd = JSON.stringify(
+function buildCityJsonLd(city, canonicalUrl) {
+  return JSON.stringify(
     {
       '@context': 'https://schema.org',
       '@graph': [
@@ -760,200 +759,66 @@ function buildCityPageHtml(city) {
     null,
     2
   );
+}
 
-  return `<!DOCTYPE html>
-<html lang="${city.htmlLang}">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090d16" />
-    <title>${escapeHtml(city.title)}</title>
-    <link rel="icon" type="image/png" href="/images/bookei-logo.png" />
-    <link rel="apple-touch-icon" href="/images/bookei-logo.png" />
-    <meta name="description" content="${escapeHtml(city.desc)}" />
-    <meta name="keywords" content="${escapeHtml(city.keywords)}" />
-    <meta name="author" content="Alan da Silva Morais — AlanSM Solutions" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <link rel="canonical" href="${canonicalUrl}" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="${canonicalUrl}" />
-    <meta property="og:title" content="${escapeHtml(city.title)}" />
-    <meta property="og:description" content="${escapeHtml(city.desc)}" />
-    <meta property="og:image" content="${SITE_URL}/images/alansm-booking-weekly-schedule.png" />
-    <meta property="og:locale" content="${city.ogLocale}" />
-    <meta property="og:site_name" content="Bookei by AlanSM Solutions" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${escapeHtml(city.title)}" />
-    <meta name="twitter:description" content="${escapeHtml(city.desc)}" />
-    <meta name="twitter:image" content="${SITE_URL}/images/alansm-booking-weekly-schedule.png" />
-
-    <script type="application/ld+json">
-${jsonLd}
-    </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <style>
-      *,*::before,*::after{box-sizing:border-box}
-      body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:#090d16;color:#f1f5f9;line-height:1.6;-webkit-font-smoothing:antialiased}
-      a{color:inherit;text-decoration:none}
-      .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-      header{position:sticky;top:0;z-index:20;background:rgba(9,13,22,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
-      .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-      .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
-      .brand img{width:34px;height:34px;border-radius:10px}
-      .nav-links{display:flex;align-items:center;gap:18px;font-size:.9rem;color:#94a3b8}
-      .nav-links a:hover{color:#fff}
-      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:.95rem;transition:transform .15s,background .15s}
-      .btn-primary{background:#2563eb;color:#fff;box-shadow:0 10px 30px rgba(37,99,235,.32)}
-      .btn-primary:hover{background:#3b82f6;transform:translateY(-1px)}
-      .btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#e2e8f0}
-      .btn-ghost:hover{background:rgba(255,255,255,.11)}
-      .hero{padding:72px 0 56px;background:radial-gradient(60% 50% at 50% 0%,rgba(37,99,235,.22),transparent 70%)}
-      .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(37,99,235,.15);border:1px solid rgba(96,165,250,.3);color:#93c5fd;font-size:.82rem;font-weight:700;margin-bottom:20px}
-      h1{margin:0 0 18px;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.12;letter-spacing:-.03em;font-weight:800;max-width:860px}
-      .sub{margin:0 0 28px;font-size:1.1rem;color:#cbd5e1;max-width:740px}
-      .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
-      .back-link{display:inline-block;font-size:.9rem;color:#93c5fd;font-weight:600}
-      .back-link:hover{text-decoration:underline}
-      .preview{margin-top:40px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-      .preview img{display:block;width:100%;height:auto}
-      section{padding:56px 0}
-      h2{margin:0 0 24px;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em;font-weight:800}
-      .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-      .card{background:rgba(15,23,42,.8);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:24px}
-      .card h3{margin:0 0 8px;font-size:1.1rem;color:#fff}
-      .card p{margin:0;color:#94a3b8;font-size:.95rem}
-      .price-card{background:linear-gradient(180deg,rgba(30,41,59,.75),rgba(15,23,42,.95));border:1px solid rgba(96,165,250,.25);border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
-      .price-tag{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(59,130,246,.16);color:#93c5fd;font-size:.78rem;font-weight:700;margin-bottom:12px}
-      .price-val{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;margin:6px 0 16px}
-      .price-val span{font-size:1rem;font-weight:500;color:#94a3b8}
-      .price-list{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px;color:#cbd5e1;font-size:.94rem}
-      .price-list li::before{content:"✓ ";color:#34d399;font-weight:800}
-      .chips{display:flex;flex-wrap:wrap;gap:10px}
-      .chip{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:#cbd5e1;font-size:.88rem;font-weight:500}
-      details{background:rgba(15,23,42,.75);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;margin-bottom:12px}
-      summary{cursor:pointer;font-weight:700;color:#fff;font-size:1rem}
-      details p{margin:12px 0 0;color:#94a3b8;font-size:.95rem}
-      footer{border-top:1px solid rgba(255,255,255,.08);padding:36px 0 48px;color:#94a3b8;font-size:.88rem}
-      .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
-      .foot-links{display:flex;flex-wrap:wrap;gap:14px}
-      .foot-links a:hover{color:#fff}
-      @media(max-width:720px){.nav-links{display:none}}
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="wrap nav">
-        <a href="${city.parentLocaleUrl}" class="brand">
-          <img src="/images/bookei-logo.png" alt="Bookei logo" width="34" height="34" />
-          <span>Bookei</span>
-        </a>
-        <nav class="nav-links" aria-label="Primary">
-          <a href="${SITE_URL}/br/">Brasil</a>
-          <a href="${SITE_URL}/pl/">Polska</a>
-          <a href="${SITE_URL}/no/">Norge</a>
-          <a href="${SITE_URL}/en/">Worldwide</a>
+function buildCityNoscript(city) {
+  return `<noscript>
+      <main style="max-width:820px;margin:40px auto;padding:24px;font-family:sans-serif;color:#f1f5f9;background:#090d16;line-height:1.6">
+        <h1>${escapeHtml(city.h1)}</h1>
+        <p>${escapeHtml(city.subtitle)}</p>
+        <p><a href="${city.appUrl}" style="color:#60a5fa;font-weight:bold">${escapeHtml(city.primaryCta)}</a></p>
+        <h2>${escapeHtml(city.areasTitle)}</h2>
+        <p>${escapeHtml(city.areas.join(', '))}</p>
+        <h2>${escapeHtml(city.segmentsTitle)}</h2>
+        <p>${escapeHtml(city.segments.join(', '))}</p>
+        <nav aria-label="Regional Pages" style="margin-top:16px">
+          <a href="${SITE_URL}/br/" style="color:#93c5fd;margin-right:12px">Brasil (/br)</a>
+          <a href="${SITE_URL}/pl/" style="color:#93c5fd;margin-right:12px">Polska (/pl)</a>
+          <a href="${SITE_URL}/no/" style="color:#93c5fd;margin-right:12px">Norge (/no)</a>
+          <a href="${SITE_URL}/en/" style="color:#93c5fd;margin-right:12px">Worldwide (/en)</a>
+          <a href="${SITE_URL}/sao-sebastiao/" style="color:#93c5fd;margin-right:12px">São Sebastião - SP</a>
+          <a href="${SITE_URL}/krakow/" style="color:#93c5fd;margin-right:12px">Kraków / Mogilany</a>
+          <a href="${SITE_URL}/oslo/" style="color:#93c5fd">Oslo, Norway</a>
         </nav>
-        <a href="${city.appUrl}" class="btn btn-primary">${escapeHtml(city.primaryCta)}</a>
-      </div>
-    </header>
+      </main>
+    </noscript>`;
+}
 
-    <main>
-      <section class="hero">
-        <div class="wrap">
-          <div class="badge">${escapeHtml(city.badge)}</div>
-          <h1>${escapeHtml(city.h1)}</h1>
-          <p class="sub">${escapeHtml(city.subtitle)}</p>
-          <div class="cta-row">
-            <a href="${city.appUrl}" class="btn btn-primary">${escapeHtml(city.primaryCta)}</a>
-            <a href="${city.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${escapeHtml(city.secondaryCta)}</a>
-          </div>
-          <a href="${city.parentLocaleUrl}" class="back-link">${escapeHtml(city.backLinkText)}</a>
+function applyCityMeta(baseHtml, city) {
+  const canonicalUrl = `${SITE_URL}/${city.slug}/`;
+  let html = baseHtml;
 
-          <div class="preview">
-            <img src="/images/alansm-booking-weekly-schedule.png" alt="${escapeHtml(city.title)}" width="1440" height="880" loading="eager" decoding="async" />
-          </div>
-        </div>
-      </section>
+  // City pages are dedicated local landing pages with self-canonical (strip root hreflang block)
+  html = html.replace(/\s*<!-- Multilingual Hreflang Directives -->[\s\S]*?(?=\s*<!-- Open Graph)/, '\n');
 
-      <section>
-        <div class="wrap">
-          <h2>${escapeHtml(city.benefitsTitle)}</h2>
-          <div class="grid-2">
-            ${city.benefits
-              .map(
-                (b) => `<article class="card"><h3>${escapeHtml(b.title)}</h3><p>${escapeHtml(b.body)}</p></article>`
-              )
-              .join('\n            ')}
-          </div>
-        </div>
-      </section>
+  html = html.replace(/<html lang="[^"]*"/, `<html lang="${city.htmlLang}"`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(city.title)}</title>`);
+  html = html.replace(/<meta name="title" content="[^"]*" \/>/, `<meta name="title" content="${escapeHtml(city.title)}" />`);
+  html = html.replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeHtml(city.desc)}" />`);
+  html = html.replace(/<meta name="keywords" content="[^"]*" \/>/, `<meta name="keywords" content="${escapeHtml(city.keywords)}" />`);
+  html = html.replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonicalUrl}" />`);
+  html = html.replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${canonicalUrl}" />`);
+  html = html.replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeHtml(city.title)}" />`);
+  html = html.replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escapeHtml(city.desc)}" />`);
+  html = html.replace(/<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${escapeHtml(city.title)}" />`);
+  html = html.replace(/<meta property="og:locale" content="[^"]*" \/>/, `<meta property="og:locale" content="${city.ogLocale}" />`);
+  html = html.replace(/(?:    <meta property="og:locale:alternate" content="[^"]*" \/>\r?\n?)+/, '');
+  html = html.replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escapeHtml(city.title)}" />`);
+  html = html.replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${escapeHtml(city.desc)}" />`);
+  html = html.replace(/<meta name="twitter:image:alt" content="[^"]*" \/>/, `<meta name="twitter:image:alt" content="${escapeHtml(city.title)}" />`);
 
-      <section>
-        <div class="wrap">
-          <h2>${escapeHtml(city.pricingTitle)}</h2>
-          <div class="grid-2">
-            ${city.plans
-              .map(
-                (p) => `<article class="price-card">
-              <div>
-                <span class="price-tag">${escapeHtml(p.tag)}</span>
-                <h3 style="margin:0;font-size:1.3rem">${escapeHtml(p.name)}</h3>
-                <div class="price-val">${escapeHtml(p.price)}<span>${escapeHtml(p.period)}</span></div>
-                <ul class="price-list">${p.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
-              </div>
-              <a href="${city.appUrl}" class="btn btn-primary">${escapeHtml(city.primaryCta)}</a>
-            </article>`
-              )
-              .join('\n            ')}
-          </div>
-        </div>
-      </section>
+  const jsonLd = buildCityJsonLd(city, canonicalUrl);
+  html = html.replace(
+    /<!-- SEO_JSONLD_START -->[\s\S]*?<!-- SEO_JSONLD_END -->/,
+    `<!-- SEO_JSONLD_START -->\n    <script type="application/ld+json">\n${jsonLd}\n    </script>\n    <!-- SEO_JSONLD_END -->`
+  );
 
-      <section>
-        <div class="wrap">
-          <h2>${escapeHtml(city.areasTitle)}</h2>
-          <div class="chips" style="margin-bottom:36px">
-            ${city.areas.map((a) => `<span class="chip">${escapeHtml(a)}</span>`).join('')}
-          </div>
-          <h2>${escapeHtml(city.segmentsTitle)}</h2>
-          <div class="chips">
-            ${city.segments.map((s) => `<span class="chip">${escapeHtml(s)}</span>`).join('')}
-          </div>
-        </div>
-      </section>
+  html = html.replace(
+    /<!-- SEO_NOSCRIPT_START -->[\s\S]*?<!-- SEO_NOSCRIPT_END -->/,
+    `<!-- SEO_NOSCRIPT_START -->\n    ${buildCityNoscript(city)}\n    <!-- SEO_NOSCRIPT_END -->`
+  );
 
-      <section>
-        <div class="wrap">
-          <h2>${escapeHtml(city.faqTitle)}</h2>
-          ${city.faqs
-            .map(
-              (f) => `<details><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`
-            )
-            .join('\n          ')}
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap foot-row">
-        <div>${escapeHtml(city.footerNote)}</div>
-        <nav class="foot-links" aria-label="Regional Pages">
-          <a href="${SITE_URL}/sao-sebastiao/">São Sebastião - SP</a>
-          <a href="${SITE_URL}/krakow/">Kraków / Mogilany</a>
-          <a href="${SITE_URL}/oslo/">Oslo, Norway</a>
-          <a href="${SITE_URL}/en/">Worldwide</a>
-          <a href="https://alansmsolutions.com/" target="_blank" rel="noopener noreferrer">AlanSM Solutions</a>
-        </nav>
-      </div>
-    </footer>
-  </body>
-</html>
-`;
+  return html;
 }
 
 const baseHtml = fs.readFileSync(ROOT_HTML_PATH, 'utf8');
@@ -974,6 +839,6 @@ for (const [folder, meta] of Object.entries(LOCALES)) {
 for (const city of CITY_PAGES) {
   const targetDir = path.join(DIST_DIR, city.slug);
   fs.mkdirSync(targetDir, { recursive: true });
-  fs.writeFileSync(path.join(targetDir, 'index.html'), buildCityPageHtml(city), 'utf8');
-  console.log(`Generated ${city.slug}/index.html -> ${SITE_URL}/${city.slug}/`);
+  fs.writeFileSync(path.join(targetDir, 'index.html'), applyCityMeta(baseHtml, city), 'utf8');
+  console.log(`Generated ${city.slug}/index.html -> ${SITE_URL}/${city.slug}/ (full Bookei UI + local SEO)`);
 }
