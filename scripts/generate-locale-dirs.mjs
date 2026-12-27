@@ -870,3 +870,87 @@ const enPricingDir = path.join(DIST_DIR, 'en', 'pricing');
 fs.mkdirSync(enPricingDir, { recursive: true });
 fs.writeFileSync(path.join(enPricingDir, 'index.html'), applyLocaleMeta(baseHtml, enPricingMeta, enPricingMeta.canonical), 'utf8');
 console.log(`Generated en/pricing/index.html -> ${enPricingMeta.canonical}`);
+
+// Dedicated Clinics niche landing page (/en/clinics/) — hides $9 Solo anchor
+const clinicsMeta = {
+  ...LOCALES.en,
+  canonical: `${SITE_URL}/en/clinics/`,
+  title: 'Bookei for Clinics | Online Booking for Physio, Osteo, Chiro & Wellness — 0% Commission',
+  desc: 'Online booking built for physio, osteo, chiro, and wellness clinics (3–15 practitioners): pre-visit intake & consent forms, private session notes, automated reminders, self-cancel cutoffs, and waitlist. Studio $27/mo, Clinic $79/mo.',
+  keywords: 'physiotherapy booking software, osteopathy clinic scheduling, chiropractic online booking, wellness clinic booking system, intake forms, clinic waitlist, Jane alternative, Cliniko alternative, Fresha alternative 0% commission',
+  h1: 'Bookei for Clinics — Online booking built for physio, osteo & wellness teams',
+  noscriptSummary: 'Flat monthly online booking for multi-practitioner clinics (3–15 staff) with pre-visit intake & consent forms, private session notes, automated reminders, self-service cancel cutoffs, and automatic waitlist. Studio $27/mo (up to 5 practitioners), Clinic $79/mo (up to 15 practitioners). 0% commission.',
+  faqs: [
+    {
+      q: 'Is Bookei a certified medical EHR?',
+      a: 'No. Bookei handles online booking, pre-visit intake questions, timestamped consent, self-service cancel links, waitlists, and concise session notes — without heavy EHR setup.',
+    },
+    {
+      q: 'How much does Bookei for Clinics cost?',
+      a: 'Studio is $27/mo (up to 5 practitioners) and Clinic is $79/mo (up to 15 practitioners), flat rate with 0% booking commission in 9 currencies.',
+    },
+    {
+      q: 'Does Bookei charge per practitioner or take commission?',
+      a: 'Never. Every plan is a flat monthly price with 0% commission on your appointments.',
+    },
+  ],
+};
+const clinicsJsonLd = JSON.stringify(
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ORGANIZATION_SCHEMA,
+      {
+        '@type': 'SoftwareApplication',
+        name: 'Bookei for Clinics',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        inLanguage: 'en',
+        url: clinicsMeta.canonical,
+        image: `${SITE_URL}/images/alansm-booking-weekly-schedule.png`,
+        description: clinicsMeta.desc,
+        provider: { '@id': 'https://alansmsolutions.com/#organization' },
+        offers: [
+          {
+            '@type': 'Offer',
+            name: clinicsMeta.studioOffer.name,
+            price: clinicsMeta.studioOffer.price,
+            priceCurrency: 'USD',
+            availability: 'https://schema.org/InStock',
+            url: clinicsMeta.appUrl,
+            description: clinicsMeta.studioOffer.desc,
+          },
+          {
+            '@type': 'Offer',
+            name: clinicsMeta.clinicOffer.name,
+            price: clinicsMeta.clinicOffer.price,
+            priceCurrency: 'USD',
+            availability: 'https://schema.org/InStock',
+            url: clinicsMeta.appUrl,
+            description: clinicsMeta.clinicOffer.desc,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        inLanguage: 'en',
+        mainEntity: clinicsMeta.faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      },
+    ],
+  },
+  null,
+  2
+);
+let clinicsHtml = applyLocaleMeta(baseHtml, clinicsMeta, clinicsMeta.canonical);
+clinicsHtml = clinicsHtml.replace(
+  /<!-- SEO_JSONLD_START -->[\s\S]*?<!-- SEO_JSONLD_END -->/,
+  `<!-- SEO_JSONLD_START -->\n    <script type="application/ld+json">\n${clinicsJsonLd}\n    </script>\n    <!-- SEO_JSONLD_END -->`
+);
+const clinicsDir = path.join(DIST_DIR, 'en', 'clinics');
+fs.mkdirSync(clinicsDir, { recursive: true });
+fs.writeFileSync(path.join(clinicsDir, 'index.html'), clinicsHtml, 'utf8');
+console.log(`Generated en/clinics/index.html -> ${clinicsMeta.canonical}`);

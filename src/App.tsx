@@ -13,6 +13,7 @@ import { CleanPortfolio } from './components/clean/CleanPortfolio';
 import { CleanFaq } from './components/clean/CleanFaq';
 import { CleanLocalCoverage } from './components/clean/CleanLocalCoverage';
 import { CleanFooter } from './components/clean/CleanFooter';
+import { ClinicsLandingPage } from './components/clean/ClinicsLandingPage';
 import { AlanSMBookingDetailView } from './components/AlanSMBookingDetailView';
 import { ContactModal } from './components/ContactModal';
 import { LegalModals } from './components/LegalModals';
@@ -87,6 +88,13 @@ function getLangFromPath(pathname: string): BookeiLanguage | null {
   if (path === '/en' || path.startsWith('/en/')) return 'en';
   return null;
 }
+
+const getIsClinicsRoute = (): boolean => {
+  if (typeof window !== 'undefined') {
+    return /^\/en\/clinics\/?$/i.test(window.location.pathname);
+  }
+  return false;
+};
 
 const getInitialCity = (): CitySeoKey | null => {
   if (typeof window !== 'undefined') {
@@ -171,6 +179,7 @@ const SEO_CONFIG: Record<
 };
 
 export default function App() {
+  const [isClinicsRoute, setIsClinicsRoute] = useState<boolean>(getIsClinicsRoute);
   const [activeCity, setActiveCity] = useState<CitySeoKey | null>(getInitialCity);
   const [currentLang, setCurrentLang] = useState<BookeiLanguage>(getInitialLanguage);
   const [activeSolution, setActiveSolution] = useState<SolutionId | null>(getInitialSolution);
@@ -243,7 +252,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const seo = activeCity ? CITY_SEO_DATA[activeCity].seo : (SEO_CONFIG[currentLang] || SEO_CONFIG.en);
+    const clinicsSeo = {
+      title: 'Bookei for Clinics | Online Booking for Physio, Osteo, Chiro & Wellness — 0% Commission',
+      desc: 'Online booking built for multi-practitioner clinics (3–15 staff): pre-visit intake & consent forms, private session notes, reminders, cancellation cutoffs, and waitlist. Studio $27/mo, Clinic $79/mo.',
+      locale: 'en_GB',
+      htmlLang: 'en',
+      canonical: 'https://bookei.app.br/en/clinics/',
+    };
+    const seo = isClinicsRoute
+      ? clinicsSeo
+      : activeCity
+        ? CITY_SEO_DATA[activeCity].seo
+        : (SEO_CONFIG[currentLang] || SEO_CONFIG.en);
     document.title = seo.title;
     document.documentElement.lang = seo.htmlLang;
 
@@ -273,10 +293,11 @@ export default function App() {
 
     const twDesc = document.querySelector('meta[name="twitter:description"]');
     if (twDesc) twDesc.setAttribute('content', seo.desc);
-  }, [currentLang, activeCity]);
+  }, [currentLang, activeCity, isClinicsRoute]);
 
   useEffect(() => {
     const handlePopState = () => {
+      setIsClinicsRoute(getIsClinicsRoute());
       setActiveCity(getInitialCity());
       setCurrentLang(getInitialLanguage());
       setActiveSolution(getInitialSolution());
@@ -286,6 +307,7 @@ export default function App() {
   }, []);
 
   const handleLanguageChange = (lang: BookeiLanguage) => {
+    setIsClinicsRoute(false);
     setActiveCity(null);
     setCurrentLang(lang);
     try {
@@ -335,7 +357,9 @@ export default function App() {
       />
 
       <main>
-        {activeSolution === 'alansm-booking' ? (
+        {isClinicsRoute ? (
+          <ClinicsLandingPage onOpenContact={handleOpenContact} />
+        ) : activeSolution === 'alansm-booking' ? (
           <div className="pt-8 pb-16">
             <AlanSMBookingDetailView
               currentLang={modalLang}
