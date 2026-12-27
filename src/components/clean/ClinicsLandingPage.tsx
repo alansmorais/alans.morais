@@ -293,6 +293,26 @@ export const ClinicsLandingPage: React.FC<ClinicsLandingPageProps> = ({ onOpenCo
           <p className="mt-4 text-xs text-slate-500 text-center">
             Comparison reflects typical public pricing models as of 2026. Jane, Cliniko, and Fresha are trademarks of their respective owners.
           </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/en/cliniko-alternative/"
+              className="px-4 py-2 rounded-full bg-[#111a2e] border border-slate-800 hover:border-blue-500/50 text-xs font-semibold text-sky-300 transition-colors"
+            >
+              Bookei vs Cliniko →
+            </a>
+            <a
+              href="/en/jane-app-alternative/"
+              className="px-4 py-2 rounded-full bg-[#111a2e] border border-slate-800 hover:border-blue-500/50 text-xs font-semibold text-sky-300 transition-colors"
+            >
+              Bookei vs Jane App →
+            </a>
+            <a
+              href="/en/fresha-alternative/"
+              className="px-4 py-2 rounded-full bg-[#111a2e] border border-slate-800 hover:border-blue-500/50 text-xs font-semibold text-sky-300 transition-colors"
+            >
+              Bookei vs Fresha →
+            </a>
+          </div>
         </div>
       </section>
 

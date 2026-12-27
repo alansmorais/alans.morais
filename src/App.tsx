@@ -14,6 +14,8 @@ import { CleanFaq } from './components/clean/CleanFaq';
 import { CleanLocalCoverage } from './components/clean/CleanLocalCoverage';
 import { CleanFooter } from './components/clean/CleanFooter';
 import { ClinicsLandingPage } from './components/clean/ClinicsLandingPage';
+import { CompetitorComparePage } from './components/clean/CompetitorComparePage';
+import { COMPETITOR_PAGES, CompetitorKey, getCompetitorFromPath } from './data/competitorCompareData';
 import { AlanSMBookingDetailView } from './components/AlanSMBookingDetailView';
 import { ContactModal } from './components/ContactModal';
 import { LegalModals } from './components/LegalModals';
@@ -88,6 +90,13 @@ function getLangFromPath(pathname: string): BookeiLanguage | null {
   if (path === '/en' || path.startsWith('/en/')) return 'en';
   return null;
 }
+
+const getInitialCompetitor = (): CompetitorKey | null => {
+  if (typeof window !== 'undefined') {
+    return getCompetitorFromPath(window.location.pathname);
+  }
+  return null;
+};
 
 const getIsClinicsRoute = (): boolean => {
   if (typeof window !== 'undefined') {
@@ -179,6 +188,7 @@ const SEO_CONFIG: Record<
 };
 
 export default function App() {
+  const [activeCompetitor, setActiveCompetitor] = useState<CompetitorKey | null>(getInitialCompetitor);
   const [isClinicsRoute, setIsClinicsRoute] = useState<boolean>(getIsClinicsRoute);
   const [activeCity, setActiveCity] = useState<CitySeoKey | null>(getInitialCity);
   const [currentLang, setCurrentLang] = useState<BookeiLanguage>(getInitialLanguage);
@@ -259,11 +269,20 @@ export default function App() {
       htmlLang: 'en',
       canonical: 'https://bookei.app.br/en/clinics/',
     };
-    const seo = isClinicsRoute
-      ? clinicsSeo
-      : activeCity
-        ? CITY_SEO_DATA[activeCity].seo
-        : (SEO_CONFIG[currentLang] || SEO_CONFIG.en);
+    const competitorConfig = activeCompetitor ? COMPETITOR_PAGES[activeCompetitor] : null;
+    const seo = competitorConfig
+      ? {
+          title: competitorConfig.title,
+          desc: competitorConfig.desc,
+          locale: 'en_GB',
+          htmlLang: 'en',
+          canonical: competitorConfig.canonical,
+        }
+      : isClinicsRoute
+        ? clinicsSeo
+        : activeCity
+          ? CITY_SEO_DATA[activeCity].seo
+          : (SEO_CONFIG[currentLang] || SEO_CONFIG.en);
     document.title = seo.title;
     document.documentElement.lang = seo.htmlLang;
 
@@ -293,10 +312,11 @@ export default function App() {
 
     const twDesc = document.querySelector('meta[name="twitter:description"]');
     if (twDesc) twDesc.setAttribute('content', seo.desc);
-  }, [currentLang, activeCity, isClinicsRoute]);
+  }, [currentLang, activeCity, isClinicsRoute, activeCompetitor]);
 
   useEffect(() => {
     const handlePopState = () => {
+      setActiveCompetitor(getInitialCompetitor());
       setIsClinicsRoute(getIsClinicsRoute());
       setActiveCity(getInitialCity());
       setCurrentLang(getInitialLanguage());
@@ -307,6 +327,7 @@ export default function App() {
   }, []);
 
   const handleLanguageChange = (lang: BookeiLanguage) => {
+    setActiveCompetitor(null);
     setIsClinicsRoute(false);
     setActiveCity(null);
     setCurrentLang(lang);
@@ -357,7 +378,12 @@ export default function App() {
       />
 
       <main>
-        {isClinicsRoute ? (
+        {activeCompetitor ? (
+          <CompetitorComparePage
+            competitor={COMPETITOR_PAGES[activeCompetitor]}
+            onOpenContact={handleOpenContact}
+          />
+        ) : isClinicsRoute ? (
           <ClinicsLandingPage onOpenContact={handleOpenContact} />
         ) : activeSolution === 'alansm-booking' ? (
           <div className="pt-8 pb-16">

@@ -954,3 +954,137 @@ const clinicsDir = path.join(DIST_DIR, 'en', 'clinics');
 fs.mkdirSync(clinicsDir, { recursive: true });
 fs.writeFileSync(path.join(clinicsDir, 'index.html'), clinicsHtml, 'utf8');
 console.log(`Generated en/clinics/index.html -> ${clinicsMeta.canonical}`);
+
+// High-intent clinic competitor comparison pages
+const COMPETITOR_SEO_PAGES = [
+  {
+    slug: 'cliniko-alternative',
+    title: 'Cliniko Alternative for Clinics | Flat $79/mo, 0% Commission — Bookei',
+    desc: 'Looking for a simpler, flat-rate Cliniko alternative? Bookei covers up to 5 practitioners at $27/mo or up to 15 at $79/mo with intake forms, consent, private session notes, reminders, and waitlist.',
+    keywords: 'Cliniko alternative, Cliniko pricing comparison, flat rate physiotherapy booking software, osteo clinic scheduling, chiro online booking, clinic waitlist, intake forms',
+    h1: 'A lighter, flat-rate Cliniko alternative for clinics',
+    noscriptSummary: 'Flat monthly online booking for physio, osteo, chiro, and wellness clinics (3–15 practitioners) without per-practitioner seat fees. Studio $27/mo (up to 5 pros), Clinic $79/mo (up to 15 pros). Includes intake & consent forms, private session notes, reminders, self-cancel cutoffs, and automatic waitlist.',
+    faqs: [
+      {
+        q: 'How does Bookei pricing compare to Cliniko for a growing clinic?',
+        a: 'Bookei charges a flat monthly rate — Studio is $27/mo for up to 5 practitioners and Clinic is $79/mo for up to 15 practitioners, with 0% booking commission.',
+      },
+      {
+        q: 'Is Bookei a full replacement for Cliniko’s medical EHR?',
+        a: 'No. Cliniko is a full practice-management and EHR suite. Bookei focuses on fast daily booking, pre-visit intake & consent, concise private session notes, reminders, self-cancel cutoffs, and automatic waitlists.',
+      },
+      {
+        q: 'Can I migrate my services and team from Cliniko?',
+        a: 'Yes. You can add your services, practitioners, and hours in under 10 minutes, and Multi-Clinic rollouts include hands-on migration support.',
+      },
+    ],
+  },
+  {
+    slug: 'jane-app-alternative',
+    title: 'Jane App Alternative for Clinics | Flat $79/mo, 0% Commission — Bookei',
+    desc: 'Searching for a simpler Jane App alternative without per-practitioner multipliers? Bookei offers flat pricing ($27 Studio / $79 Clinic) with intake forms, consent, session notes, reminders, and waitlist.',
+    keywords: 'Jane App alternative, JaneApp alternative for physiotherapy, simpler Jane alternative, flat rate clinic scheduling, osteopathy booking software, chiro scheduling app',
+    h1: 'A faster, flat-rate Jane App alternative for clinics',
+    noscriptSummary: 'Replace base-plus-practitioner fees with flat monthly pricing: Studio $27/mo (up to 5 pros) or Clinic $79/mo (up to 15 pros), billed in 9 currencies. Pre-visit intake & consent, private session notes, automated reminders, and waitlist — live in under 10 minutes.',
+    faqs: [
+      {
+        q: 'Why switch from Jane App to Bookei?',
+        a: 'Clinics outside North American insurance billing often pay per-practitioner rates for EHR features they do not use. Bookei keeps scheduling, intake, consent, reminders, notes, and waitlist fast and flat-priced.',
+      },
+      {
+        q: 'Do my patients need to create an account or download an app?',
+        a: 'No. Patients open your clinic’s branded booking link on any phone or desktop, complete intake questions and consent, and confirm in seconds.',
+      },
+      {
+        q: 'How much does Bookei cost for 8–15 practitioners?',
+        a: 'The Clinic plan is a flat $79/mo for up to 15 practitioners with 0% booking commission, billed in 9 currencies.',
+      },
+    ],
+  },
+  {
+    slug: 'fresha-alternative',
+    title: 'Fresha Alternative for Clinics | 0% Commission, No Marketplace — Bookei',
+    desc: 'Tired of Fresha marketplace fees and competing listings next to your clinic? Bookei gives you a standalone booking link, 0% commission always, intake & consent forms, session notes, and waitlist.',
+    keywords: 'Fresha alternative for clinics, Fresha alternative 0% commission, no marketplace booking software, physiotherapy booking without commission, wellness clinic scheduling',
+    h1: 'A 0% commission Fresha alternative for clinics',
+    noscriptSummary: 'Own your patient relationship with a standalone booking link that never displays competing clinics or takes marketplace commissions. Studio $27/mo (up to 5 pros), Clinic $79/mo (up to 15 pros) with intake & consent forms, private session notes, reminders, and automatic waitlist.',
+    faqs: [
+      {
+        q: 'Does Bookei ever charge commission on new patients?',
+        a: 'Never. Whether a patient finds you on Google Maps, Instagram, or referrals, Bookei charges 0% commission — only your flat monthly plan.',
+      },
+      {
+        q: 'Will Bookei show other clinics to my patients?',
+        a: 'No. Bookei is not a consumer marketplace. Your booking link only shows your clinic, services, practitioners, and intake form.',
+      },
+      {
+        q: 'Can I set cancellation cutoffs and fill freed slots automatically?',
+        a: 'Yes. Every booking includes a signed self-service cancel link respecting your cutoff window (0–168 hours), and cancellations automatically alert up to 3 waitlisted patients.',
+      },
+    ],
+  },
+];
+
+for (const page of COMPETITOR_SEO_PAGES) {
+  const canonical = `${SITE_URL}/en/${page.slug}/`;
+  const pageMeta = { ...LOCALES.en, ...page, canonical };
+  const pageJsonLd = JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORGANIZATION_SCHEMA,
+        {
+          '@type': 'SoftwareApplication',
+          name: `Bookei — ${page.slug.replace(/-/g, ' ')}`,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          inLanguage: 'en',
+          url: canonical,
+          image: `${SITE_URL}/images/alansm-booking-weekly-schedule.png`,
+          description: page.desc,
+          provider: { '@id': 'https://alansmsolutions.com/#organization' },
+          offers: [
+            {
+              '@type': 'Offer',
+              name: pageMeta.studioOffer.name,
+              price: pageMeta.studioOffer.price,
+              priceCurrency: 'USD',
+              availability: 'https://schema.org/InStock',
+              url: pageMeta.appUrl,
+              description: pageMeta.studioOffer.desc,
+            },
+            {
+              '@type': 'Offer',
+              name: pageMeta.clinicOffer.name,
+              price: pageMeta.clinicOffer.price,
+              priceCurrency: 'USD',
+              availability: 'https://schema.org/InStock',
+              url: pageMeta.appUrl,
+              description: pageMeta.clinicOffer.desc,
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          inLanguage: 'en',
+          mainEntity: page.faqs.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        },
+      ],
+    },
+    null,
+    2
+  );
+  let pageHtml = applyLocaleMeta(baseHtml, pageMeta, canonical);
+  pageHtml = pageHtml.replace(
+    /<!-- SEO_JSONLD_START -->[\s\S]*?<!-- SEO_JSONLD_END -->/,
+    `<!-- SEO_JSONLD_START -->\n    <script type="application/ld+json">\n${pageJsonLd}\n    </script>\n    <!-- SEO_JSONLD_END -->`
+  );
+  const outDir = path.join(DIST_DIR, 'en', page.slug);
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), pageHtml, 'utf8');
+  console.log(`Generated en/${page.slug}/index.html -> ${canonical}`);
+}
