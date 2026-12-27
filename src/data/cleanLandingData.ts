@@ -39,7 +39,7 @@ export interface CleanHeroSegmentPreset {
 }
 
 export interface CleanPricingTier {
-  id: 'solo' | 'studio' | 'custom';
+  id: 'solo' | 'studio' | 'clinic' | 'custom';
   name: string;
   badge?: string;
   price: string;
@@ -482,12 +482,31 @@ export const cleanLandingData: Record<BookeiLanguage, CleanLandingContent> = {
           ],
         },
         {
+          id: 'clinic',
+          name: 'Clinic',
+          badge: 'Dla klinik i zespołów',
+          price: '299 zł',
+          period: '/mies.',
+          regularPriceNote: 'Stała cena miesięczna · 0% prowizji od wizyt',
+          staffLimit: 'Do 15 specjalistów',
+          desc: 'Dla klinik i większych zespołów, które chcą ograniczyć nieobecności.',
+          cta: 'Testuj 7 dni za darmo',
+          features: [
+            'Wszystko z planu Studio',
+            'Do 15 specjalistów z osobnymi grafikami',
+            'Automatyczne przypomnienia i lista oczekujących',
+            'Linki do samodzielnego odwoływania wizyt',
+            'Priorytetowe wsparcie założyciela',
+            'Stała cena · 0% prowizji od rezerwacji',
+          ],
+        },
+        {
           id: 'custom',
           name: 'Custom / Multi-unit',
           price: 'Wycena',
           period: 'indywidualna',
           regularPriceNote: 'Projekt szyty na miarę przez AlanSM Solutions',
-          staffLimit: '6+ specjalistów lub dedykowany system',
+          staffLimit: '15+ specjalistów lub dedykowany system',
           desc: 'Dla większych klinik, sieci salonów oraz firm szukających dedykowanej strony lub CRM.',
           cta: 'Zapytaj o wycenę',
           features: [
@@ -932,12 +951,31 @@ export const cleanLandingData: Record<BookeiLanguage, CleanLandingContent> = {
           ],
         },
         {
+          id: 'clinic',
+          name: 'Clinic',
+          badge: 'Para clínicas e equipes',
+          price: 'R$ 390',
+          period: '/mês',
+          regularPriceNote: 'Mensalidade fixa · 0% de comissão',
+          staffLimit: 'Até 15 profissionais',
+          desc: 'Para clínicas e grandes equipes que querem reduzir faltas todos os dias.',
+          cta: 'Testar 7 dias grátis',
+          features: [
+            'Tudo do plano Studio',
+            'Até 15 profissionais com agendas independentes',
+            'Lembretes automáticos e lista de espera',
+            'Link de cancelamento pelo próprio cliente',
+            'Suporte prioritário direto',
+            'Mensalidade fixa · 0% comissão',
+          ],
+        },
+        {
           id: 'custom',
           name: 'Sob Medida / Multi-unidade',
           price: 'Sob',
           period: 'consulta',
           regularPriceNote: 'Projeto exclusivo pela AlanSM Solutions',
-          staffLimit: '6+ profissionais ou projeto customizado',
+          staffLimit: '15+ profissionais ou projeto customizado',
           desc: 'Para redes, clínicas maiores ou negócios que querem site exclusivo e integrações CRM.',
           cta: 'Solicitar orçamento',
           features: [
@@ -1382,12 +1420,31 @@ export const cleanLandingData: Record<BookeiLanguage, CleanLandingContent> = {
           ],
         },
         {
+          id: 'clinic',
+          name: 'Clinic',
+          badge: 'Ideal clínicas',
+          price: '€69',
+          period: '/mes',
+          regularPriceNote: 'Tarifa plana mensual · 0% comisión',
+          staffLimit: 'Hasta 15 profesionales',
+          desc: 'Para clínicas y equipos que quieren reducir cancelaciones y ausencias.',
+          cta: 'Probar 7 días gratis',
+          features: [
+            'Todo lo incluido en Studio',
+            'Hasta 15 profesionales con horarios propios',
+            'Recordatorios automáticos y lista de espera',
+            'Enlaces de cancelación para clientes',
+            'Soporte prioritario',
+            'Tarifa fija · 0% comisión',
+          ],
+        },
+        {
           id: 'custom',
           name: 'A Medida / Multi-sede',
           price: 'A medida',
           period: 'presupuesto',
           regularPriceNote: 'Desarrollado por AlanSM Solutions',
-          staffLimit: '6+ profesionales o sistema propio',
+          staffLimit: '15+ profesionales o sistema propio',
           desc: 'Para clínicas grandes, cadenas o marcas que requieren web exclusiva e integraciones CRM.',
           cta: 'Solicitar presupuesto',
           features: [
@@ -1787,7 +1844,7 @@ export const cleanLandingData: Record<BookeiLanguage, CleanLandingContent> = {
       eyebrow: 'TRANSPARENT PRICING · USD',
       titleMain: 'Plans starting at $9/month —',
       titleAccent: 'always 0% commission',
-      subtitle: 'Start your 7-day free trial with no credit card required. Upgrade seamlessly as your team grows.',
+      subtitle: 'Start your 7-day free trial with no credit card required. Upgrade seamlessly as your team grows — billed in 9 currencies (USD, EUR, GBP, AUD, CAD, AED, NOK, PLN, BRL).',
       tiers: [
         {
           id: 'solo',
@@ -1828,12 +1885,31 @@ export const cleanLandingData: Record<BookeiLanguage, CleanLandingContent> = {
           ],
         },
         {
+          id: 'clinic',
+          name: 'Clinic',
+          badge: 'Best for clinics',
+          price: '$79',
+          period: '/mo',
+          regularPriceNote: 'Flat monthly rate · 9 currencies (USD, EUR, GBP, AUD, CAD, AED, NOK, PLN, BRL) · 0% commission',
+          staffLimit: 'Up to 15 professionals',
+          desc: 'Built for multi-practitioner clinics and busy studios that want fewer no-shows.',
+          cta: 'Start 7-day free trial',
+          features: [
+            'Everything included in Studio',
+            'Up to 15 professionals with individual schedules',
+            'Automated email & WhatsApp reminders (configurable)',
+            'Self-service booking cancel links with cutoff policy',
+            'Waitlist with instant alerts when slots open',
+            'Priority support & 0% booking commission',
+          ],
+        },
+        {
           id: 'custom',
           name: 'Custom / Multi-unit',
           price: 'Custom',
           period: 'quote',
           regularPriceNote: 'Engineered by AlanSM Solutions',
-          staffLimit: '6+ pros or bespoke platform',
+          staffLimit: '15+ pros or bespoke platform',
           desc: 'For larger clinics, multi-location brands, or custom websites & CRM integrations.',
           cta: 'Request custom quote',
           features: [
@@ -1848,7 +1924,7 @@ export const cleanLandingData: Record<BookeiLanguage, CleanLandingContent> = {
       ],
       roiBannerStrong: 'One month of Solo costs less than a single appointment.',
       roiBannerText: 'Saving just 1 client per month who would have dropped off waiting for a reply pays for the entire platform.',
-      paymentNote: '7 days free, no credit card required · Cancel anytime · 0% booking commission.',
+      paymentNote: '7 days free, no credit card required · Automated reminders, waitlist & cancel links · 9 currencies · 0% commission.',
     },
     portfolio: {
       eyebrow: 'SELECTED WORK',
@@ -2274,12 +2350,31 @@ export const cleanLandingData: Record<BookeiLanguage, CleanLandingContent> = {
           ],
         },
         {
+          id: 'clinic',
+          name: 'Clinic',
+          badge: 'For klinikker',
+          price: '799 kr',
+          period: '/mnd',
+          regularPriceNote: 'Fast månedspris · 0% provisjon',
+          staffLimit: 'Opptil 15 spesialister',
+          desc: 'For klinikker og større team som vil ha færre uteblivelser.',
+          cta: 'Prøv 7 dager gratis',
+          features: [
+            'Alt inkludert i Studio',
+            'Opptil 15 spesialister med egne kalendere',
+            'Automatiske påminnelser og venteliste',
+            'Lenke for enkel avbestilling',
+            'Prioritert støtte',
+            'Fast pris · 0% provisjon',
+          ],
+        },
+        {
           id: 'custom',
           name: 'Custom / Flere avdelinger',
           price: 'Tilbud',
           period: 'på forespørsel',
           regularPriceNote: 'Skreddersydd av AlanSM Solutions',
-          staffLimit: '6+ spesialister eller egen plattform',
+          staffLimit: '15+ spesialister eller egen plattform',
           desc: 'For større klinikker, kjeder eller bedrifter som ønsker egen nettside og CRM-integrasjon.',
           cta: 'Be om tilbud',
           features: [

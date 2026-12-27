@@ -184,14 +184,15 @@ const LOCALES = {
     ogLocale: 'en_US',
     altLocales: ['pt_BR', 'pl_PL', 'nb_NO', 'es_ES'],
     canonical: `${SITE_URL}/en/`,
-    appUrl: 'https://alansmsolutions.com/bookei/?register=1',
+    appUrl: 'https://alansmsolutions.com/bookei/?lang=en&register=1',
     title: 'Bookei | Online Booking System for Businesses — 0% Commission, 7 Days Free',
-    desc: 'Bookei by AlanSM Solutions: branded online booking page, weekly team calendar, and client dashboard with 0% booking commission. Start your 7-day free trial — Solo $9/mo, Studio (3–5 pros) $27/mo worldwide.',
-    keywords: 'Bookei, online booking system, appointment scheduling software, barbershop booking app, salon scheduling calendar, 0% commission booking software, clinic appointment system, Oslo, Kraków, São Sebastião, worldwide',
+    desc: 'Bookei by AlanSM Solutions: branded online booking page, weekly team calendar, automated reminders, waitlist, and self-service cancel links with 0% commission. Solo $9/mo, Studio $27/mo, Clinic $79/mo in 9 currencies.',
+    keywords: 'Bookei, online booking system, appointment scheduling software, clinic appointment system, barbershop booking app, salon scheduling calendar, 0% commission booking software, waitlist, automated reminders, worldwide',
     imageAlt: 'Bookei — weekly team schedule and online booking dashboard',
     currency: 'USD',
     soloOffer: { name: 'Bookei Solo (1 professional)', price: '9.00', desc: '7 days free, no credit card required. Flat $9/month with 0% booking commission.' },
     studioOffer: { name: 'Bookei Studio (3 to 5 professionals)', price: '27.00', desc: 'Up to 5 professionals with individual schedules, role-based access, and branded public booking page. 0% commission.' },
+    clinicOffer: { name: 'Bookei Clinic (up to 15 professionals)', price: '79.00', desc: 'Up to 15 professionals with automated reminders, self-service cancellation links, waitlist, and priority support in 9 currencies. 0% commission.' },
     h1: 'Bookei — Full calendar, fewer no-shows. You just show up.',
     noscriptSummary: 'Online booking system for barbershops, beauty salons, clinics, and independent professionals worldwide (São Sebastião, Kraków, Oslo & global). 7-day free trial with no credit card and 0% booking commission. Solo $9/mo, Studio (3–5 pros) $27/mo.',
     ctaLabel: 'Start 7-day free trial',
@@ -256,6 +257,19 @@ function buildJsonLd(meta, canonicalUrl) {
               url: meta.appUrl,
               description: meta.studioOffer.desc,
             },
+            ...(meta.clinicOffer
+              ? [
+                  {
+                    '@type': 'Offer',
+                    name: meta.clinicOffer.name,
+                    price: meta.clinicOffer.price,
+                    priceCurrency: meta.currency,
+                    availability: 'https://schema.org/InStock',
+                    url: meta.appUrl,
+                    description: meta.clinicOffer.desc,
+                  },
+                ]
+              : []),
           ],
         },
         {
@@ -842,3 +856,17 @@ for (const city of CITY_PAGES) {
   fs.writeFileSync(path.join(targetDir, 'index.html'), applyCityMeta(baseHtml, city), 'utf8');
   console.log(`Generated ${city.slug}/index.html -> ${SITE_URL}/${city.slug}/ (full Bookei UI + local SEO)`);
 }
+
+// Dedicated English pricing landing page (/en/pricing/)
+const enPricingMeta = {
+  ...LOCALES.en,
+  canonical: `${SITE_URL}/en/pricing/`,
+  title: 'Bookei Pricing | Solo $9, Studio $27, Clinic $79/mo — 0% Commission',
+  desc: 'Compare Bookei plans: Solo ($9/mo, 1 pro), Studio ($27/mo, up to 5 pros), and Clinic ($79/mo, up to 15 pros) billed in 9 currencies (USD, EUR, GBP, AUD, CAD, AED, NOK, PLN, BRL) with automated reminders, waitlist, self-service cancel links, and 0% booking commission.',
+  h1: 'Bookei Pricing — Solo $9, Studio $27, Clinic $79/mo',
+  noscriptSummary: 'Simple flat monthly pricing with 0% booking commission and a 7-day free trial. Solo $9/mo (1 pro), Studio $27/mo (up to 5 pros), Clinic $79/mo (up to 15 pros). Available in USD, EUR, GBP, AUD, CAD, AED, NOK, PLN, and BRL.',
+};
+const enPricingDir = path.join(DIST_DIR, 'en', 'pricing');
+fs.mkdirSync(enPricingDir, { recursive: true });
+fs.writeFileSync(path.join(enPricingDir, 'index.html'), applyLocaleMeta(baseHtml, enPricingMeta, enPricingMeta.canonical), 'utf8');
+console.log(`Generated en/pricing/index.html -> ${enPricingMeta.canonical}`);

@@ -19,12 +19,20 @@ export const ALANSM_BOOKING_TRIAL_URL = 'https://alansmsolutions.com/bookei/?reg
 export const ALANSM_BOOKING_SIGNIN_URL = 'https://alansmsolutions.com/bookei/';
 export const ALANSM_BOOKING_PL_TRIAL_URL = 'https://alansmsolutions.com/rezerwacje/?register=1';
 export const ALANSM_BOOKING_PL_SIGNIN_URL = 'https://alansmsolutions.com/rezerwacje/';
+export const ALANSM_BOOKING_EN_TRIAL_URL = 'https://alansmsolutions.com/bookei/?lang=en&register=1';
+export const ALANSM_BOOKING_EN_SIGNIN_URL = 'https://alansmsolutions.com/bookei/?lang=en';
 
 export function getAlanSMBookingUrls(lang: Language) {
   if (lang === 'pl') {
     return {
       trialUrl: ALANSM_BOOKING_PL_TRIAL_URL,
       signinUrl: ALANSM_BOOKING_PL_SIGNIN_URL
+    };
+  }
+  if (lang === 'en') {
+    return {
+      trialUrl: ALANSM_BOOKING_EN_TRIAL_URL,
+      signinUrl: ALANSM_BOOKING_EN_SIGNIN_URL
     };
   }
   return {

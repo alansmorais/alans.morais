@@ -30,10 +30,10 @@ export const CleanPricing: React.FC<CleanPricingProps> = ({ currentLang, onOpenC
           </p>
         </div>
 
-        {/* Gendo-Inspired 3-Tier Cards (Solo / Studio / Custom) on Deep Navy */}
-        <div className="grid lg:grid-cols-3 gap-6 items-stretch">
+        {/* 4-Tier Cards (Solo / Studio / Clinic / Custom) on Deep Navy */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           {t.tiers.map((tier) => {
-            const isHighlighted = tier.id === 'studio';
+            const isHighlighted = tier.id === 'clinic';
             const isCustom = tier.id === 'custom';
 
             return (

@@ -235,6 +235,11 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.add('dark');
     document.body.style.backgroundColor = '#090d16';
+    if (typeof window !== 'undefined' && /\/pricing\/?$/i.test(window.location.pathname)) {
+      window.setTimeout(() => {
+        document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    }
   }, []);
 
   useEffect(() => {
