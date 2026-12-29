@@ -15,12 +15,12 @@ import { Language, Theme } from '../types';
 import { translations } from '../translations';
 import { getBookeiScreenshots } from '../utils/bookeiScreenshots';
 
-export const ALANSM_BOOKING_TRIAL_URL = 'https://alansmsolutions.com/bookei/?register=1';
-export const ALANSM_BOOKING_SIGNIN_URL = 'https://alansmsolutions.com/bookei/';
-export const ALANSM_BOOKING_PL_TRIAL_URL = 'https://alansmsolutions.com/rezerwacje/?register=1';
-export const ALANSM_BOOKING_PL_SIGNIN_URL = 'https://alansmsolutions.com/rezerwacje/';
-export const ALANSM_BOOKING_EN_TRIAL_URL = 'https://alansmsolutions.com/bookei/?lang=en&register=1';
-export const ALANSM_BOOKING_EN_SIGNIN_URL = 'https://alansmsolutions.com/bookei/?lang=en';
+export const ALANSM_BOOKING_TRIAL_URL = 'https://bookei.app.br/bookei/?register=1';
+export const ALANSM_BOOKING_SIGNIN_URL = 'https://bookei.app.br/bookei/';
+export const ALANSM_BOOKING_PL_TRIAL_URL = 'https://bookei.app.br/rezerwacje/?register=1';
+export const ALANSM_BOOKING_PL_SIGNIN_URL = 'https://bookei.app.br/rezerwacje/';
+export const ALANSM_BOOKING_EN_TRIAL_URL = 'https://bookei.app.br/bookei/?lang=en&register=1';
+export const ALANSM_BOOKING_EN_SIGNIN_URL = 'https://bookei.app.br/bookei/?lang=en';
 
 export function getAlanSMBookingUrls(lang: Language) {
   if (lang === 'pl') {

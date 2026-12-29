@@ -195,6 +195,9 @@ export const CleanFooter: React.FC<CleanFooterProps> = ({
             <button type="button" onClick={() => onOpenLegal('privacy')} className="hover:text-white transition-colors">
               {t.privacy}
             </button>
+            <a href="/admin/" className="hover:text-sky-300 transition-colors">
+              Admin
+            </a>
           </div>
         </div>
       </div>

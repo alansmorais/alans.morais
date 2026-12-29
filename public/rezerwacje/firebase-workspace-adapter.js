@@ -254,6 +254,14 @@
         const id = await requireSelectedTenant(tenantId);
         return invoke("updateTenantBranding", { tenantId: id, branding });
       },
+      async updateTenantName({ tenantId, name } = {}) {
+        const id = await requireSelectedTenant(tenantId);
+        const normalized = String(name || "").trim().replace(/\s+/g, " ");
+        if (normalized.length < 2 || normalized.length > 80) {
+          throw new Error("Informe um nome de empresa válido com 2 a 80 caracteres.");
+        }
+        return invoke("updateTenantName", { tenantId: id, name: normalized });
+      },
       async getBillingStatus({ tenantId } = {}) {
         const id = await requireSelectedTenant(tenantId);
         return invoke("getBillingStatus", { tenantId: id });
@@ -264,6 +272,13 @@
           businessName: String(businessName || "").trim(),
           slug: String(slug || "").trim(),
           market: String(market || window.BookingI18n?.market || "br").trim().toLowerCase()
+        });
+      },
+      async sendVerificationEmail({ lang = "", market = "", name = "" } = {}) {
+        return invoke("sendVerificationEmail", {
+          lang: String(lang || "").trim().toLowerCase(),
+          market: String(market || window.BookingI18n?.market || "br").trim().toLowerCase(),
+          name: String(name || "").trim()
         });
       },
       async reportPixPayment({ tenantId, payerName, note = "" } = {}) {
