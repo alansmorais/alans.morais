@@ -237,7 +237,7 @@ export const translations = {
         {
           name: 'Daniela Torp',
           role: 'Intimacy Coach',
-          url: 'https://she.alansmsolutions.com/',
+          url: 'https://sheacademy.no/',
           isImageLogo: false,
         },
         {
@@ -258,6 +258,27 @@ export const translations = {
           role: 'Salão de Beleza & Reservas',
           url: 'https://www.salaodamichelly.alansmsolutions.com/',
           logo: 'https://raw.githubusercontent.com/alansmorais/salaomichelly/refs/heads/main/Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'Bookei',
+          role: 'System Rezerwacji Online SaaS',
+          url: 'https://bookei.app.br/',
+          logo: '/images/bookei-logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'VaiCar',
+          role: 'Mobilność & Aplikacja',
+          url: 'https://vaicar.app/',
+          logo: '/images/vaicar-logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'Espaço Angélica',
+          role: 'Estetyka & Rezerwacje Online',
+          url: 'https://espacoangelica.alansmsolutions.com/',
+          logo: '/images/espaco-angelica-logo.png',
           isImageLogo: true,
         }
       ]
@@ -530,7 +551,7 @@ export const translations = {
         {
           name: 'Daniela Torp',
           role: 'Intimacy Coach',
-          url: 'https://she.alansmsolutions.com/',
+          url: 'https://sheacademy.no/',
           isImageLogo: false,
         },
         {
@@ -551,6 +572,27 @@ export const translations = {
           role: 'Beauty Salon & Booking',
           url: 'https://www.salaodamichelly.alansmsolutions.com/',
           logo: 'https://raw.githubusercontent.com/alansmorais/salaomichelly/refs/heads/main/Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'Bookei',
+          role: 'Online Booking SaaS',
+          url: 'https://bookei.app.br/',
+          logo: '/images/bookei-logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'VaiCar',
+          role: 'Mobility & Ride App',
+          url: 'https://vaicar.app/',
+          logo: '/images/vaicar-logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'Espaço Angélica',
+          role: 'Beauty & Online Booking',
+          url: 'https://espacoangelica.alansmsolutions.com/',
+          logo: '/images/espaco-angelica-logo.png',
           isImageLogo: true,
         }
       ]
@@ -799,7 +841,7 @@ export const translations = {
         {
           name: 'Daniela Torp',
           role: 'Intimacy Coach',
-          url: 'https://she.alansmsolutions.com/',
+          url: 'https://sheacademy.no/',
           isImageLogo: false,
         },
         {
@@ -820,6 +862,27 @@ export const translations = {
           role: 'Salão de Beleza & Reservas',
           url: 'https://www.salaodamichelly.alansmsolutions.com/',
           logo: 'https://raw.githubusercontent.com/alansmorais/salaomichelly/refs/heads/main/Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'Bookei',
+          role: 'Sistema de Agendamento Online',
+          url: 'https://bookei.app.br/',
+          logo: '/images/bookei-logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'VaiCar',
+          role: 'App de Mobilidade',
+          url: 'https://vaicar.app/',
+          logo: '/images/vaicar-logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'Espaço Angélica',
+          role: 'Estética & Agendamento Online',
+          url: 'https://espacoangelica.alansmsolutions.com/',
+          logo: '/images/espaco-angelica-logo.png',
           isImageLogo: true,
         }
       ]
@@ -1068,7 +1131,7 @@ export const translations = {
         {
           name: 'Daniela Torp',
           role: 'Intimacy Coach',
-          url: 'https://she.alansmsolutions.com/',
+          url: 'https://sheacademy.no/',
           isImageLogo: false,
         },
         {
@@ -1089,6 +1152,27 @@ export const translations = {
           role: 'Salón de Belleza & Reservas',
           url: 'https://www.salaodamichelly.alansmsolutions.com/',
           logo: 'https://raw.githubusercontent.com/alansmorais/salaomichelly/refs/heads/main/Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'Bookei',
+          role: 'Sistema de Reservas Online',
+          url: 'https://bookei.app.br/',
+          logo: '/images/bookei-logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'VaiCar',
+          role: 'App de Movilidad',
+          url: 'https://vaicar.app/',
+          logo: '/images/vaicar-logo.png',
+          isImageLogo: true,
+        },
+        {
+          name: 'Espaço Angélica',
+          role: 'Estética & Reservas Online',
+          url: 'https://espacoangelica.alansmsolutions.com/',
+          logo: '/images/espaco-angelica-logo.png',
           isImageLogo: true,
         }
       ]

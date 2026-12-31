@@ -2363,10 +2363,13 @@ export const SolutionDetailView: React.FC<SolutionDetailViewProps> = ({
 
   const projectReferences = [
     { id: 'joanna-filek' as const, name: 'Joanna Filek', role: 'Psychoterapeuta', img: 'https://joannafilek.com/images/joanna.png', url: 'https://joannafilek.com/', isLogo: true },
-    { id: 'daniela-torp' as const, name: 'Daniela Torp', role: 'Intimacy Coach', img: 'https://she.alansmsolutions.com/images/daniela.jpg', url: 'https://she.alansmsolutions.com/', isLogo: false },
+    { id: 'daniela-torp' as const, name: 'Daniela Torp', role: 'Intimacy Coach', img: 'https://she.alansmsolutions.com/images/daniela.jpg', url: 'https://sheacademy.no/', isLogo: false },
     { id: 'jessica-franco' as const, name: 'Jessica Franco', role: 'Nail Designer', img: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=600&auto=format&fit=crop', url: 'https://jessicafranco.alansmsolutions.com/', isLogo: false },
     { id: 'litoral-em-movimento' as const, name: 'Litoral em Movimento', role: 'Turystyka', img: 'https://www.litoralemmovimento.alansmsolutions.com/images/logo.jpg', url: 'https://www.litoralemmovimento.alansmsolutions.com/', isLogo: true },
-    { id: 'salao-da-michelly' as const, name: 'Salão da Michelly', role: 'Salão de Beleza & Reservas', img: 'https://raw.githubusercontent.com/alansmorais/salaomichelly/refs/heads/main/Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png', url: 'https://www.salaodamichelly.alansmsolutions.com/', isLogo: true }
+    { id: 'salao-da-michelly' as const, name: 'Salão da Michelly', role: 'Salão de Beleza & Reservas', img: 'https://raw.githubusercontent.com/alansmorais/salaomichelly/refs/heads/main/Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png', url: 'https://www.salaodamichelly.alansmsolutions.com/', isLogo: true },
+    { id: 'bookei' as const, name: 'Bookei', role: 'Online Booking SaaS', img: '/images/bookei-logo.png', url: 'https://bookei.app.br/', isLogo: true },
+    { id: 'vaicar' as const, name: 'VaiCar', role: 'Mobility App', img: '/images/vaicar-logo.png', url: 'https://vaicar.app/', isLogo: true },
+    { id: 'espaco-angelica' as const, name: 'Espaço Angélica', role: 'Estética & Reservas', img: '/images/espaco-angelica-logo.png', url: 'https://espacoangelica.alansmsolutions.com/', isLogo: true }
   ];
 
   return (

@@ -54,6 +54,24 @@ export const ClientSuccess: React.FC<ClientSuccessProps> = ({ currentLang, theme
       previewImg: 'https://raw.githubusercontent.com/alansmorais/salaomichelly/refs/heads/main/Michelly%20Salon/images/Michelly_Rose-Gold_Salon_Logo.png',
       alt: 'Salão da Michelly - Beauty Salon',
       tag: 'Beauty',
+    },
+    {
+      previewImg: '/images/bookei-logo.png',
+      alt: 'Bookei - Online Booking System',
+      tag: 'SaaS Booking',
+      contain: true,
+    },
+    {
+      previewImg: '/images/vaicar-logo.png',
+      alt: 'VaiCar - Mobility & Ride App',
+      tag: 'Mobility App',
+      contain: true,
+    },
+    {
+      previewImg: '/images/espaco-angelica-logo.png',
+      alt: 'Espaço Angélica - Estética & Bem-Estar',
+      tag: 'Beauty & Wellness',
+      contain: true,
     }
   ];
 
@@ -93,7 +111,7 @@ export const ClientSuccess: React.FC<ClientSuccessProps> = ({ currentLang, theme
                       alt={visual?.alt || `${p.name} - ${p.role}`} 
                       loading="lazy"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover transition-transform duration-500"
+                      className={`w-full h-full transition-transform duration-500 ${visual?.contain ? 'object-contain p-3' : 'object-cover'}`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   </div>

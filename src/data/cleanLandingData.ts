@@ -548,7 +548,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
           category: 'booking',
           categoryLabel: 'Rezerwacje i Terapia',
           desc: 'Prywatna platforma coachingowa z dedykowanym kalendarzem spotkań i pełną niezależnością od pośredników.',
-          url: 'https://she.alansmsolutions.com',
+          url: 'https://sheacademy.no/',
           image: 'https://she.alansmsolutions.com/images/daniela.jpg',
         },
         {
@@ -998,7 +998,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
           category: 'booking',
           categoryLabel: 'Agendamento e Saúde',
           desc: 'Portal de coaching com calendário privado de sessões e experiência fluida sem intermediários.',
-          url: 'https://she.alansmsolutions.com',
+          url: 'https://sheacademy.no/',
           image: 'https://she.alansmsolutions.com/images/daniela.jpg',
         },
         {
@@ -1448,7 +1448,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
           category: 'booking',
           categoryLabel: 'Reservas y Salud',
           desc: 'Portal privado de coaching con agenda independiente de sesiones sin intermediarios.',
-          url: 'https://she.alansmsolutions.com',
+          url: 'https://sheacademy.no/',
           image: 'https://she.alansmsolutions.com/images/daniela.jpg',
         },
         {
@@ -1894,7 +1894,7 @@ export const cleanLandingData: Record<Language, CleanLandingContent> = {
           category: 'booking',
           categoryLabel: 'Booking & Therapy',
           desc: 'Private coaching portal with a dedicated booking calendar and full independence from third-party marketplaces.',
-          url: 'https://she.alansmsolutions.com',
+          url: 'https://sheacademy.no/',
           image: 'https://she.alansmsolutions.com/images/daniela.jpg',
         },
         {
